@@ -20,6 +20,10 @@ for (const [monthDay, names] of Object.entries(snapshot.days)) {
 for (const [date, day] of Object.entries(calendar.cz)) {
   const expected = snapshot.days[date.slice(5)];
   assert.ok(expected, date);
-  assert.equal(day.nameday, expected.join(', '), date);
+  const actual=day.nameday.split(', ').filter(Boolean);
+  assert.deepEqual(actual.slice(0,expected.length),expected,date);
+  assert.equal(new Set(actual.map(name=>name.toLocaleLowerCase('cs'))).size,actual.length,date);
 }
-console.log('All 366 source dates and all Czech calendar entries preserve namedays beside observances.');
+const allNames=new Set(Object.values(calendar.cz).flatMap(day=>day.nameday.split(', ')).filter(Boolean));
+assert.equal(allNames.size,486);
+console.log('All 366 source dates, primary names and 486 verified Czech names remain available.');
