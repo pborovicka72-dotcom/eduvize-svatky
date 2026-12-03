@@ -303,6 +303,1161 @@
         }
       ],
       "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "event:sk:den-boja-za-slobodu-a-demokraciu",
+      "kind": "event",
+      "country": "sk",
+      "title": "Deň boja za slobodu a demokraciu",
+      "matchName": "Deň boja za slobodu a demokraciu",
+      "sentences": [
+        "Sedemnásty november pripomína študentský odpor proti nacistickej okupácii v roku 1939 aj občianske protesty v roku 1989.",
+        "Brutálny zásah proti študentom v Prahe v novembri 1989 vyvolal v Československu masové demonštrácie.",
+        "Tie postupne otvorili cestu k pádu vlády jednej strany a k obnoveniu slobodných volieb.",
+        "Na Slovensku sa s udalosťami spája vznik Verejnosti proti násiliu a zhromaždenia v mnohých mestách.",
+        "Sviatok preto nesie viac než jednu historickú pamäť: pripomína odvahu študentov aj občanov.",
+        "Je príležitosťou uvažovať o slobode prejavu, občianskej zodpovednosti a práve pokojne sa zhromažďovať."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "11-17"
+    },
+    {
+      "id": "event:sk:den-obeti-holokaustu-a-rasoveho-nasilia",
+      "kind": "event",
+      "country": "sk",
+      "title": "Deň obetí holokaustu a rasového násilia",
+      "matchName": "Deň obetí holokaustu a rasového násilia",
+      "sentences": [
+        "Deviaty september pripomína deň, keď Slovenský štát v roku 1941 prijal takzvaný Židovský kódex.",
+        "Súbor protižidovských nariadení systematicky obmedzil základné práva židovských obyvateľov.",
+        "Pripravoval ich o prácu, majetok i možnosť slobodne rozhodovať o vlastnom živote.",
+        "Nasledovali deportácie do táborov a prenasledovanie, ktoré zasiahlo celé rodiny a komunity.",
+        "Pamätný deň vzdáva úctu obetiam holokaustu a ďalšieho rasového násilia na Slovensku.",
+        "Zároveň pripomína, že vylučovanie ľudí sa začína aj zákonmi, jazykom a každodenným súhlasom okolia."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        },
+        {
+          "title": "Ústav pamäti národa",
+          "url": "https://www.upn.gov.sk/sk/9-september-1941-%E2%80%93-vydanie-tzv-zidovskeho-kodexu-nariadenia-c-1981941-slov-z-o-pravnom-postaveni-zidov/"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "09-09"
+    },
+    {
+      "id": "event:sk:den-vzniku-slovenskej-republiky",
+      "kind": "event",
+      "country": "sk",
+      "title": "Deň vzniku Slovenskej republiky",
+      "matchName": "Deň vzniku Slovenskej republiky",
+      "sentences": [
+        "Prvého januára 1993 vznikla Slovenská republika ako samostatný štát.",
+        "Vznik nadviazal na dohodnuté rozdelenie Českej a Slovenskej Federatívnej Republiky.",
+        "Oba nové štáty začali samostatne rozhodovať o vlastnej vláde a zahraničnej politike.",
+        "Spoločná história však pokračuje v jazyku, rodinných väzbách aj kultúrnych kontaktoch.",
+        "Novoročný sviatok tak spája začiatok kalendárneho roka s dôležitým štátnym medzníkom.",
+        "Pripomína aj zodpovednosť za demokratické inštitúcie a za podobu spoločného života v krajine."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "01-01"
+    },
+    {
+      "id": "event:sk:den-vzniku-samostatneho-cesko-slovenskeho-statu",
+      "kind": "event",
+      "country": "sk",
+      "title": "Deň vzniku samostatného česko-slovenského štátu",
+      "matchName": "Deň vzniku samostatného česko-slovenského štátu",
+      "sentences": [
+        "Dvadsiateho ôsmeho októbra 1918 vznikol spoločný štát Čechov a Slovákov.",
+        "Po prvej svetovej vojne sa tým skončilo ich postavenie v Rakúsko-Uhorsku.",
+        "Vznik Československa otvoril priestor pre nové štátne inštitúcie, školstvo a verejný život.",
+        "Na Slovensku sprevádzali túto zmenu vlastné politické kroky, medzi nimi Martinská deklarácia.",
+        "Spoločný štát prešiel neskôr okupáciou, vojnou, totalitou aj návratom demokracie.",
+        "Pamätný dátum preto pripomína začiatok jednej dlhej a zložitej spoločnej histórie."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "10-28"
+    },
+    {
+      "id": "event:sk:den-vitazstva-nad-fasizmom",
+      "kind": "event",
+      "country": "sk",
+      "title": "Deň víťazstva nad fašizmom",
+      "matchName": "Deň víťazstva nad fašizmom",
+      "sentences": [
+        "Ôsmy máj sa v Európe spája s koncom druhej svetovej vojny v roku 1945.",
+        "Po kapitulácii nacistického Nemecka sa skončili boje na väčšine európskeho územia.",
+        "Víťazstvo bolo výsledkom úsilia spojencov aj odboja, v ktorom pôsobili ľudia zo Slovenska.",
+        "Vojna zanechala obrovské straty na životoch, zničené mestá a prenasledované komunity.",
+        "Spomienka na jej koniec preto patrí aj civilným obetiam a tým, ktorí sa už nevrátili.",
+        "Sviatok pripomína cenu mieru a nebezpečenstvo ideológie, ktorá ľuďom upiera rovnosť a dôstojnosť."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "05-08"
+    },
+    {
+      "id": "event:sk:den-zapasu-za-ludske-prava",
+      "kind": "event",
+      "country": "sk",
+      "title": "Deň zápasu za ľudské práva",
+      "matchName": "Deň zápasu za ľudské práva",
+      "sentences": [
+        "Dvadsiaty piaty marec pripomína Sviečkovú manifestáciu v Bratislave v roku 1988.",
+        "Účastníci sa pokojne zhromaždili so zapálenými sviecami a žiadali občianske a náboženské slobody.",
+        "Vtedajšia moc proti zhromaždeniu zasiahla, hoci jeho účastníci neútočili.",
+        "Udalosť sa stala výrazným prejavom odporu proti neslobode v posledných rokoch komunistického režimu.",
+        "Pamätný deň pripomína, že ľudské práva zahŕňajú aj slobodu presvedčenia a pokojného protestu.",
+        "Sviečka zostáva zrozumiteľným symbolom odvahy vyjadriť názor bez násilia."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        },
+        {
+          "title": "Ústav pamäti národa",
+          "url": "https://www.upn.gov.sk/sk/svieckova-manifestacia-v-bratislave--25--marec-1988/"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "03-25"
+    },
+    {
+      "id": "event:sk:den-ustavy-slovenskej-republiky",
+      "kind": "event",
+      "country": "sk",
+      "title": "Deň Ústavy Slovenskej republiky",
+      "matchName": "Deň Ústavy Slovenskej republiky",
+      "sentences": [
+        "Slovenská národná rada prijala Ústavu Slovenskej republiky prvého septembra 1992.",
+        "Základný zákon určil usporiadanie štátu, jeho orgánov a ich právomocí.",
+        "Vymedzuje tiež základné práva a slobody ľudí, ktorí v krajine žijú.",
+        "Ústava vznikla v období príprav na samostatnosť Slovenska od januára 1993.",
+        "Jej význam nespočíva len v symbolickom dátume, ale aj v pravidlách, podľa ktorých má fungovať verejná moc.",
+        "Sviatok je pripomienkou, že tieto pravidlá majú chrániť jednotlivca aj demokratickú súťaž."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "09-01"
+    },
+    {
+      "id": "event:sk:druhy-sviatok-vianocny",
+      "kind": "event",
+      "country": "sk",
+      "title": "Druhý sviatok vianočný",
+      "matchName": "Druhý sviatok vianočný",
+      "sentences": [
+        "Dvadsiaty šiesty december je v kresťanskom kalendári spojený so svätým Štefanom.",
+        "Podľa biblickej tradície patril k prvým diakonom a stal sa prvým kresťanským mučeníkom.",
+        "Na Slovensku je deň súčasťou vianočných sviatkov a býva časom návštev či stretnutí rodiny.",
+        "V niektorých regiónoch sa s ním spájali koledy a ďalšie miestne obyčaje.",
+        "Vianočné obdobie sa tak po Štedrom dni a prvom sviatku rozvíja aj vo verejnom a susedskom priestore.",
+        "Oslava spája náboženskú pamiatku s tradíciou vzájomnej blízkosti."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "12-26"
+    },
+    {
+      "id": "event:sk:medzinarodny-den-pamiatky-obeti-holokaustu",
+      "kind": "event",
+      "country": "sk",
+      "title": "Medzinárodný deň pamiatky obetí holokaustu",
+      "matchName": "Medzinárodný deň pamiatky obetí holokaustu",
+      "sentences": [
+        "Dvadsiaty siedmy január pripomína oslobodenie nacistického vyhladzovacieho tábora Auschwitz-Birkenau v roku 1945.",
+        "Holokaust pripravil o život milióny Židov a zasiahol aj Rómov a ďalšie prenasledované skupiny.",
+        "Za každým číslom stoja konkrétni ľudia, rodiny a komunity, ktorým boli odňaté práva aj budúcnosť.",
+        "Na Slovensku sa pamiatka týka aj miestnych obetí deportácií a spoluúčasti vtedajších úradov.",
+        "Medzinárodný deň podporuje vzdelávanie, uchovávanie svedectiev a dôstojnú spomienku.",
+        "Pripomína, kam môže viesť antisemitizmus, rasizmus a postupné zbavovanie ľudí ľudskosti."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "01-27"
+    },
+    {
+      "id": "event:sk:prvy-sviatok-vianocny",
+      "kind": "event",
+      "country": "sk",
+      "title": "Prvý sviatok vianočný",
+      "matchName": "Prvý sviatok vianočný",
+      "sentences": [
+        "Dvadsiaty piaty december je pre kresťanov sviatkom narodenia Ježiša Krista.",
+        "Biblický príbeh situuje jeho narodenie do Betlehema a hovorí o skromných podmienkach.",
+        "Vianoce sa postupne stali aj širším rodinným a kultúrnym obdobím.",
+        "Na Slovensku k nim patria koledy, betlehemy a zvyky, ktoré sa líšia podľa regiónu.",
+        "Po štedrovečernom stretnutí prináša prvý sviatok čas na odpočinok a návštevy blízkych.",
+        "Jeho význam sa preto prelína medzi náboženskou tradíciou a spoločným rodinným časom."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "12-25"
+    },
+    {
+      "id": "event:sk:sedembolestna-panna-maria",
+      "kind": "event",
+      "country": "sk",
+      "title": "Sedembolestná Panna Mária",
+      "matchName": "Sedembolestná Panna Mária",
+      "sentences": [
+        "Pätnásty september je na Slovensku spojený s úctou k Sedembolestnej Panne Márii.",
+        "Titul pripomína sedem bolestných udalostí z jej života, ako ich rozvíja kresťanská tradícia.",
+        "Mariánska úcta má na Slovensku dlhé dejiny a Sedembolestná je patrónkou krajiny.",
+        "Významným pútnickým miestom je Šaštín, kde sa počas septembra stretávajú veriaci.",
+        "Sviatok preto zahŕňa osobnú modlitbu aj spoločné náboženské slávenie.",
+        "Verejný kalendár ho zaznamenáva ako dôležitú súčasť slovenských náboženských a kultúrnych dejín."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "09-15"
+    },
+    {
+      "id": "event:sk:sviatok-prace",
+      "kind": "event",
+      "country": "sk",
+      "title": "Sviatok práce",
+      "matchName": "Sviatok práce",
+      "sentences": [
+        "Prvý máj pripomína zápas za dôstojné pracovné podmienky a primeraný pracovný čas.",
+        "Medzinárodná tradícia sa formovala po robotníckych protestoch na konci devätnásteho storočia.",
+        "Jednou z hlavných požiadaviek bol osemhodinový pracovný deň.",
+        "Postupne sa z dátumu stal deň, keď sa hovorí aj o bezpečnosti práce, mzde a právach zamestnancov.",
+        "Na Slovensku patrí do oficiálneho sviatočného kalendára.",
+        "Pripomína, že pravidlá pracovného života vznikali postupne a často po verejnej diskusii a nátlaku."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "05-01"
+    },
+    {
+      "id": "event:sk:sviatok-svateho-cyrila-a-metoda",
+      "kind": "event",
+      "country": "sk",
+      "title": "Sviatok svätého Cyrila a Metoda",
+      "matchName": "Sviatok svätého Cyrila a Metoda",
+      "sentences": [
+        "Piaty júl pripomína pôsobenie bratov Cyrila a Metoda vo Veľkej Morave.",
+        "Prišli v deviatom storočí a podporili používanie zrozumiteľného slovanského jazyka v bohoslužbe.",
+        "Cyril vytvoril hlaholiku, písmo spojené s prvými staroslovienskymi textami.",
+        "Ich žiaci pokračovali v šírení vzdelanosti aj po odchode z Veľkej Moravy.",
+        "Na Slovensku je ich odkaz súčasťou náboženských aj kultúrnych dejín.",
+        "Sviatok pripomína, že jazyk a písmo môžu sprístupniť vzdelanie širšiemu okruhu ľudí."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "07-05"
+    },
+    {
+      "id": "event:sk:sviatok-vsetkych-svatych",
+      "kind": "event",
+      "country": "sk",
+      "title": "Sviatok všetkých svätých",
+      "matchName": "Sviatok všetkých svätých",
+      "sentences": [
+        "Prvého novembra si kresťanská tradícia pripomína všetkých svätých, nielen tých, ktorí majú vlastný deň v kalendári.",
+        "Sviatok sa odlišuje od nasledujúcej Spomienky na všetkých verných zosnulých.",
+        "V slovenskom prostredí sa však obe obdobia často spájajú s návštevami cintorínov.",
+        "Ľudia prinášajú kvety, zapaľujú sviece a spomínajú na rodinu či priateľov.",
+        "Svetlo sviec sa stalo výrazným obrazom novembrového spomínania.",
+        "Deň spája cirkevný význam s osobnou pamäťou na blízkych."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "11-01"
+    },
+    {
+      "id": "event:sk:velkonocny-pondelok",
+      "kind": "event",
+      "country": "sk",
+      "title": "Veľkonočný pondelok",
+      "matchName": "Veľkonočný pondelok",
+      "sentences": [
+        "Veľkonočný pondelok nasleduje po nedeli, keď kresťania slávia zmŕtvychvstanie Ježiša Krista.",
+        "Jeho dátum sa každý rok mení spolu s dátumom Veľkej noci.",
+        "Na Slovensku ho sprevádzajú zvyky šibačky a oblievačky, ktoré sa líšia podľa regiónu.",
+        "K tradičným symbolom patria aj zdobené vajíčka a jarná výzdoba.",
+        "Ľudové obyčaje majú vlastnú históriu a nie sú totožné s cirkevným obsahom sviatku.",
+        "Deň tak v sebe spája veľkonočné slávenie, návštevy a miestne tradície."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "event:sk:velky-piatok",
+      "kind": "event",
+      "country": "sk",
+      "title": "Veľký piatok",
+      "matchName": "Veľký piatok",
+      "sentences": [
+        "Veľký piatok patrí do posledných dní pred Veľkonočnou nedeľou.",
+        "Kresťania si v tento deň pripomínajú ukrižovanie a smrť Ježiša Krista.",
+        "Súčasťou liturgie býva čítanie pašií a tichá spomienka na udalosti v Jeruzaleme.",
+        "Sviatok má pohyblivý dátum, pretože závisí od dátumu Veľkej noci.",
+        "Na Slovensku patrí do veľkonočného obdobia, ktoré vrcholí oslavou zmŕtvychvstania.",
+        "Jeho vážny tón tvorí kontrast k radosti nasledujúcej nedele."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "event:sk:vyrocie-slovenskeho-narodneho-povstania",
+      "kind": "event",
+      "country": "sk",
+      "title": "Výročie Slovenského národného povstania",
+      "matchName": "Výročie Slovenského národného povstania",
+      "sentences": [
+        "Dvadsiaty deviaty august pripomína začiatok Slovenského národného povstania v roku 1944.",
+        "Ozbrojený odpor proti nacistickému Nemecku a domácemu režimu mal centrum v Banskej Bystrici.",
+        "Do povstania sa zapojili vojaci, partizáni aj civilisti rôzneho pôvodu.",
+        "Hoci bolo vojensky potlačené, odpor pokračoval aj v ďalších mesiacoch.",
+        "Povstanie je dôležitou súčasťou dejín protifašistického zápasu na Slovensku.",
+        "Sviatok pripomína odvahu účastníkov aj civilné obete bojov a represálií."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "08-29"
+    },
+    {
+      "id": "event:sk:zjavenie-pana-traja-krali",
+      "kind": "event",
+      "country": "sk",
+      "title": "Zjavenie Pána (Traja králi)",
+      "matchName": "Zjavenie Pána (Traja králi)",
+      "sentences": [
+        "Šiesty január sa v kresťanskej tradícii nazýva Zjavenie Pána.",
+        "Evanjeliový príbeh rozpráva o mudrcoch, ktorí prišli za novonarodeným Ježišom do Betlehema.",
+        "Ľudové pomenovanie Traja králi sa vžilo, hoci biblický text ich počet výslovne neurčuje.",
+        "Na Slovensku deň sprevádza koledovanie a v niektorých obciach aj požehnávanie domov.",
+        "Dátum uzatvára hlavné vianočné sviatky a otvára ďalšiu časť cirkevného roka.",
+        "Sviatok ukazuje, ako sa biblický motív rozvinul do miestnych obyčají."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "01-06"
+    },
+    {
+      "id": "event:sk:stedry-den",
+      "kind": "event",
+      "country": "sk",
+      "title": "Štedrý deň",
+      "matchName": "Štedrý deň",
+      "sentences": [
+        "Dvadsiaty štvrtý december je v slovenskom prostredí večerom rodinného stretnutia pred vianočnými sviatkami.",
+        "Štedrovečerná večera má rôzne podoby podľa kraja a rodinných zvykov.",
+        "Na stole sa môžu objaviť oplátky, kapustnica, ryba alebo jedlá pripomínajúce miestnu tradíciu.",
+        "K večeru patrí stromček, koledy a obdarúvanie.",
+        "V kresťanskom kalendári ide o predvečer slávnosti narodenia Ježiša Krista.",
+        "Štedrý deň tak spája domácu pohodu, zvykové jedlá a náboženský príbeh Vianoc."
+      ],
+      "sources": [
+        {
+          "title": "Slov-Lex – zákon 241/1993 Z. z.",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "12-24"
+    },
+    {
+      "id": "event:cz:1-svatek-vanocni",
+      "kind": "event",
+      "country": "cz",
+      "title": "1. svátek vánoční",
+      "matchName": "1. svátek vánoční",
+      "sentences": [
+        "První svátek vánoční připadá na 25. prosince a v křesťanské tradici připomíná narození Ježíše Krista.",
+        "Biblické vyprávění umisťuje jeho narození do Betléma a spojuje je s příběhem pastýřů.",
+        "Vánoce se postupně staly také časem rodinných setkání a společných zvyků.",
+        "V českém prostředí k nim patří koledy, betlémy a slavnostně vyzdobené domovy.",
+        "Po štědrovečerních přípravách bývá tento den klidnější příležitostí k návštěvám blízkých.",
+        "Náboženský příběh a rodinná tradice se tak setkávají v jednom z nejvýraznějších dní roku."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "12-25"
+    },
+    {
+      "id": "event:cz:2-svatek-vanocni",
+      "kind": "event",
+      "country": "cz",
+      "title": "2. svátek vánoční",
+      "matchName": "2. svátek vánoční",
+      "sentences": [
+        "Druhý svátek vánoční 26. prosince je v křesťanském kalendáři spojený se svatým Štěpánem.",
+        "Podle tradice patřil k prvním jáhnům a bývá označován za prvního křesťanského mučedníka.",
+        "V českých zemích se tento den pojí také s koledováním a návštěvami.",
+        "K vánočním písním a místním obyčejům se přidává pokračování rodinných setkání.",
+        "Po dvou předchozích dnech má svátek vlastní příběh, nejde jen o prodloužení Štědrého dne.",
+        "Připomíná, že vánoční období má v církevní i lidové tradici několik různých významů."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "12-26"
+    },
+    {
+      "id": "event:cz:den-hrdinu-druheho-odboje",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den hrdinů druhého odboje",
+      "matchName": "Den hrdinů druhého odboje",
+      "sentences": [
+        "Osmnáctý červen připomíná parašutisty, kteří v roce 1942 vzdorovali nacistické přesile v pražském kostele svatých Cyrila a Metoděje.",
+        "Do boje se dostali po atentátu na zastupujícího říšského protektora Reinharda Heydricha.",
+        "Úkryt jim pomáhali zajišťovat lidé z domácího odboje, kteří tím riskovali vlastní životy.",
+        "Sedm mužů se po dlouhém boji nevzdalo a v kryptě zemřelo.",
+        "Pamětní den vzdává úctu jim i celé síti spolupracovníků, bez níž by odbojová akce nebyla možná.",
+        "Připomíná cenu odporu proti okupaci a odvahu jednotlivců tváří v tvář teroru."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Vojenský historický ústav Praha",
+          "url": "https://www.vhu.cz/muzea/ostatni-expozice/krypta/historie-operace-anthropoid/"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "06-18"
+    },
+    {
+      "id": "event:cz:den-narodniho-vzdoru",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den národního vzdoru",
+      "matchName": "Den národního vzdoru",
+      "sentences": [
+        "Sedmadvacátý květen se vztahuje k útoku československých parašutistů na Reinharda Heydricha v roce 1942.",
+        "Operace Anthropoid byla připravena československým zahraničním odbojem a provedena v okupované Praze.",
+        "Účastníci i jejich pomocníci počítali s mimořádným nebezpečím.",
+        "Nacistická odveta přinesla popravy, zatýkání a vyhlazení obcí Lidice a Ležáky.",
+        "Den národního vzdoru připomíná odbojové rozhodnutí i utrpení lidí, kteří na ně doplatili.",
+        "Pomáhá vnímat okupaci jako dobu konkrétních lidských rozhodnutí, nejen jako sled vojenských událostí."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Vojenský historický ústav Praha",
+          "url": "https://www.vhu.cz/muzea/ostatni-expozice/krypta/historie-operace-anthropoid/"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "05-27"
+    },
+    {
+      "id": "event:cz:den-obnovy-samostatneho-ceskeho-statu-novy-rok",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den obnovy samostatného českého státu; Nový rok",
+      "matchName": "Den obnovy samostatného českého státu; Nový rok",
+      "sentences": [
+        "Prvního ledna 1993 vznikla Česká republika jako samostatný stát.",
+        "Stalo se tak po dohodnutém rozdělení České a Slovenské Federativní Republiky.",
+        "Nový stát převzal vlastní ústavní instituce a začal samostatně vystupovat v zahraničí.",
+        "Společná historie s dnešním Slovenskem ovšem pokračuje v jazyce, rodinných vazbách a kultuře.",
+        "Stejné datum je i začátkem kalendářního roku, proto se v jednom dni setkává soukromé bilancování s veřejnou pamětí.",
+        "Svátek připomíná vznik státu i odpovědnost za jeho demokratické fungování."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "01-01"
+    },
+    {
+      "id": "event:cz:den-odchodu-okupacnich-vojsk",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den odchodu okupačních vojsk",
+      "matchName": "Den odchodu okupačních vojsk",
+      "sentences": [
+        "Pětadvacátý červen připomíná dokončení odchodu sovětských vojsk z Československa v roce 1991.",
+        "Vojáci byli v zemi rozmístěni od invaze vojsk Varšavské smlouvy v srpnu 1968.",
+        "Jejich přítomnost trvala déle než dvě desetiletí a ovlivňovala každodenní život mnoha obcí.",
+        "Po listopadu 1989 se otevřelo jednání o stažení, které probíhalo postupně.",
+        "Odchod posledních jednotek se stal důležitým znakem obnovené svrchovanosti státu.",
+        "Pamětní den proto propojuje rok 1968, pád komunistického režimu a dokončení jedné etapy návratu k samostatnému rozhodování."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "06-25"
+    },
+    {
+      "id": "event:cz:den-pamatky-jana-palacha",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den památky Jana Palacha",
+      "matchName": "Den památky Jana Palacha",
+      "sentences": [
+        "Šestnáctý leden připomíná den, kdy se v roce 1969 na Václavském náměstí upálil student Jan Palach.",
+        "Jeho čin byl protestem proti rezignaci společnosti po sovětské okupaci a proti omezování svobod.",
+        "Palach zemřel o tři dny později a jeho pohřeb se stal velkým veřejným shromážděním.",
+        "Jeho jméno se znovu výrazně připomínalo při demonstracích na začátku roku 1989.",
+        "Pamětní den vyzývá k přemýšlení o osobní odvaze i o nebezpečí zoufalství v nesvobodě.",
+        "Uctít Palachovu památku znamená také nezapomenout na dobu, proti níž svým činem vystoupil."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Ústav pro studium totalitních režimů",
+          "url": "https://www.ustrcr.cz/vystavy/vystava-jan-palach-69/"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "01-16"
+    },
+    {
+      "id": "event:cz:den-pamatky-obeti-invaze-a-nasledne-okupace-vojsky-varsavske-smlouvy",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den památky obětí invaze a následné okupace vojsky Varšavské smlouvy",
+      "matchName": "Den památky obětí invaze a následné okupace vojsky Varšavské smlouvy",
+      "sentences": [
+        "Jednadvacátý srpen připomíná invazi vojsk Varšavské smlouvy do Československa v roce 1968.",
+        "Vojenský zásah ukončil pokus o politické uvolnění známý jako pražské jaro.",
+        "Okupaci provázelo násilí, oběti na životech a postupné omezování veřejného života.",
+        "Následná normalizace přinesla cenzuru, čistky i tlak na každodenní přizpůsobení.",
+        "Pamětní den vzdává úctu lidem, kteří při invazi a během okupace zemřeli nebo byli postiženi.",
+        "Připomíná, jak křehká je možnost rozhodovat o vlastní zemi bez cizí vojenské moci."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "08-21"
+    },
+    {
+      "id": "event:cz:den-pamatky-obeti-komunistickeho-rezimu",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den památky obětí komunistického režimu",
+      "matchName": "Den památky obětí komunistického režimu",
+      "sentences": [
+        "Sedmadvacátého června 1950 byla po vykonstruovaném procesu popravena politička Milada Horáková.",
+        "Datum se stalo symbolem politických represí komunistického režimu.",
+        "Pronásledování postihlo odpůrce moci, jejich rodiny i lidi obviněné na základě smyšlených důkazů.",
+        "Patřily k němu věznění, nucené práce, ztráta zaměstnání i popravy.",
+        "Pamětní den připomíná konkrétní lidské osudy a potřebu zkoumat minulost bez zamlčování.",
+        "Příběh Milady Horákové ukazuje, co se stane, když soudy přestanou chránit spravedlnost."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "06-27"
+    },
+    {
+      "id": "event:cz:den-pamatky-obeti-vyhlazeni-obce-lidice",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den památky obětí vyhlazení obce Lidice",
+      "matchName": "Den památky obětí vyhlazení obce Lidice",
+      "sentences": [
+        "Desátého června 1942 nacisté zničili obec Lidice jako součást odvety po atentátu na Reinharda Heydricha.",
+        "Muži byli zastřeleni, ženy deportovány a děti násilně odděleny od svých rodin.",
+        "Domy byly zbořeny a okupanti usilovali o vymazání jména obce z mapy.",
+        "Zpráva o Lidicích vyvolala silnou odezvu i za hranicemi Československa.",
+        "Dnešní památník uchovává jména obětí a příběhy jednotlivých rodin.",
+        "Pamětní den připomíná, že válečný teror dopadal na konkrétní lidi v jejich domovech."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Památník Lidice",
+          "url": "https://www.lidice-memorial.cz/vystavy-a-akce/putovni-vystavy/lidice-pribeh-ceske-vsi/"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "06-10"
+    },
+    {
+      "id": "event:cz:den-pamatky-obeti-vyhlazeni-terezinskeho-rodinneho-tabora-v-osvetimi-brezince",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den památky obětí vyhlazení terezínského rodinného tábora v Osvětimi-Březince",
+      "matchName": "Den památky obětí vyhlazení terezínského rodinného tábora v Osvětimi-Březince",
+      "sentences": [
+        "V noci z 8. na 9. března 1944 nacisté v Osvětimi-Březince zavraždili tisíce Židů deportovaných z Terezína.",
+        "Takzvaný terezínský rodinný tábor byl součástí systému deportací a vyhlazování.",
+        "Vězni v něm mohli po určitou dobu zůstat se svými rodinami, což vzbuzovalo falešnou naději.",
+        "Rozhodnutí o jejich vraždě ukázalo skutečný účel nacistické politiky.",
+        "Pamětní den vrací pozornost ke jménům a příběhům lidí, kteří byli dlouho vnímáni jen jako číslo.",
+        "Připomíná také úlohu Terezína jako místa, odkud vedla cesta do vyhlazovacích táborů."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "03-09"
+    },
+    {
+      "id": "event:cz:den-pristoupeni-ceske-republiky-k-evropske-unii",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den přistoupení České republiky k Evropské unii",
+      "matchName": "Den přistoupení České republiky k Evropské unii",
+      "sentences": [
+        "Prvního května 2004 vstoupila Česká republika spolu s dalšími devíti zeměmi do Evropské unie.",
+        "Vstupu předcházela dlouhá vyjednávání, úpravy zákonů a české referendum v roce 2003.",
+        "Členství přineslo účast na společném rozhodování evropských institucí.",
+        "Pro obyvatele se postupně rozšířily možnosti cestovat, studovat a pracovat v dalších členských zemích.",
+        "Sjednocená pravidla se dotýkají také obchodu, ochrany spotřebitelů nebo životního prostředí.",
+        "Datum připomíná velké rozšíření Unie i místo České republiky v evropské spolupráci."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "EUR-Lex",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=legissum:e01107"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "05-01"
+    },
+    {
+      "id": "event:cz:den-pristupu-ceske-republiky-k-severoatlanticke-smlouve-nato",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den přístupu České republiky k Severoatlantické smlouvě (NATO)",
+      "matchName": "Den přístupu České republiky k Severoatlantické smlouvě (NATO)",
+      "sentences": [
+        "Dvanáctého března 1999 se Česká republika stala členem Severoatlantické aliance.",
+        "Ve stejné vlně přistoupily také Polsko a Maďarsko.",
+        "NATO vzniklo na základě smlouvy z roku 1949 a stojí na spolupráci členských států v oblasti bezpečnosti.",
+        "Členství zahrnuje společné závazky i účast na rozhodování o obraně.",
+        "Pro Českou republiku šlo o důležitý krok v zahraniční politice po konci studené války.",
+        "Pamětní den připomíná, že bezpečnost státu se pojí také s odpovědností vůči spojencům."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "EUR-Lex",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=LEGISSUM:nato"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "03-12"
+    },
+    {
+      "id": "event:cz:den-rodin",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den rodin",
+      "matchName": "Den rodin",
+      "sentences": [
+        "Patnáctý květen je věnován rodinám a různým podobám společného života.",
+        "Mezinárodní den rodin vyhlásila Organizace spojených národů, aby upozornila na jejich význam pro společnost.",
+        "Rodina může být místem péče, podpory i předávání zkušeností mezi generacemi.",
+        "Současně čelí výzvám, jako je dostupné bydlení, péče o děti nebo slaďování práce a soukromí.",
+        "Významný den nabízí prostor mluvit o potřebách dětí, rodičů i pečujících osob.",
+        "Připomíná, že dobré podmínky pro rodiny vznikají také ve školách, obcích a veřejných službách."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "05-15"
+    },
+    {
+      "id": "event:cz:den-samizdatu",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den samizdatu",
+      "matchName": "Den samizdatu",
+      "sentences": [
+        "Dvanáctý říjen připomíná samizdat, tedy šíření textů mimo státem kontrolované vydávání.",
+        "V době komunistické cenzury lidé opisovali knihy, časopisy i zprávy a předávali je z ruky do ruky.",
+        "Tato práce vyžadovala čas, techniku i ochotu podstoupit postih.",
+        "Samizdat pomáhal uchovávat nezávislou literaturu a poskytoval prostor pro svobodnou debatu.",
+        "Mnozí čtenáři se tak dostávali k textům, které by v oficiálních knihkupectvích nenašli.",
+        "Pamětní den ukazuje, jakou cenu měla možnost psát, vydávat a číst bez cenzury."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "10-12"
+    },
+    {
+      "id": "event:cz:den-slovanskych-verozvestu-cyrila-a-metodeje",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den slovanských věrozvěstů Cyrila a Metoděje",
+      "matchName": "Den slovanských věrozvěstů Cyrila a Metoděje",
+      "sentences": [
+        "Pátý červenec připomíná působení bratří Cyrila a Metoděje na Velké Moravě v devátém století.",
+        "Přišli se snahou zpřístupnit křesťanské učení v jazyce, kterému místní lidé rozuměli.",
+        "Cyril vytvořil hlaholici, písmo spojené s nejstaršími slovanskými liturgickými texty.",
+        "Metoděj pokračoval v misii a podílel se na utváření místní církevní správy.",
+        "Jejich žáci pak šířili slovanskou písemnou kulturu dál.",
+        "Svátek připomíná význam jazyka, vzdělanosti a kulturního setkávání pro dějiny českých zemí."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "07-05"
+    },
+    {
+      "id": "event:cz:den-upaleni-mistra-jana-husa",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den upálení mistra Jana Husa",
+      "matchName": "Den upálení mistra Jana Husa",
+      "sentences": [
+        "Šestého července 1415 byl v Kostnici upálen kazatel a univerzitní mistr Jan Hus.",
+        "Kritizoval některé poměry v církvi a zdůrazňoval odpovědnost za pravdu i mravní život.",
+        "Na kostnický koncil přijel obhajovat své názory, ale byl odsouzen jako kacíř.",
+        "Jeho smrt výrazně ovlivnila české náboženské a politické dějiny.",
+        "Na Husovo učení navázalo reformní hnutí, jehož podoby se v dalších letech měnily.",
+        "Státní svátek připomíná osobnost spojenou s otázkou svědomí a svobody přesvědčení."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "07-06"
+    },
+    {
+      "id": "event:cz:den-vzdelanosti",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den vzdělanosti",
+      "matchName": "Den vzdělanosti",
+      "sentences": [
+        "Sedmý duben připomíná založení pražské univerzity roku 1348.",
+        "Univerzita Karlova patří k nejstarším vysokým školám ve střední Evropě.",
+        "Její vznik otevřel domácím studentům širší možnost studovat teologii, právo, lékařství i svobodná umění.",
+        "Ve středověku byla univerzita také místem debat, které zasahovaly do veřejného života.",
+        "Významný den upozorňuje na dlouhou tradici vzdělávání v českých zemích.",
+        "Připomíná, že školy nejsou jen budovy, ale společenství učitelů, studentů a sdíleného poznání."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "04-07"
+    },
+    {
+      "id": "event:cz:den-vzniku-samostatneho-ceskoslovenskeho-statu",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den vzniku samostatného československého státu",
+      "matchName": "Den vzniku samostatného československého státu",
+      "sentences": [
+        "Dvacátého osmého října 1918 byl v Praze vyhlášen samostatný československý stát.",
+        "Rozpad Rakouska-Uherska na konci první světové války umožnil uskutečnit dlouhodobý politický cíl.",
+        "Nový stát vznikal díky domácímu i zahraničnímu úsilí a postupně vytvářel vlastní instituce.",
+        "Jeho dějiny pak zahrnovaly demokratické období, okupaci, poválečné změny i dlouhou komunistickou vládu.",
+        "Datum se proto vztahuje nejen k jednomu dni, ale k začátku společného příběhu Čechů a Slováků.",
+        "Státní svátek připomíná vznik republiky i odpovědnost za její demokratické hodnoty."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "10-28"
+    },
+    {
+      "id": "event:cz:den-valecnych-veteranu",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den válečných veteránů",
+      "matchName": "Den válečných veteránů",
+      "sentences": [
+        "Jedenáctý listopad připomíná konec bojů první světové války v roce 1918.",
+        "Příměří na západní frontě začalo platit jedenáctou hodinu dopoledne.",
+        "V mnoha zemích se tento den stal příležitostí uctít vojáky, kteří prošli válkami a službou v zahraničních misích.",
+        "Symbolem památky bývá červený vlčí mák, spojovaný s krajinou bojišť první světové války.",
+        "V České republice připomíná veterány minulých konfliktů i současné služby.",
+        "Den vybízí k poděkování žijícím a k tiché vzpomínce na ty, kteří se domů nevrátili."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "11-11"
+    },
+    {
+      "id": "event:cz:den-ceske-statnosti",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den české státnosti",
+      "matchName": "Den české státnosti",
+      "sentences": [
+        "Dvacátý osmý září je spojený se svatým Václavem, patronem české země.",
+        "Kníže Václav žil v první polovině desátého století a stal se významnou postavou raných českých dějin.",
+        "Podle tradice byl zavražděn ve Staré Boleslavi svým bratrem Boleslavem a jeho družinou.",
+        "Jeho obraz se během staletí proměňoval a stal se symbolem české státnosti.",
+        "Václavské jméno nesou chrámy, náměstí i umělecká díla.",
+        "Svátek tak spojuje historickou osobnost s otázkou, jak si země připomíná vlastní počátky."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "09-28"
+    },
+    {
+      "id": "event:cz:den-ceske-vlajky",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den české vlajky",
+      "matchName": "Den české vlajky",
+      "sentences": [
+        "Třicátý březen je věnován české státní vlajce.",
+        "Její dnešní podoba vznikla roku 1920 pro tehdejší Československo.",
+        "Modrý klín doplnil původní bíločervené pruhy a vytvořil znak snadno rozpoznatelný mezi jinými vlajkami.",
+        "Po vzniku samostatné České republiky zůstala tato podoba státní vlajkou.",
+        "Objevuje se na veřejných budovách, při slavnostech i při významných sportovních událostech.",
+        "Pamětní den připomíná historii symbolu, který je pro mnoho lidí nejviditelnějším znamením státu."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "03-30"
+    },
+    {
+      "id": "event:cz:kvetnove-povstani-ceskeho-lidu",
+      "kind": "event",
+      "country": "cz",
+      "title": "Květnové povstání českého lidu",
+      "matchName": "Květnové povstání českého lidu",
+      "sentences": [
+        "Pátého května 1945 začalo v Praze ozbrojené povstání proti nacistické okupaci.",
+        "Odbojové akce a střety však probíhaly v těchto dnech také v dalších českých městech.",
+        "Povstalci stavěli barikády, obsazovali důležité budovy a vysílali výzvy k pomoci.",
+        "Boje pokračovaly až do posledních dnů druhé světové války v Evropě.",
+        "Povstání přineslo osvobození, ale také mnoho civilních a vojenských obětí.",
+        "Významný den připomíná odvahu lidí, kteří jednali v nebezpečné době těsně před koncem války."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "05-05"
+    },
+    {
+      "id": "event:cz:mezinarodni-den-zen",
+      "kind": "event",
+      "country": "cz",
+      "title": "Mezinárodní den žen",
+      "matchName": "Mezinárodní den žen",
+      "sentences": [
+        "Osmý březen upozorňuje na práva žen a na jejich postavení ve společnosti.",
+        "Tradice dne vyrůstala z ženského hnutí a požadavků na hlasovací právo, vzdělání a důstojnou práci.",
+        "Postupně získala mezinárodní rozměr a slaví se v mnoha zemích.",
+        "Dnes může být příležitostí připomenout úspěchy žen ve vědě, kultuře, politice i každodenním životě.",
+        "Současně otevírá otázky nerovného odměňování, bezpečí a sdílení péče.",
+        "Významný den tak spojuje uznání dosažených změn s pozorností k tomu, co ještě není vyřešeno."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "03-08"
+    },
+    {
+      "id": "event:cz:pamatka-zesnulych-dusicky",
+      "kind": "event",
+      "country": "cz",
+      "title": "Památka zesnulých (Dušičky)",
+      "matchName": "Památka zesnulých (Dušičky)",
+      "sentences": [
+        "Druhého listopadu si lidé v českém prostředí připomínají zemřelé blízké.",
+        "Křesťanská tradice tento den označuje jako Vzpomínku na všechny věrné zemřelé.",
+        "Navazuje na předchozí slavnost Všech svatých, ale má odlišný význam.",
+        "Na hřbitovech se rozsvěcují svíčky a na hroby se přinášejí květiny či věnce.",
+        "Pro mnoho rodin jde o čas vyprávění, vzpomínek a společné návštěvy místa posledního odpočinku.",
+        "Světlo svící připomíná, že paměť na člověka pokračuje i po jeho smrti."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "11-02"
+    },
+    {
+      "id": "event:cz:pamatny-den-sokolstva",
+      "kind": "event",
+      "country": "cz",
+      "title": "Památný den sokolstva",
+      "matchName": "Památný den sokolstva",
+      "sentences": [
+        "Osmý říjen připomíná zatýkání členů Sokola nacisty v roce 1941.",
+        "Okupační moc zasáhla proti tělovýchovné organizaci, která byla důležitou součástí českého veřejného života.",
+        "Mnozí sokolové se zapojili do domácího odboje a pomáhali i parašutistům operace Anthropoid.",
+        "Za svou činnost čelili věznění, deportacím a popravám.",
+        "Památný den uctívá oběti a zároveň připomíná širší sokolskou myšlenku tělesné výchovy a občanské služby.",
+        "Ukazuje, že tělocvičná jednota mohla být i místem solidarity a odporu proti nesvobodě."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "10-08"
+    },
+    {
+      "id": "event:cz:svatek-prace",
+      "kind": "event",
+      "country": "cz",
+      "title": "Svátek práce",
+      "matchName": "Svátek práce",
+      "sentences": [
+        "První květen připomíná dějiny zápasu za důstojné pracovní podmínky.",
+        "Mezinárodní tradice dne se utvářela po dělnických protestech na konci devatenáctého století.",
+        "K hlavním požadavkům patřilo zkrácení pracovní doby na osm hodin denně.",
+        "Postupně se téma rozšířilo na bezpečnost práce, mzdu a možnost zaměstnanců se sdružovat.",
+        "V českém kalendáři jde o svátek, který zároveň otevírá širší otázky práce a její společenské hodnoty.",
+        "Připomíná, že mnoho dnešních pracovních pravidel vzniklo díky dlouhému úsilí předchozích generací."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "05-01"
+    },
+    {
+      "id": "event:cz:velikonocni-pondeli",
+      "kind": "event",
+      "country": "cz",
+      "title": "Velikonoční pondělí",
+      "matchName": "Velikonoční pondělí",
+      "sentences": [
+        "Velikonoční pondělí následuje po neděli, kdy křesťané slaví zmrtvýchvstání Ježíše Krista.",
+        "Jeho datum se každý rok mění spolu s datem Velikonoc.",
+        "V českých zemích se s pondělím pojí pomlázka, koledování a zdobená vejce.",
+        "Podoba těchto zvyků se liší podle kraje i rodiny.",
+        "Lidové obyčeje mají vlastní dějiny a nejsou totožné s církevním významem svátku.",
+        "Den tak spojuje jarní tradice, setkávání lidí a pokračování velikonočního období."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "event:cz:velky-patek",
+      "kind": "event",
+      "country": "cz",
+      "title": "Velký pátek",
+      "matchName": "Velký pátek",
+      "sentences": [
+        "Velký pátek patří k nejdůležitějším dnům před Velikonoční nedělí.",
+        "Křesťané si při něm připomínají ukřižování a smrt Ježíše Krista.",
+        "Bohoslužby bývají střídmé a součástí tradice je četba pašijového příběhu.",
+        "Datum svátku je pohyblivé, protože závisí na výpočtu Velikonoc.",
+        "V českém prostředí se ke dni pojily také lidové představy a zvyky spojené s přírodou.",
+        "Jeho vážný charakter vytváří přechod k velikonoční oslavě zmrtvýchvstání."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "event:cz:stedry-den",
+      "kind": "event",
+      "country": "cz",
+      "title": "Štědrý den",
+      "matchName": "Štědrý den",
+      "sentences": [
+        "Štědrý den 24. prosince předchází prvním dvěma vánočním svátkům.",
+        "V českém prostředí je spojený se slavnostní večeří, vánočním stromkem a obdarováním.",
+        "Podoba štědrovečerního stolu se liší podle rodinných a krajových tradic.",
+        "Ke dni patří také koledy, betlémy a různé obyčeje spojené s očekáváním.",
+        "V křesťanském kalendáři jde o předvečer oslavy narození Ježíše Krista.",
+        "Pro mnoho lidí je důležitý i bez náboženského významu jako chvíle společného setkání."
+      ],
+      "sources": [
+        {
+          "title": "e-Sbírka – zákon 245/2000 Sb.",
+          "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        }
+      ],
+      "reviewedAt": "2026-12-03",
+      "monthDay": "12-24"
     }
   ]
 }
