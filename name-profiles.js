@@ -2,7 +2,7 @@
 (function(root){
  const curated={
  Svatoslav:{lead:'Slovanské jméno',text:'Svatoslav je mužské křestní jméno slovanského původu. Vykládá se jako „silou silný“. Další variantou je Světoslav; ženským protějškem je Svatoslava.',extra:'V českém kalendáři má svátek 3. prosince.',url:'https://cs.wikipedia.org/wiki/Svatoslav_(jméno)',title:'Wikipedie – Svatoslav (jméno)'},
- Svatoslava:{lead:'Slovanské jméno',text:'Svatoslava je ženským protějškem slovanského jména Svatoslav. Obě podoby mají v českém kalendáři svátek 3. prosince.',extra:'',url:'https://cs.wikipedia.org/wiki/Svatoslav_(jméno)',title:'Wikipedie – Svatoslav (jméno)',fixed:true},
+ Svatoslava:{lead:'Slovanské jméno',text:'Svatoslava je ženským protějškem slovanského jména Svatoslav. Obě podoby mají v českém kalendáři svátek 3. prosince.',extra:'',url:'https://cs.wikipedia.org/wiki/Svatoslav_(jméno)',title:'Wikipedie – Svatoslav (jméno)',fixed:true,sharedWith:'Svatoslav'},
  Xenie:{lead:'Jméno řeckého původu',text:'Xenie je ženské křestní jméno řeckého původu. Jeho význam se vykládá jako „pohostinná“ nebo „milující hosty“. V českém kalendáři připadá svátek na 27. listopadu.',extra:'Domácí podoby jsou například Xeňa, Xena, Xenka, Xený a Xenuše. V jiných jazycích se používají i podoby Xénia, Ksenia, Oksana či Xenia.',url:'https://cs.wikipedia.org/wiki/Xenie_(jméno)',title:'Wikipedie – Xenie'},
  Jan:{lead:'Krátké jméno s dlouhou historií',text:'Jan pochází z hebrejského jména Jóchanán. Jeho význam se obvykle překládá jako „Hospodin je milostivý“.',extra:'Domácí podoby: Honza, Honzík, Jenda a Jeník.',url:'https://cs.wiktionary.org/wiki/Jan',title:'Wikislovník – Jan'},
  Hubert:{lead:'Jméno spojené s bystrou myslí',text:'Hubert má germánské kořeny. Původní podoba Hugberaht spojuje výrazy pro mysl a jas či zářivost. Význam se proto vykládá jako člověk jasné mysli nebo duchaplný.',extra:'Ve světě: italsky Uberto, španělsky Huberto.',url:'https://cs.wikipedia.org/wiki/Hubert',title:'Wikipedie – Hubert'},
@@ -233,10 +233,11 @@
   }
   if(profiles.length)draw(profiles);
   // Show known names at once, then enrich source copy without delaying the other cards.
-  for(const name of currentNames)if(curated[name])profiles.push({...curated[name],lead:name+' · '+curated[name].lead,kind:'name'});
+  const profileNames=currentNames.filter(name=>!curated[name]?.sharedWith||!currentNames.includes(curated[name].sharedWith));
+  for(const name of profileNames)if(curated[name])profiles.push({...curated[name],lead:name+' · '+curated[name].lead,kind:'name'});
   if(profiles.length)draw(profiles);
   await Promise.all([
-   ...currentNames.map(async name=>{
+   ...profileNames.map(async name=>{
     const data=await lookup(name);if(ticket!==sequence||!data)return;
     const entry={...data,lead:name+' · '+data.lead,kind:'name'};
     const index=profiles.findIndex(profile=>profile.kind==='name'&&profile.lead.startsWith(name+' · '));
