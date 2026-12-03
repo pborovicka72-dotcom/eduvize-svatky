@@ -11,6 +11,8 @@ from pathlib import Path
 BIRTHMINDER_URL = "https://birthminder.app/credits/cs-name-days-revisions.tsv"
 BEDA_URL = "https://kalendar.beda.cz"
 NAME = re.compile(r"[^\W\d_]+(?:[ -][^\W\d_]+)*\Z", re.UNICODE)
+# The upstream name list also contains a traditional feast on 2 February.
+NON_NAME_OBSERVANCES = {"02-02": {"Hromnice"}}
 
 
 def split_names(value):
@@ -77,6 +79,12 @@ def enrich(calendar, primary, birthminder, beda_year, beda):
                         counts["beda"].add((key, name))
                         if BEDA_URL not in sources:
                             sources.append(BEDA_URL)
+        observances = NON_NAME_OBSERVANCES.get(key, set())
+        if observances:
+            for name in observances:
+                if name in merged and not any(event["name"] == name for event in entry["holidays"]):
+                    entry["holidays"].append({"name": name, "type": "significant", "day_off": False})
+            merged = [name for name in merged if name not in observances]
         entry["nameday"] = ", ".join(merged)
         entry.pop("nameday_supplement_source", None)
         entry.pop("nameday_supplement_license", None)
