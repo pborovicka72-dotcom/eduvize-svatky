@@ -696,6 +696,10 @@
         {
           "title": "Slov-Lex – zákon 241/1993 Z. z.",
           "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        },
+        {
+          "title": "Ústav pamäti národa",
+          "url": "https://www.upn.gov.sk/sk/29-august-1944---zaciatok-slovenskeho-narodneho-povstania/"
         }
       ],
       "reviewedAt": "2026-12-03",
@@ -803,7 +807,7 @@
         "Osmnáctý červen připomíná parašutisty, kteří v roce 1942 vzdorovali nacistické přesile v pražském kostele svatých Cyrila a Metoděje.",
         "Do boje se dostali po atentátu na zastupujícího říšského protektora Reinharda Heydricha.",
         "Úkryt jim pomáhali zajišťovat lidé z domácího odboje, kteří tím riskovali vlastní životy.",
-        "Sedm mužů se po dlouhém boji nevzdalo a v kryptě zemřelo.",
+        "Sedm mužů po dlouhém boji zemřelo v kostele a jeho kryptě.",
         "Pamětní den vzdává úctu jim i celé síti spolupracovníků, bez níž by odbojová akce nebyla možná.",
         "Připomíná cenu odporu proti okupaci a odvahu jednotlivců tváří v tvář teroru."
       ],
@@ -877,17 +881,21 @@
       "title": "Den odchodu okupačních vojsk",
       "matchName": "Den odchodu okupačních vojsk",
       "sentences": [
-        "Pětadvacátý červen připomíná dokončení odchodu sovětských vojsk z Československa v roce 1991.",
+        "Pětadvacátého června 1991 byl podepsán závěrečný protokol o odsunu sovětských vojsk z Československa.",
         "Vojáci byli v zemi rozmístěni od invaze vojsk Varšavské smlouvy v srpnu 1968.",
         "Jejich přítomnost trvala déle než dvě desetiletí a ovlivňovala každodenní život mnoha obcí.",
         "Po listopadu 1989 se otevřelo jednání o stažení, které probíhalo postupně.",
-        "Odchod posledních jednotek se stal důležitým znakem obnovené svrchovanosti státu.",
+        "Podpis protokolu se stal důležitým znakem obnovené svrchovanosti státu.",
         "Pamětní den proto propojuje rok 1968, pád komunistického režimu a dokončení jedné etapy návratu k samostatnému rozhodování."
       ],
       "sources": [
         {
           "title": "e-Sbírka – zákon 245/2000 Sb.",
           "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Vojenský historický ústav Praha",
+          "url": "https://www.vhu.cz/pred-35-lety-dokonceni-odsunu-sovetske-armady/"
         }
       ],
       "reviewedAt": "2026-12-03",
@@ -1011,6 +1019,10 @@
         {
           "title": "e-Sbírka – zákon 245/2000 Sb.",
           "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Institut Terezínské iniciativy",
+          "url": "https://www.holocaust.cz/dejiny/ghetto-terezin/deportace-terezin/terezinsky-rodinny-tabor-v-osvetimi-birkenau-1943/"
         }
       ],
       "reviewedAt": "2026-12-03",
@@ -1088,6 +1100,10 @@
         {
           "title": "e-Sbírka – zákon 245/2000 Sb.",
           "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Organizace spojených národů",
+          "url": "https://www.un.org/en/observances/international-day-of-families"
         }
       ],
       "reviewedAt": "2026-12-03",
@@ -1364,6 +1380,10 @@
         {
           "title": "e-Sbírka – zákon 245/2000 Sb.",
           "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Ústav pro studium totalitních režimů",
+          "url": "https://www.ustrcr.cz/data/pdf/vystavy/sokol/panel27.pdf"
         }
       ],
       "reviewedAt": "2026-12-03",
