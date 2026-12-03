@@ -8,17 +8,22 @@ assert.equal(catalog.schemaVersion,1);
 const ids=new Set();
 for(const entry of catalog.entries){
  assert.ok(!ids.has(entry.id),entry.id);ids.add(entry.id);
- assert.equal(entry.country,'cz');
+ assert.ok(['cz','sk'].includes(entry.country),entry.id);
  assert.ok(entry.sentences.length>=6,entry.id);
  assert.ok(entry.sentences.every(sentence=>/[.!?]$/.test(sentence)),entry.id);
  assert.ok(entry.sentences.join(' ').length>=300,entry.id);
  assert.ok(entry.sources.every(source=>source.title&&source.url.startsWith('https://')),entry.id);
  assert.ok(!/Následující tabulka uvádí četnost jména/i.test(entry.sentences.join(' ')),entry.id);
  if(entry.kind==='name'){
-  assert.ok(Object.values(calendar.cz).some(day=>day.nameday.split(/[,;/]/).map(s=>s.trim()).includes(entry.relatedTo||entry.title)),entry.id);
+  assert.ok(Object.values(calendar[entry.country]).some(day=>day.nameday.split(/[,;/]/).map(s=>s.trim()).includes(entry.relatedTo||entry.title)),entry.id);
  }else{
-  assert.ok(Object.entries(calendar.cz).some(([day,value])=>(!entry.monthDay||day.endsWith(entry.monthDay))&&value.holidays.some(event=>event.name===entry.matchName)),entry.id);
+  assert.ok(Object.entries(calendar[entry.country]).some(([day,value])=>(!entry.monthDay||day.endsWith(entry.monthDay))&&value.holidays.some(event=>event.name===entry.matchName)),entry.id);
  }
+}
+for (const country of ['cz', 'sk']) {
+ const eventNames = new Set(Object.values(calendar[country]).flatMap(day => day.holidays.map(event => event.name)));
+ const authoredNames = new Set(catalog.entries.filter(entry => entry.country === country && entry.kind === 'event').map(entry => entry.matchName));
+ assert.deepEqual(authoredNames, eventNames, `${country}: every calendar event needs its own text`);
 }
 let reads=0;
 const scope={fetch:async()=>{reads++;return {ok:true,json:async()=>catalog};}};
@@ -31,4 +36,5 @@ assert.equal((await api.events('2026-05-08',[{name:'Den vítězství'}],'cz'))[0
 assert.equal((await api.events('2026-05-08',[{name:'Jiný svátek'}],'cz')).length,0);
 assert.equal(reads,1);
 assert.equal(api.asProfile(await api.name('Xenie','cz')).sentences.length,7);
+assert.equal(api.asProfile({kind:'name',country:'sk',sentences:['Text.'],sources:[{url:'https://example.com',title:'Zdroj'}]}).lead,'Pôvod a význam mena');
 console.log(`Editorial catalog: ${catalog.entries.length} verified entries, calendar matches, single fetch`);
