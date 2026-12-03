@@ -49,3 +49,16 @@ body.holiday-editorial section.hero.edu-output-header>div:first-child{border:0;p
 body.holiday-editorial .holiday-compact .holiday-feature-label{font-size:var(--edu-header-meta,22px);line-height:1.2;flex:0 0 auto}
 
 .holiday-compact .holiday-feature-note[data-namedays]{display:block}
+/* Today's name or holiday remains the clear header headline in each segment. */
+body.calendar-reading.holiday-editorial .holiday-feature-title{font-weight:800;letter-spacing:-.015em}
+body.calendar-reading.holiday-editorial .holiday-feature-label{font-weight:700}
+
+.holiday-feature-label[hidden]{display:none!important}
+
+/* The shared NSP header owns the physical type scale in every segment. */
+body.holiday-editorial .holiday-feature-label,
+body.holiday-editorial .holiday-compact .holiday-feature-label{font-size:var(--edu-header-meta,24px);line-height:1.2}
+body.holiday-editorial .holiday-feature-title,
+body.holiday-editorial .holiday-compact .holiday-feature-title{font-size:var(--edu-header-title,54px);line-height:1.12}
+body.calendar-reading.holiday-editorial .holiday-feature-label{display:none!important}
+body.calendar-reading.holiday-editorial .holiday-feature-note[data-namedays]{display:none!important}
