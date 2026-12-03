@@ -9,12 +9,13 @@ const ids=new Set();
 for(const entry of catalog.entries){
  assert.ok(!ids.has(entry.id),entry.id);ids.add(entry.id);
  assert.ok(['cz','sk'].includes(entry.country),entry.id);
- assert.ok(entry.sentences.length>=6,entry.id);
+ assert.ok(entry.sentences.length>=(entry.kind==='name'?5:6),entry.id);
  assert.ok(entry.sentences.every(sentence=>/[.!?]$/.test(sentence)),entry.id);
- assert.ok(entry.sentences.join(' ').length>=300,entry.id);
+ assert.ok(entry.sentences.join(' ').length>=(entry.kind==='name'?240:300),entry.id);
  assert.ok(entry.sources.every(source=>source.title&&source.url.startsWith('https://')),entry.id);
  assert.ok(!/Následující tabulka uvádí četnost jména/i.test(entry.sentences.join(' ')),entry.id);
  if(entry.kind==='name'){
+  assert.ok(!entry.sentences.some(sentence=>/\b(jmeniny|meniny)\b/i.test(sentence)),`${entry.id}: calendar date is already visible`);
   assert.ok(Object.values(calendar[entry.country]).some(day=>day.nameday.split(/[,;/]/).map(s=>s.trim()).includes(entry.relatedTo||entry.title)),entry.id);
  }else{
   assert.ok(Object.entries(calendar[entry.country]).some(([day,value])=>(!entry.monthDay||day.endsWith(entry.monthDay))&&value.holidays.some(event=>event.name===entry.matchName)),entry.id);
