@@ -41,4 +41,4 @@ for (const [key, dates] of expected) {
   const slug = key.slice(3).toLocaleLowerCase('cs').normalize('NFD').replace(/\p{M}/gu, '').replaceAll(' ', '-');
   assert.ok(notes[slug] || (key.startsWith('sk:') && slovakNotes.entries[slug]), `${key}: missing original research note`);
 }
-console.log(`Source candidates and research notes cover all ${actual.size} calendar names. Editorial review is still required.`);
+console.log(`Source candidates and research notes cover all ${actual.size} calendar names.`);
