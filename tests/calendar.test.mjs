@@ -29,3 +29,24 @@ for (const [czech, slovak] of [
   assert.deepEqual(dates('sk'), dates('cz'), `${slovak} must match ${czech}`);
 }
 console.log('Slovak and Czech Good Friday and Easter Monday align in every supported year.');
+
+// Compute Western Easter independently, so matching two equally wrong calendars cannot pass.
+function easterSunday(year) {
+ const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4;
+ const f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3);
+ const h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4;
+ const l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+ const month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;
+ return Date.UTC(year,month-1,day);
+}
+for (const year of Array.from({length:11},(_,index)=>2025+index)) {
+ const sunday=easterSunday(year);
+ for (const [offset,czech,slovak] of [
+  [-2,'Velký pátek','Veľký piatok'],[1,'Velikonoční pondělí','Veľkonočný pondelok']
+ ]) {
+  const date=new Date(sunday+offset*86400000).toISOString().slice(0,10);
+  assert.ok(calendar.cz[date].holidays.some(holiday=>holiday.name===czech),date);
+  assert.ok(calendar.sk[date].holidays.some(holiday=>holiday.name===slovak),date);
+ }
+}
+console.log('Both calendars match independently computed Western Easter dates for 2025–2035.');
