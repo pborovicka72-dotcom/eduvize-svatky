@@ -2230,7 +2230,13 @@
       "dates": [
         "01-30"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Institutet för språk och folkminnen",
+          "url": "https://www.isof.se/utforska/kunskapsbanker/lar-dig-mer-om-arets-namn-och-handelser/namn/erna",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -2622,7 +2628,13 @@
       "dates": [
         "10-17"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "CoJeCo – Hedvika",
+          "url": "https://www.cojeco.cz/hedvika",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -2765,14 +2777,6 @@
           "role": "encyclopedia-candidate"
         }
       ]
-    },
-    {
-      "country": "cz",
-      "name": "Hromnice",
-      "dates": [
-        "02-02"
-      ],
-      "candidates": []
     },
     {
       "country": "cz",
@@ -3336,7 +3340,13 @@
         "07-15",
         "09-04"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Jména pro děti – Jindřich",
+          "url": "https://jmenaprodeti.cz/jmeno/jindrich",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -4107,7 +4117,13 @@
       "dates": [
         "07-14"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Behind the Name – Larisa",
+          "url": "https://www.behindthename.com/name/larisa",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -4613,7 +4629,13 @@
       "dates": [
         "07-22"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "CoJeCo – Magda",
+          "url": "https://www.cojeco.cz/magda",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -5208,7 +5230,13 @@
       "dates": [
         "10-19"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Jména.info – Michala",
+          "url": "https://jmena.info/jmeno/michala/",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -5273,7 +5301,13 @@
       "dates": [
         "06-18"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Jména.info – Milana",
+          "url": "https://jmena.info/jmeno/milana/",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -5395,7 +5429,13 @@
       "dates": [
         "04-05"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "CoJeCo – Miroslava",
+          "url": "https://www.cojeco.cz/miroslava",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -6674,7 +6714,13 @@
       "dates": [
         "02-06"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Behind the Name – Samantha",
+          "url": "https://www.behindthename.com/name/samantha",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -7104,7 +7150,13 @@
       "dates": [
         "12-03"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Babyonline – Svatoslava",
+          "url": "https://www.babyonline.cz/tehotenstvi/jmena-pro-miminka/svatoslava",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -7458,7 +7510,13 @@
       "dates": [
         "01-09"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Český rozhlas – Valtr",
+          "url": "https://dvojka.rozhlas.cz/valtr-7546532",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -8256,7 +8314,13 @@
       "dates": [
         "06-23"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "CoJeCo – Zdeňka",
+          "url": "https://www.cojeco.cz/zdenka",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -8392,7 +8456,13 @@
       "dates": [
         "09-25"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Jména.info – Zlatuše",
+          "url": "https://jmena.info/jmeno/zlatuse/",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "cz",
@@ -12793,7 +12863,13 @@
       "dates": [
         "03-13"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Babyname.sk – Letícia",
+          "url": "https://babyname.sk/sk/meno/leticia",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "sk",
@@ -13937,7 +14013,13 @@
       "dates": [
         "12-21"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Behind the Name – Noel",
+          "url": "https://www.behindthename.com/name/noel",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "sk",
@@ -15408,7 +15490,13 @@
       "dates": [
         "07-25"
       ],
-      "candidates": []
+      "candidates": [
+        {
+          "title": "Behind the Name – Timur",
+          "url": "https://www.behindthename.com/name/timur",
+          "role": "etymology-candidate"
+        }
+      ]
     },
     {
       "country": "sk",
