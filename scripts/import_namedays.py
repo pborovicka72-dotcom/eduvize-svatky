@@ -51,6 +51,10 @@ def main():
     if args.apply:
         target=ROOT/"calendar.json";calendar=json.loads(target.read_text())
         result=apply(calendar,records,snapshot["source"])
+        from enrich_namedays import enrich, read_birthminder, read_beda
+        beda_year, beda = read_beda(ROOT/"data/namedays-cz-beda.json")
+        result, counts = enrich(result, records, read_birthminder(ROOT/"data/namedays-cz-verified.tsv"), beda_year, beda)
+        print(f"Supplemented {counts}", flush=True)
         temporary=target.with_suffix(".tmp")
         temporary.write_text(json.dumps(result,ensure_ascii=False,separators=(",",":"))+"\n")
         temporary.replace(target)
