@@ -6,7 +6,9 @@ Výstup kalendáře používá geometrii a obsahové profily z centrálního des
 
 Ověřené texty jsou ve verzovaném katalogu `data/editorial-profiles.json`. Každý záznam obsahuje samostatné věty, datum kontroly a odkazy na zdroje faktů. Výstup načte katalog jednou a v malém segmentu zobrazí jen celé věty, které se vejdou. U vlastních textů ukazuje odkazy jako „Zdroje faktů“; starší převzaté texty si ponechávají své licenční označení.
 
-Před přidáním záznamu ověřte každé konkrétní tvrzení v uvedených zdrojích, napište text vlastními slovy a spusťte `node --test tests/editorial-catalog.test.mjs` a `python3 scripts/editorial_coverage.py`. Záznamy pro více jmen nebo svátků ve stejný den mají samostatná ID. Katalog je zatím redakčně rozpracovaný; neověřené položky nadále používají dosavadní zdrojový režim.
+Před přidáním záznamu ověřte každé konkrétní tvrzení v uvedených zdrojích, napište text vlastními slovy a spusťte `node --test tests/editorial-catalog.test.mjs` a `python3 scripts/editorial_coverage.py`. Záznamy pro více jmen nebo svátků ve stejný den mají samostatná ID. Katalog nyní obsahuje texty pro všech 34 českých a 19 slovenských typů svátků a významných dnů. Jmenné medailony zůstávají rozpracované; chybějící položky nadále používají dosavadní zdrojový režim. Před finálním vydáním musí projít `python3 scripts/editorial_coverage.py --strict`.
+
+Soubor `data/name-history-review.json` uchovává rozepsané původní poznámky ke 418 jménům. Jde o redakční podklady, nikoli o schválené medailony: zatím se uživatelům nenačítají. Faktické podklady jsou dohledatelné podle jména v heslech Jména pro děti, před publikováním každé poznámky je ale potřeba ověřit konkrétní tvrzení a zasadit je do úplného textu.
 
 - `segment-profile.js`: geometrie a priority dat.
 - `holidays-layout.js`: převod profilu na prezentační tokeny.
@@ -35,6 +37,8 @@ python3 scripts/import_namedays.py --snapshot data/namedays-cz.json --apply
 ```
 
 Původní SvátkyAPI nebylo použito pro nový import: jeho interval vrací jen 365 záznamů a například 2. listopadu zaměňuje jmeniny za Památku zesnulých. Slovenská data tato změna neupravuje.
+
+Slovenský Velký pátek a Velikonoční pondělí byly v původním exportu TESTu pro roky 2025–2035 chybně o měsíc později. V `calendar.json` jsou opravené na skutečná data; kontrola v `tests/calendar.test.mjs` je porovnává s českým kalendářem.
 
 ## Prostor pro popis a souběh událostí
 
