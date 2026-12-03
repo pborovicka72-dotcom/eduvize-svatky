@@ -208,5 +208,5 @@
  }
  root.addEventListener('resize',schedule);document.fonts?.ready.then(schedule);
  function clear(){pending.clear();++sequence;currentKey=null;current=null;pageIndex=0;if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
- root.EduvizeNameProfiles=Object.freeze({clear,present,names,extract,extractEvent,eventProfile,shorten});
+ root.EduvizeNameProfiles=Object.freeze({clear,present,names,eventProfile});
 })(window);
