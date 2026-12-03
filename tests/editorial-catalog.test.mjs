@@ -21,6 +21,9 @@ for(const entry of catalog.entries){
  }
 }
 for (const country of ['cz', 'sk']) {
+ const calendarNames = new Set(Object.values(calendar[country]).flatMap(day => day.nameday.split(',').map(name => name.trim()).filter(Boolean)));
+ const authoredNamedays = new Set(catalog.entries.filter(entry => entry.country === country && entry.kind === 'name').map(entry => entry.title));
+ assert.deepEqual(authoredNamedays, calendarNames, `${country}: every nameday needs its own text`);
  const eventNames = new Set(Object.values(calendar[country]).flatMap(day => day.holidays.map(event => event.name)));
  const authoredNames = new Set(catalog.entries.filter(entry => entry.country === country && entry.kind === 'event').map(entry => entry.matchName));
  assert.deepEqual(authoredNames, eventNames, `${country}: every calendar event needs its own text`);
