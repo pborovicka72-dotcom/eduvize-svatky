@@ -18,7 +18,7 @@
  }
  function asProfile(entry){
   if(!entry)return null;
-  return {lead:entry.kind==='name'?'Původ a význam jména':entry.title,
+  return {lead:entry.kind==='name'?(entry.country==='sk'?'Pôvod a význam mena':'Původ a význam jména'):entry.title,
    text:entry.sentences.join(' '),sentences:entry.sentences,extra:'',
    url:entry.sources[0].url,title:entry.sources[0].title,
    sources:entry.sources,originalCopy:true};
