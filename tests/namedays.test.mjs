@@ -21,9 +21,13 @@ for (const [date, day] of Object.entries(calendar.cz)) {
   const expected = snapshot.days[date.slice(5)];
   assert.ok(expected, date);
   const actual=day.nameday.split(', ').filter(Boolean);
-  assert.deepEqual(actual.slice(0,expected.length),expected,date);
+  const actualNames = expected.filter(name => name !== 'Hromnice');
+  assert.deepEqual(actual.slice(0,actualNames.length),actualNames,date);
+  if (date.endsWith('02-02')) {
+    assert.ok(day.holidays.some(event => event.name === 'Hromnice'),date);
+  }
   assert.equal(new Set(actual.map(name=>name.toLocaleLowerCase('cs'))).size,actual.length,date);
 }
 const allNames=new Set(Object.values(calendar.cz).flatMap(day=>day.nameday.split(', ')).filter(Boolean));
-assert.equal(allNames.size,486);
-console.log('All 366 source dates, primary names and 486 verified Czech names remain available.');
+assert.equal(allNames.size,485);
+console.log('All 366 source dates, 485 Czech names and Hromnice as a separate observance remain available.');
