@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "language": "cs-CZ",
+  "entries": [
+    {
+      "id": "name:xenie",
+      "kind": "name",
+      "country": "cz",
+      "title": "Xenie",
+      "sentences": [
+        "Xenie je ženské jméno řeckého původu, jehož význam se vykládá jako „pohostinná“ nebo „milující hosty“.",
+        "Původ jména tedy připomíná pohostinnost, důležitou hodnotu při setkávání s lidmi, kteří přicházejí odjinud.",
+        "Ve starověkém Řecku se slovem xenia označovalo také zvláštní pouto mezi hostem a hostitelem, které přesahovalo pouhé jednorázové přenocování.",
+        "Takové hostovské přátelství spojovalo lidi z různých obcí a zahrnovalo vzájemnou důvěru i závazky.",
+        "V češtině se užívají domácí podoby Xeňa, Xéňa, Xenka, Xený nebo Xenuše.",
+        "Blízké podoby se objevují i v dalších jazycích: na Slovensku Xénia, v angličtině Xenia a například v ruštině Ksenia.",
+        "K příbuzným jménům patří také ukrajinská Oksana, která ukazuje další jazykovou cestu od řeckého základu."
+      ],
+      "sources": [
+        {
+          "title": "Wikipedie",
+          "url": "https://cs.wikipedia.org/wiki/Xenie_(jm%C3%A9no)"
+        },
+        {
+          "title": "Oxford Academic",
+          "url": "https://academic.oup.com/edited-volume/61673/chapter-abstract/548932058"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "name:oxana",
+      "kind": "name",
+      "country": "cz",
+      "title": "Oxana",
+      "relatedTo": "Xenie",
+      "sentences": [
+        "Oxana je podoba jména Oksana, které se spojuje s ukrajinskou podobou řeckého jména Xenie.",
+        "Význam této skupiny jmen souvisí s pohostinností a s přijetím hosta.",
+        "V různých jazycích se setkáme s podobami Xénia, Xenia, Ksenia nebo Ksenija; jejich zápis se mění, původ zůstává společný.",
+        "Podoby Oxana a Oksana se liší způsobem zápisu původního jména latinkou.",
+        "Jméno tak dobře ukazuje, jak se jedno řecké jméno během staletí přizpůsobovalo výslovnosti a písmu různých zemí.",
+        "Stejný řecký základ připomíná i slovo xenia, kterým se označovalo pouto mezi hostem a hostitelem."
+      ],
+      "sources": [
+        {
+          "title": "Wikipedie",
+          "url": "https://cs.wikipedia.org/wiki/Xenie_(jm%C3%A9no)"
+        },
+        {
+          "title": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Oksana"
+        },
+        {
+          "title": "Oxford Academic",
+          "url": "https://academic.oup.com/edited-volume/61673/chapter-abstract/548932058"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "name:jan",
+      "kind": "name",
+      "country": "cz",
+      "title": "Jan",
+      "sentences": [
+        "Jan vychází z hebrejského jména Jóchanán, které se obvykle vykládá jako „Hospodin je milostivý“.",
+        "Jméno se rozšířilo do mnoha evropských jazyků a v každém z nich získalo vlastní podobu; českému Janovi odpovídají například anglický John nebo francouzský Jean.",
+        "Přestože tyto podoby znějí odlišně, sdílejí stejný starý význam.",
+        "Oblíbené české oslovení Honza nevzniklo prostým zkrácením slova Jan: souvisí s německým Hans, domácí podobou jména Johannes.",
+        "K dalším českým domácím podobám patří Jenda, Jeník, Janek nebo Jéňa.",
+        "Ženskou podobou jména je Jana.",
+        "Stopu starší podoby Ján lze v češtině dodnes slyšet ve slově svatojánský.",
+        "Jméno Jan tak propojuje hebrejský původ, evropské jazykové proměny a množství důvěrně známých českých oslovení."
+      ],
+      "sources": [
+        {
+          "title": "Wikislovník",
+          "url": "https://cs.wiktionary.org/wiki/Jan"
+        },
+        {
+          "title": "Wikipedie",
+          "url": "https://cs.wikipedia.org/wiki/Jan"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "event:cz:05-08:victory",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den vítězství",
+      "monthDay": "05-08",
+      "matchName": "Den vítězství",
+      "sentences": [
+        "Osmý květen připomíná konec druhé světové války v Evropě a kapitulaci nacistického Německa.",
+        "Bezpodmínečná kapitulace německých vojsk vstoupila v platnost 8. května 1945 ve 23:01 středoevropského času.",
+        "Na českém území však válka v tu chvíli neskončila všude stejně: některé boje pokračovaly i v následujících dnech.",
+        "V Praze se už 8. května zástupci povstalců a německých sil dohodli na zastavení bojů; první sovětské jednotky dorazily do města časně ráno 9. května.",
+        "Německé jednotky začaly po pražské dohodě odcházet z města a většina je opustila ještě před druhou hodinou ranní 9. května.",
+        "Jinde v českých zemích mezitím pokračovaly střety i pohyb ustupujících vojsk.",
+        "Rozdíl mezi datem kapitulace a pokračujícími střety vysvětluje, proč se ve vzpomínkách na konec války objevují různé dny.",
+        "Vojenský historický ústav připomíná, že lidé umírali i při posledních leteckých útocích v květnu 1945.",
+        "Svátek je tak také příležitostí připomenout si civilisty i vojáky, kteří za osvobození zaplatili životem."
+      ],
+      "sources": [
+        {
+          "title": "Úřad vlády ČR",
+          "url": "https://vlada.gov.cz/cz/media-centrum/aktualne/urad-vlady-si-pripomene-vyroci-konce-druhe-svetove-valky-slavnostnim-nasvicenim-strakovy-akademie-213342/"
+        },
+        {
+          "title": "Vojenský historický ústav",
+          "url": "https://www.vhu.cz/podrobne-posledni-dny-boju-druhe-svetove-valky-na-ceskem-uzemi/"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "event:cz:11-17:freedom",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den boje za svobodu a demokracii a Mezinárodní den studentstva",
+      "monthDay": "11-17",
+      "matchName": "Den boje za svobodu a demokracii a Mezinárodní den studentstva",
+      "sentences": [
+        "Sedmnáctý listopad propojuje dvě studentské události vzdálené přesně padesát let.",
+        "V roce 1939 nacistická okupační moc zasáhla proti českým vysokoškolákům po manifestačním pohřbu studenta Jana Opletala a uzavřela české vysoké školy.",
+        "O půl století později se studenti sešli na pražském Albertově právě k připomínce roku 1939.",
+        "Jejich průvod pokračoval do centra města, kde proti pokojné demonstraci na Národní třídě brutálně zasáhly bezpečnostní složky.",
+        "Zásah vyvolal vlnu odporu, stávky a masové protesty; o dva dny později vzniklo Občanské fórum.",
+        "Dne 27. listopadu se v Československu konala dvouhodinová generální stávka, která ukázala šíři podpory změnám.",
+        "Na konci listopadu byla z ústavy odstraněna vedoucí úloha komunistické strany a v prosinci se prezidentem stal Václav Havel.",
+        "Z jednoho studentského průvodu se tak během několika týdnů stal začátek zásadní společenské proměny.",
+        "Svátek připomíná nejen historické události, ale i roli studentů při obraně svobody."
+      ],
+      "sources": [
+        {
+          "title": "Ústav pro studium totalitních režimů",
+          "url": "https://www.ustrcr.cz/data/cesta_k_listopadu_1989/docs/Martin_Smid_ML.pdf"
+        },
+        {
+          "title": "Ústav pro studium totalitních režimů",
+          "url": "https://www.ustrcr.cz/uvod/cesta-k-listopadu-1989/kalendarium/"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "event:cz:01-27:holocaust-remembrance",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den památky obětí holocaustu",
+      "monthDay": "01-27",
+      "matchName": "Den památky obětí holocaustu a předcházení zločinům proti lidskosti",
+      "sentences": [
+        "Dne 27. ledna 1945 byl osvobozen nacistický koncentrační a vyhlazovací tábor Auschwitz-Birkenau.",
+        "Toto datum zvolila Organizace spojených národů jako každoroční den připomínky obětí holokaustu.",
+        "Holokaust znamenal systematické pronásledování a vraždění evropských Židů nacistickým režimem a jeho spolupracovníky; nacistické násilí zasáhlo i další skupiny lidí.",
+        "Připomínka dává prostor svědectvím přeživších i osudům jednotlivých obětí, za nimiž nejsou jen historická čísla, ale konkrétní lidské životy.",
+        "Valné shromáždění OSN stanovilo tento mezinárodní den v roce 2005 a spojilo jej také se vzděláváním o holokaustu.",
+        "OSN podporuje výuku, která pomáhá porozumět tomu, jak se z předsudků, vylučování a státního násilí stala genocida.",
+        "Vzpomínkové akce se konají po celém světě a dávají prostor také svědectvím lidí, kteří pronásledování přežili.",
+        "Smyslem vzpomínky je rozpoznávat projevy antisemitismu, rasismu a dalších podob nenávisti dřív, než přerostou v násilí."
+      ],
+      "sources": [
+        {
+          "title": "OSN",
+          "url": "https://www.un.org/en/observances/commemoration-holocaust-victims-day"
+        },
+        {
+          "title": "OSN",
+          "url": "https://www.un.org/en/exhibits/exhibit/holocaust-remembrance"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "event:cz:03-28:teachers",
+      "kind": "event",
+      "country": "cz",
+      "title": "Den narození Jana Ámose Komenského",
+      "monthDay": "03-28",
+      "matchName": "Den narození Jana Ámose Komenského",
+      "sentences": [
+        "Osmadvacátý březen je v Česku Dnem učitelů, protože se v tento den roku 1592 narodil Jan Amos Komenský.",
+        "Komenský byl pedagog, myslitel a spisovatel, jehož dílo ovlivnilo evropské vzdělávání.",
+        "Prosazoval učení, které vychází z porozumění a zkušenosti, místo pouhého mechanického opakování.",
+        "Ve svých pedagogických úvahách kladl důraz na to, aby se dítě učilo přiměřeně svému věku a mohlo poznávat svět také vlastními smysly.",
+        "Den učitelů proto neslouží jen jako vzpomínka na historickou osobnost: připomíná i každodenní práci lidí, kteří pomáhají dětem poznávat svět.",
+        "Jeho otázka, jak učit srozumitelně a s respektem k žákům, zůstává aktuální i v době digitálních učebnic a obrazovek.",
+        "Komenského odkaz tak spojuje dějiny školství s velmi současnou starostí o to, aby učení dávalo žákům smysl."
+      ],
+      "sources": [
+        {
+          "title": "MŠMT",
+          "url": "https://msmt.gov.cz/file/8035_1"
+        },
+        {
+          "title": "Národní pedagogické muzeum",
+          "url": "https://www.npmk.cz/sites/default/files/soubory/2021/fiktivni-rozhovor-jak-002.pdf"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "name:svatoslav",
+      "kind": "name",
+      "country": "cz",
+      "title": "Svatoslav",
+      "sentences": [
+        "Svatoslav patří ke starým dvoučlenným jménům slovanského původu.",
+        "Druhá část, „slav“, souvisí se slávou; výklad první části není ve výkladech jména zcela jednotný.",
+        "Jméno se proto někdy vysvětluje jako „slavný svou silou“ a jindy jako spojení svatosti a slávy.",
+        "Podobný začátek mají i jména Svatopluk nebo Svatoň, zatímco část „slav“ známe také z Jaroslava či Miroslava.",
+        "Ženskou podobou je Svatoslava, která vychází ze stejného starého slovanského základu.",
+        "Ve východní Evropě se lze setkat s podobou Svjatoslav; tu nesl například kyjevský kníže z 10. století.",
+        "V domácím oslovení se může dlouhé jméno zkrátit na Sváťu nebo Slávka.",
+        "Jeho různé výklady připomínají, že u velmi starých jmen nemusí být původní význam každé části jistý."
+      ],
+      "sources": [
+        {
+          "title": "Centrum.cz",
+          "url": "https://svatky.centrum.cz/svatky/jmenne-svatky/svatoslav-337/"
+        },
+        {
+          "title": "Wikipedie",
+          "url": "https://cs.wikipedia.org/wiki/Svatoslav_(jm%C3%A9no)"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "name:svatoslava",
+      "kind": "name",
+      "country": "cz",
+      "title": "Svatoslava",
+      "relatedTo": "Svatoslav",
+      "sentences": [
+        "Svatoslava je ženská podoba starého slovanského jména Svatoslav.",
+        "Jméno tvoří dvě části a druhá z nich, „slav“, připomíná slávu nebo věhlas.",
+        "První část se dnes často spojuje se slovem „svatý“, u starých slovanských jmen ale existují i jiné výklady.",
+        "Svatoslava proto nese jméno s dlouhou historií, jehož původní význam nelze shrnout jediným jistým překladem.",
+        "Se Svatoslavem je spojena i stejným prosincovým datem jmenin, 3. prosincem.",
+        "Domácké oslovení Sváťa může patřit ženě i muži, podobně jako některé další zkrácené podoby slovanských jmen.",
+        "Příbuzná jména v jiných slovanských jazycích ukazují, jak se společný základ měnil podle místní výslovnosti a pravopisu."
+      ],
+      "sources": [
+        {
+          "title": "Centrum.cz",
+          "url": "https://svatky.centrum.cz/svatky/jmenne-svatky/svatoslav-337/"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "name:hubert",
+      "kind": "name",
+      "country": "cz",
+      "title": "Hubert",
+      "sentences": [
+        "Hubert je jméno germánského původu, které vzniklo spojením slov pro myšlenku či mysl a pro jas nebo záři.",
+        "Starší podoba Hugbert tak může vyvolávat představu bystré nebo zářivé mysli.",
+        "Původní význam nesouvisí s lovem, přesto je Hubert v evropské tradici znám také jako patron myslivců.",
+        "V různých jazycích se základ jména zachoval s malými změnami: italsky se užívá Uberto a španělsky Huberto.",
+        "První část jména je příbuzná starým germánským výrazům pro myšlení nebo ducha.",
+        "Druhou část najdeme i v řadě dalších germánských jmen, v nichž vyjadřuje světlo či lesk.",
+        "Hubert je tak příkladem jména, které v jediné podobě spojuje dávný jazykový význam s pozdějšími kulturními příběhy."
+      ],
+      "sources": [
+        {
+          "title": "Institutet för språk och folkminnen",
+          "url": "https://www.isof.se/utforska/kunskapsbanker/lar-dig-mer-om-arets-namn-och-handelser/namn/hubert"
+        },
+        {
+          "title": "Wikipedie",
+          "url": "https://cs.wikipedia.org/wiki/Hubert"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "name:tereza",
+      "kind": "name",
+      "country": "cz",
+      "title": "Tereza",
+      "sentences": [
+        "Tereza je ženské jméno spojované s řeckým prostředím, jeho přesný původ však zůstává nejistý.",
+        "Jedna možnost odvozuje jméno od řeckého slova pro léto, jiná hledá souvislost se sklizní.",
+        "Badatelé zvažují také vztah k názvu ostrova Therasia; žádný z těchto výkladů není všeobecně potvrzený.",
+        "Právě tato nejistota dělá z Terezy zajímavý příklad jména, které je běžné, ale jeho nejstarší příběh neznáme úplně.",
+        "V češtině se užívá také podoba Terezie a domácí oslovení Terka či Terezka.",
+        "V jiných jazycích najdeme podoby Teresa, Thérèse nebo Theresa.",
+        "Jméno se tak rozšířilo do mnoha zemí, i když otázka jeho původního významu zůstává otevřená."
+      ],
+      "sources": [
+        {
+          "title": "Behind the Name",
+          "url": "https://www.behindthename.com/name/theresa"
+        },
+        {
+          "title": "Wikipedie",
+          "url": "https://cs.wikipedia.org/wiki/Tereza"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
+    }
+  ]
+}
