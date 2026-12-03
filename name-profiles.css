@@ -123,3 +123,5 @@ html[data-kiosk-app="holidays"].kiosk-output body.calendar-reading.ev-modern .sh
 .name-profile-return{flex:none;padding:6px 12px;border:1px solid var(--ev-border);border-radius:var(--ev-control-radius,10px);background:var(--ev-secondary);color:var(--ev-secondary-text);font:600 max(15px,.55em) var(--edu-admin-font,system-ui,sans-serif);cursor:pointer}
 .name-profile-return:hover,.name-profile-return:focus-visible{border-color:var(--ev-primary);color:var(--ev-primary)}
 body.calendar-reading .name-profile-short .name-profile-footer:has(.name-profile-return){display:flex!important}
+/* A selected name keeps its return control inside the text card. */
+body.calendar-reading .name-profile-footer:has(.name-profile-return){display:flex!important;min-height:44px}
