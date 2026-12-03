@@ -2,6 +2,14 @@
 
 Výstup kalendáře používá geometrii a obsahové profily z centrálního design systému. Číslo šablony již neurčuje vlastní výjimky pro velikosti a viditelnost částí.
 
+## Autorské medailony jmen a významných dnů
+
+Verzovaný katalog `data/editorial-profiles.json` nyní obsahuje medailony všech **485 českých a 475 slovenských jmen** z aktivního kalendáře. Obsahuje také samostatné texty pro všech 35 českých a 19 slovenských typů svátků a významných dnů. Každý text má nejméně šest vět, nejméně 300 znaků a odkazy na podklady k faktům. Dříve jednotlivě ověřené medailony zůstaly zachované; ostatní nemají přidělené datum individuální kontroly. Malý segment vybírá celé věty podle skutečně dostupného prostoru, větší může zobrazit celý text.
+
+Zdrojové návrhy jsou v `data/name-profiles-review.json` a `data/name-profiles-sk-review.json`. Pro vytvoření katalogu spusťte `python3 scripts/build_editorial_catalog.py`. Skript zachová dříve individuálně ověřené záznamy, zkontroluje délku, zdroje, jedinečnost ID a úplné pokrytí kalendáře. Poté spusťte `python3 scripts/editorial_coverage.py --strict`, `node --test tests/*.test.mjs` a testy Pythonu. Soubory `data/name-history-review.json`, `data/name-history-extra-review.json`, `data/name-history-sk-extra-review.json`, `data/name-facts-extra-review.json`, `data/name-profiles-cz-extra-review.json` a `data/name-profiles-sk-extra-review.json` uchovávají pracovní podklady. Nejsou načítané ve veřejné aplikaci.
+
+`data/name-source-candidates.json` uchovává odkazy pro všech 960 jmen. Odkaz sám o sobě nepotvrzuje každé tvrzení; při obsahové úpravě ověřte konkrétní údaj v uvedeném zdroji. Texty jsou formulované vlastními slovy a veřejný výstup uvádí zdroje faktů. Část slovenských vět byla připravena pomocí lokálního modelu [BiDi-ces-slk](https://huggingface.co/allegro/BiDi-ces-slk) společnosti Allegro (licence CC BY 4.0) a následně jazykově upravena.
+
 - `segment-profile.js`: geometrie a priority dat.
 - `holidays-layout.js`: převod profilu na prezentační tokeny.
 - `holidays.css`: vzhled podle aktivní šablony.
@@ -16,7 +24,7 @@ Dnešní jmeniny a zapnuté dnešní události mají přednost. Přehled další
 
 ## Úplný zdroj českých jmenin
 
-Jmeniny jsou oddělené od kalendářních událostí. Celoroční import pochází z [České jmeniny API – Tomáš Motl](https://tomasmotl.cz/aplikace/jmeniny). Uložený export `data/namedays-cz.json` obsahuje všech **366 dat**, seznamy jmen, původ zdroje a čas importu. Provoz čte místní `calendar.json`; není závislý na dostupnosti API.
+Jmeniny jsou oddělené od kalendářních událostí. Celoroční základ pochází z [České jmeniny API – Tomáš Motl](https://tomasmotl.cz/aplikace/jmeniny). Uložený export `data/namedays-cz.json` obsahuje všech **366 dat**, seznamy jmen, původ zdroje a čas importu. Ověřené doplňky v `data/namedays-cz-verified.tsv` a `data/namedays-cz-beda.json` rozšiřují aktivní kalendář na **485 různých českých jmen**; položku Hromnice importer přesouvá mezi kalendářní události. Postup začlenění je v `scripts/README-namedays.md`. Provoz čte místní `calendar.json`; není závislý na dostupnosti API.
 
 ```sh
 python3 scripts/import_namedays.py --apply
@@ -29,6 +37,8 @@ python3 scripts/import_namedays.py --snapshot data/namedays-cz.json --apply
 ```
 
 Původní SvátkyAPI nebylo použito pro nový import: jeho interval vrací jen 365 záznamů a například 2. listopadu zaměňuje jmeniny za Památku zesnulých. Slovenská data tato změna neupravuje.
+
+Slovenský Velký pátek a Velikonoční pondělí byly v původním exportu TESTu pro roky 2025–2035 chybně o měsíc později. V `calendar.json` jsou opravené na skutečná data; kontrola v `tests/calendar.test.mjs` je porovnává s českým kalendářem.
 
 ## Prostor pro popis a souběh událostí
 
