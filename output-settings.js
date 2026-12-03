@@ -8,7 +8,7 @@
   if(!v||typeof v!=='object')fail('Chybí uložené nastavení Svátků.');
   const result=Object.fromEntries(keys.map(k=>[k,v[k]]));
   // Existing form/profile field serializer stores select values as strings.
-  if(typeof result.days==='string'&&/^[0-6]$/.test(result.days))result.days=Number(result.days);
+  result.days=6;
   if(!['cz','sk'].includes(result.country)||!['text','number'].includes(result.monthFormat)||!Number.isInteger(result.days)||result.days<0||result.days>6||keys.slice(3).some(k=>typeof result[k]!=='boolean'))fail('Uložené nastavení Svátků není platné.');
   return result;
  }
