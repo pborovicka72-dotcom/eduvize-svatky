@@ -1,79 +1,301 @@
 {
   "status": "research-only-needs-verification",
   "entries": {
-    "karin": {"origin": "více možných původů", "meaning": "severská podoba Kateřiny nebo italské označení milé dívky"},
-    "vasil": {"origin": "řecký", "meaning": "královský"},
-    "radomil": {"origin": "slovanský", "meaning": "radost a náklonnost"},
-    "kaspar": {"origin": "perský", "meaning": "strážce pokladu"},
-    "melichar": {"origin": "hebrejský", "meaning": "král světla"},
-    "baltazar": {"origin": "babylónský", "meaning": "ochraňuj život krále"},
-    "valtr": {"origin": "germánský", "meaning": "vládce vojska"},
-    "vladislava": {"origin": "slovanský", "meaning": "slavná vládou"},
-    "slavomira": {"origin": "slovanský", "meaning": "sláva a mír"},
-    "erna": {"origin": "germánský", "meaning": "vážnost"},
-    "samanta": {"origin": "nejistý", "meaning": "možná ženská podoba jména Samuel"},
-    "berenika": {"origin": "řecký", "meaning": "přinášející vítězství"},
-    "slavka": {"origin": "slovanský", "meaning": "domácí podoba jmen se základem slav"},
-    "venceslava": {"origin": "slovanský", "meaning": "starší podoba jména Václava"},
-    "eleonora": {"origin": "nejistý, pravděpodobně románský", "meaning": "původní význam není spolehlivě doložen"},
-    "bedriska": {"origin": "germánský", "meaning": "mír a vláda"},
-    "zoltan": {"origin": "turkický", "meaning": "souvisí s titulem sultán"},
-    "melisa": {"origin": "řecký", "meaning": "včela"},
-    "angelika": {"origin": "latinský", "meaning": "andělská"},
-    "vlastimila": {"origin": "slovanský", "meaning": "milující vlast"},
-    "josefa": {"origin": "hebrejský", "meaning": "Bůh přidá"},
-    "ernest": {"origin": "germánský", "meaning": "vážný, rozhodný"},
-    "mirka": {"origin": "slovanský", "meaning": "osamostatněná podoba Miroslavy"},
-    "venuse": {"origin": "latinský", "meaning": "jméno římské bohyně lásky"},
-    "bernadeta": {"origin": "germánský", "meaning": "odvaha medvěda"},
-    "rastislav": {"origin": "slovanský", "meaning": "rostoucí slávou"},
-    "vojteska": {"origin": "slovanský", "meaning": "útěcha vojska"},
-    "radoslava": {"origin": "slovanský", "meaning": "starající se o slávu"},
-    "vladimira": {"origin": "slovanský", "meaning": "vláda a mír"},
-    "viliam": {"origin": "germánský", "meaning": "vůle a ochrana"},
-    "dobroslava": {"origin": "slovanský", "meaning": "dobro a sláva"},
-    "margita": {"origin": "řecký", "meaning": "perla"},
-    "herta": {"origin": "nejistý, více germánských výkladů", "meaning": "význam závisí na zvoleném výkladu původu"},
-    "milana": {"origin": "slovanský", "meaning": "milá, milovaná"},
-    "kvetuse": {"origin": "slovanský", "meaning": "souvisí s květem a kvetením"},
-    "aloisie": {"origin": "germánský", "meaning": "ženská podoba Aloise"},
-    "zdena": {"origin": "slovanský", "meaning": "varianta Zdeňky"},
-    "ladislava": {"origin": "slovanský", "meaning": "vláda a sláva"},
-    "lubomira": {"origin": "slovanský", "meaning": "milující mír"},
-    "radomira": {"origin": "slovanský", "meaning": "radost a mír"},
-    "cyril": {"origin": "řecký", "meaning": "pán, vládce"},
-    "metodej": {"origin": "řecký", "meaning": "cesta zkoumání, metoda"},
-    "drahuse": {"origin": "slovanský", "meaning": "domácí podoba jmen se základem drah"},
-    "helga": {"origin": "severský", "meaning": "svatá, posvátná"},
-    "larisa": {"origin": "řecký", "meaning": "spojeno se starověkým městem Larisa"},
-    "jindra": {"origin": "germánský", "meaning": "domácí podoba Jindřicha či Jindřišky"},
-    "drahomir": {"origin": "slovanský", "meaning": "ten, komu je drahý mír"},
-    "vitezslava": {"origin": "slovanský", "meaning": "slavící vítězství"},
-    "magda": {"origin": "hebrejský", "meaning": "pocházející z Magdaly"},
-    "anita": {"origin": "hebrejský přes španělštinu", "meaning": "milost, přízeň"},
-    "alina": {"origin": "více možných původů", "meaning": "podoba několika různých jmen"},
-    "jelena": {"origin": "řecký přes slovanské jazyky", "meaning": "světlo nebo pochodeň"},
-    "bronislava": {"origin": "slovanský", "meaning": "bránit slávu"},
-    "lidmila": {"origin": "slovanský", "meaning": "milá lidu"},
-    "nada": {"origin": "slovanský", "meaning": "naděje"},
-    "jaromira": {"origin": "slovanský", "meaning": "síla nebo jaro a mír"},
-    "zlatuse": {"origin": "slovanský", "meaning": "zlatá"},
-    "vaclava": {"origin": "slovanský", "meaning": "více slavná"},
-    "rachel": {"origin": "hebrejský", "meaning": "ovce"},
-    "koloman": {"origin": "keltský", "meaning": "výklad jména není jednotný"},
-    "galina": {"origin": "řecký", "meaning": "klidné moře"},
-    "heda": {"origin": "germánský", "meaning": "krátká podoba Hedviky"},
-    "michala": {"origin": "hebrejský", "meaning": "kdo je jako Bůh"},
-    "sylva": {"origin": "latinský", "meaning": "les"},
-    "karla": {"origin": "germánský", "meaning": "svobodná"},
-    "emerich": {"origin": "germánský", "meaning": "původní výklad není jistý"},
-    "leonard": {"origin": "germánský", "meaning": "odvážný jako lev"},
-    "bohumira": {"origin": "slovanský", "meaning": "Boží mír"},
-    "gertruda": {"origin": "germánský", "meaning": "kopí a síla"},
-    "oxana": {"origin": "řecký přes ukrajinštinu", "meaning": "pohostinná"},
-    "svatoslava": {"origin": "slovanský", "meaning": "sláva a možný vztah k posvátnosti"},
-    "barbara": {"origin": "řecký", "meaning": "cizinka"},
-    "vratislava": {"origin": "slovanský", "meaning": "navracet slávu"},
-    "danuse": {"origin": "více možných původů", "meaning": "osamostatněná domácí podoba Dany"}
+    "karin": {
+      "origin": "více možných původů",
+      "meaning": "severská podoba Kateřiny nebo italské označení milé dívky"
+    },
+    "vasil": {
+      "origin": "řecký",
+      "meaning": "královský"
+    },
+    "radomil": {
+      "origin": "slovanský",
+      "meaning": "radost a náklonnost"
+    },
+    "kaspar": {
+      "origin": "perský",
+      "meaning": "strážce pokladu"
+    },
+    "melichar": {
+      "origin": "hebrejský",
+      "meaning": "král světla"
+    },
+    "baltazar": {
+      "origin": "babylónský",
+      "meaning": "ochraňuj život krále"
+    },
+    "valtr": {
+      "origin": "germánský",
+      "meaning": "vládce vojska"
+    },
+    "vladislava": {
+      "origin": "slovanský",
+      "meaning": "slavná vládou"
+    },
+    "slavomira": {
+      "origin": "slovanský",
+      "meaning": "sláva a mír"
+    },
+    "erna": {
+      "origin": "germánský",
+      "meaning": "vážnost"
+    },
+    "samanta": {
+      "origin": "nejistý",
+      "meaning": "možná ženská podoba jména Samuel"
+    },
+    "berenika": {
+      "origin": "řecký",
+      "meaning": "přinášející vítězství"
+    },
+    "slavka": {
+      "origin": "slovanský",
+      "meaning": "domácí podoba jmen se základem slav"
+    },
+    "venceslava": {
+      "origin": "slovanský",
+      "meaning": "starší podoba jména Václava"
+    },
+    "eleonora": {
+      "origin": "nejistý, pravděpodobně románský",
+      "meaning": "původní význam není spolehlivě doložen"
+    },
+    "bedriska": {
+      "origin": "germánský",
+      "meaning": "mír a vláda"
+    },
+    "zoltan": {
+      "origin": "turkický",
+      "meaning": "souvisí s titulem sultán"
+    },
+    "melisa": {
+      "origin": "řecký",
+      "meaning": "včela"
+    },
+    "angelika": {
+      "origin": "latinský",
+      "meaning": "andělská"
+    },
+    "vlastimila": {
+      "origin": "slovanský",
+      "meaning": "milující vlast"
+    },
+    "josefa": {
+      "origin": "hebrejský",
+      "meaning": "Bůh přidá"
+    },
+    "ernest": {
+      "origin": "germánský",
+      "meaning": "vážný, rozhodný"
+    },
+    "mirka": {
+      "origin": "slovanský",
+      "meaning": "osamostatněná podoba Miroslavy"
+    },
+    "venuse": {
+      "origin": "latinský",
+      "meaning": "jméno římské bohyně lásky"
+    },
+    "bernadeta": {
+      "origin": "germánský",
+      "meaning": "odvaha medvěda"
+    },
+    "rastislav": {
+      "origin": "slovanský",
+      "meaning": "rostoucí slávou"
+    },
+    "vojteska": {
+      "origin": "slovanský",
+      "meaning": "útěcha vojska"
+    },
+    "radoslava": {
+      "origin": "slovanský",
+      "meaning": "starající se o slávu"
+    },
+    "vladimira": {
+      "origin": "slovanský",
+      "meaning": "vláda a mír"
+    },
+    "viliam": {
+      "origin": "germánský",
+      "meaning": "vůle a ochrana"
+    },
+    "dobroslava": {
+      "origin": "slovanský",
+      "meaning": "dobro a sláva"
+    },
+    "margita": {
+      "origin": "řecký",
+      "meaning": "perla"
+    },
+    "herta": {
+      "origin": "nejistý, více germánských výkladů",
+      "meaning": "význam závisí na zvoleném výkladu původu"
+    },
+    "milana": {
+      "origin": "slovanský",
+      "meaning": "milá, milovaná"
+    },
+    "kvetuse": {
+      "origin": "slovanský",
+      "meaning": "souvisí s květem a kvetením"
+    },
+    "aloisie": {
+      "origin": "germánský",
+      "meaning": "ženská podoba Aloise"
+    },
+    "zdena": {
+      "origin": "slovanský",
+      "meaning": "varianta Zdeňky"
+    },
+    "ladislava": {
+      "origin": "slovanský",
+      "meaning": "vláda a sláva"
+    },
+    "lubomira": {
+      "origin": "slovanský",
+      "meaning": "milující mír"
+    },
+    "radomira": {
+      "origin": "slovanský",
+      "meaning": "radost a mír"
+    },
+    "cyril": {
+      "origin": "řecký",
+      "meaning": "pán, vládce"
+    },
+    "metodej": {
+      "origin": "řecký",
+      "meaning": "cesta zkoumání, metoda"
+    },
+    "drahuse": {
+      "origin": "slovanský",
+      "meaning": "domácí podoba jmen se základem drah"
+    },
+    "helga": {
+      "origin": "severský",
+      "meaning": "svatá, posvátná"
+    },
+    "larisa": {
+      "origin": "řecký",
+      "meaning": "spojeno se starověkým městem Larisa"
+    },
+    "jindra": {
+      "origin": "germánský",
+      "meaning": "domácí podoba Jindřicha či Jindřišky"
+    },
+    "drahomir": {
+      "origin": "slovanský",
+      "meaning": "ten, komu je drahý mír"
+    },
+    "vitezslava": {
+      "origin": "slovanský",
+      "meaning": "slavící vítězství"
+    },
+    "magda": {
+      "origin": "hebrejský",
+      "meaning": "pocházející z Magdaly"
+    },
+    "anita": {
+      "origin": "hebrejský přes španělštinu",
+      "meaning": "milost, přízeň"
+    },
+    "alina": {
+      "origin": "více možných původů",
+      "meaning": "podoba několika různých jmen"
+    },
+    "jelena": {
+      "origin": "řecký přes slovanské jazyky",
+      "meaning": "světlo nebo pochodeň"
+    },
+    "bronislava": {
+      "origin": "slovanský",
+      "meaning": "bránit slávu"
+    },
+    "lidmila": {
+      "origin": "slovanský",
+      "meaning": "milá lidu"
+    },
+    "nada": {
+      "origin": "slovanský",
+      "meaning": "naděje"
+    },
+    "jaromira": {
+      "origin": "slovanský",
+      "meaning": "síla nebo jaro a mír"
+    },
+    "zlatuse": {
+      "origin": "slovanský",
+      "meaning": "zlatá"
+    },
+    "vaclava": {
+      "origin": "slovanský",
+      "meaning": "více slavná"
+    },
+    "rachel": {
+      "origin": "hebrejský",
+      "meaning": "ovce"
+    },
+    "koloman": {
+      "origin": "více možných původů",
+      "meaning": "výklad nejistý"
+    },
+    "galina": {
+      "origin": "řecký",
+      "meaning": "klidné moře"
+    },
+    "heda": {
+      "origin": "germánský",
+      "meaning": "krátká podoba Hedviky"
+    },
+    "michala": {
+      "origin": "hebrejský",
+      "meaning": "kdo je jako Bůh"
+    },
+    "sylva": {
+      "origin": "latinský",
+      "meaning": "les"
+    },
+    "karla": {
+      "origin": "germánský",
+      "meaning": "svobodná"
+    },
+    "emerich": {
+      "origin": "germánský",
+      "meaning": "původní výklad není jistý"
+    },
+    "leonard": {
+      "origin": "germánský",
+      "meaning": "odvážný jako lev"
+    },
+    "bohumira": {
+      "origin": "slovanský",
+      "meaning": "Boží mír"
+    },
+    "gertruda": {
+      "origin": "germánský",
+      "meaning": "kopí a síla"
+    },
+    "oxana": {
+      "origin": "řecký přes ukrajinštinu",
+      "meaning": "pohostinná"
+    },
+    "svatoslava": {
+      "origin": "slovanský",
+      "meaning": "sláva a možný vztah k posvátnosti"
+    },
+    "barbara": {
+      "origin": "řecký",
+      "meaning": "cizinka"
+    },
+    "vratislava": {
+      "origin": "slovanský",
+      "meaning": "navracet slávu"
+    },
+    "danuse": {
+      "origin": "více možných původů",
+      "meaning": "osamostatněná domácí podoba Dany"
+    }
   }
 }
