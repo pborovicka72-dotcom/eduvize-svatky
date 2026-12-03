@@ -33,7 +33,7 @@
  function shorten(text,max){if(text.length<=max)return text;const part=text.slice(0,max),end=part.lastIndexOf(' ');return part.slice(0,end>0?end:max).replace(/[,;:]$/,'')+'…';}
  function clean(text){return text.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();}
  function sourceCopy(paragraphs,max=2400){
-  const parts=paragraphs.map(clean).filter(text=>text.length>30),result=[];
+  const parts=paragraphs.map(clean).filter(text=>text.length>30&&!/následující tabulka|četnost jména|statistik[ay] jména|graf (ukazuje|zobrazuje)/iu.test(text)),result=[];
   for(const part of parts){
    const remaining=max-result.join(' ').length;
    if(remaining<80)break;
@@ -97,6 +97,10 @@
   const lookupKey=kind+':'+name;
   if(pending.has(lookupKey))return pending.get(lookupKey);
   const task=(async()=>{
+   if(kind==='name'){
+    const editorial=await root.EduvizeEditorialCatalog?.name(name,currentCountry);
+    if(editorial)return root.EduvizeEditorialCatalog.asProfile(editorial);
+   }
    const key='eduvize-calendar-profile-v4:'+lookupKey;
    const fallback=kind==='name'?curated[name]:null;
    if(fallback?.fixed)return fallback;
@@ -139,7 +143,7 @@
  }
 
  // Keep each description on one screen. Shrink only 15%, then shorten the copy.
- function fitDescription(copy,full){
+ function fitDescription(copy,full,sentences){
   const setText=value=>{copy.textContent=value;root.EduvizeTypography?.apply(copy);};
   copy.style.removeProperty('font-size');
   setText(full);
@@ -153,6 +157,15 @@
    for(let i=0;i<10;i++){const mid=(low+high)/2;copy.style.fontSize=mid+'px';if(fits())low=mid;else high=mid;}
    copy.style.fontSize=low+'px';
    return full;
+  }
+  if(sentences?.length){
+   let count=0;
+   for(let i=1;i<=sentences.length;i++){
+    setText(sentences.slice(0,i).join(' '));
+    if(!fits())break;
+    count=i;
+   }
+   if(count){const selected=sentences.slice(0,count).join(' ');setText(selected);return selected;}
   }
   const words=full.trim().split(/\s+/u);
   let low=0,high=words.length;
@@ -204,7 +217,7 @@
    const full=[profile.text,profile.extra].filter(Boolean).join(' ');
    copy.textContent=full;
    entry.classList.toggle('name-profile-short',!web&&entry.clientHeight<150);
-   if(!web)fitDescription(copy,full);else root.EduvizeTypography?.apply(copy);
+   if(!web)fitDescription(copy,full,profile.sentences);else root.EduvizeTypography?.apply(copy);
    if(!web)entry.hidden=true;
   });
   if(!web)showPage(Math.min(pageIndex,current.length-1));
@@ -221,10 +234,18 @@
    heading.dataset.subject=profile.kind==='name'?name:profile.lead;
    heading.dataset.heading=heading.textContent.trim();
    const footer=node('div','name-profile-footer'),source=node('div','name-profile-source');source.dataset.eduSourceDetails='';
-   source.append(document.createTextNode('Zpracováno podle '));
-   const link=node('a','',profile.title);link.href=profile.url;link.target='_blank';link.rel='noopener noreferrer';
-   const license=node('a','','CC BY-SA 4.0');license.href='https://creativecommons.org/licenses/by-sa/4.0/';license.target='_blank';license.rel='noopener noreferrer';
-   source.append(link,document.createTextNode(' · upraveno · '),license);
+   if(profile.originalCopy){
+    source.append(document.createTextNode('Zdroje faktů: '));
+    profile.sources.forEach((item,index)=>{
+     if(index)source.append(document.createTextNode(' · '));
+     const link=node('a','',item.title);link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';source.append(link);
+    });
+   }else{
+    source.append(document.createTextNode('Zpracováno podle '));
+    const link=node('a','',profile.title);link.href=profile.url;link.target='_blank';link.rel='noopener noreferrer';
+    const license=node('a','','CC BY-SA 4.0');license.href='https://creativecommons.org/licenses/by-sa/4.0/';license.target='_blank';license.rel='noopener noreferrer';
+    source.append(link,document.createTextNode(' · upraveno · '),license);
+   }
    footer.append(source);copy.append(heading,text,footer);
    const art=node('div','name-profile-art');art.setAttribute('aria-hidden','true');
    if(profile.kind==='event'&&root.EduvizeHolidayArt)art.innerHTML=root.EduvizeHolidayArt.svg(root.EduvizeHolidayArt.motif(currentDay,profile.lead,currentEvents)||18);
@@ -241,7 +262,13 @@
   if(key===currentKey){schedule();return;}currentKey=key;const ticket=++sequence;current=null;if(box)box.hidden=true;
   if(!enabled){document.body.classList.remove('calendar-reading','calendar-reading-web');return;}
   const profiles=[],event=eventProfile(day,events,options);
-  if(event){profiles.push({...event,kind:'event'});draw(profiles);}
+  const editorialEvents=events.length?(await root.EduvizeEditorialCatalog?.events(day,events,currentCountry)||[]):[];
+  if(ticket!==sequence)return;
+  if(editorialEvents.length){
+   for(const item of editorialEvents)profiles.push({...root.EduvizeEditorialCatalog.asProfile(item),lead:item.matchName,kind:'event'});
+   draw(profiles);
+  }
+  else if(event){profiles.push({...event,kind:'event'});draw(profiles);}
   else if(events.length){
    const article=eventArticles[day.slice(5)]||events[0].name;
    const data=await lookup(article,'event');if(ticket!==sequence)return;
@@ -252,7 +279,7 @@
   }
   if(profiles.length)draw(profiles);
   // Show known names at once, then enrich source copy without delaying the other cards.
-  const profileNames=currentNames.filter(name=>!curated[name]?.sharedWith||!currentNames.includes(curated[name].sharedWith));
+  const profileNames=currentNames;
   for(const name of profileNames)if(curated[name])profiles.push({...curated[name],lead:name+' · '+curated[name].lead,kind:'name'});
   if(profiles.length)draw(profiles);
   await Promise.all([
@@ -263,7 +290,7 @@
     if(index<0)profiles.push(entry);else profiles[index]=entry;
     draw(profiles);
    }),
-   ...(event?[(async()=>{
+   ...(event&&!editorialEvents.length?[(async()=>{
     const article=eventArticles[day.slice(5)]||event.lead,data=await lookup(article,'event');
     if(ticket===sequence&&data&&data.text.length>event.text.length+80){profiles[0]={...profiles[0],text:data.text,extra:'',url:data.url,title:data.title};draw(profiles);}
    })()]:[])
