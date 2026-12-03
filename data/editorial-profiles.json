@@ -1478,6 +1478,33 @@
       ],
       "reviewedAt": "2026-12-03",
       "monthDay": "12-24"
+    },
+    {
+      "id": "event:cz:02-02:hromnice",
+      "kind": "event",
+      "country": "cz",
+      "title": "Hromnice",
+      "matchName": "Hromnice",
+      "monthDay": "02-02",
+      "sentences": [
+        "Na 2. února připadají Hromnice, v křesťanském kalendáři svátek Uvedení Páně do chrámu.",
+        "Biblický příběh vypráví o tom, jak Maria a Josef přinesli malého Ježíše do jeruzalémského chrámu.",
+        "Při bohoslužbách se tradičně žehnají svíce a jejich světlo připomíná Krista.",
+        "Požehnaným svícím se začalo říkat hromničky; v lidových zvycích se uchovávaly doma a zapalovaly například při bouřce.",
+        "Svátek tak vedle biblického významu získal i vlastní české lidové tradice.",
+        "S datem jsou spojené pranostiky, které všímají prodlužujícího se dne a blížícího se jara."
+      ],
+      "sources": [
+        {
+          "title": "Arcibiskupství pražské – Uvedení Páně do chrámu",
+          "url": "https://apha.cz/news/setkani-reholniku-reholnic-a-zasvecenych-osob/"
+        },
+        {
+          "title": "Národní muzeum – hromničky",
+          "url": "https://www.nm.cz/historicke-muzeum/deti-tvori-v-narodopisnem-muzeu-svetlo-ktere-chrani-svicky-hromnicky"
+        }
+      ],
+      "reviewedAt": "2026-12-03"
     }
   ]
 }
