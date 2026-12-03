@@ -1,8 +1,10 @@
-import importlib.util,datetime,json,unittest
+import importlib.util,datetime,json,unittest,copy,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("importer",ROOT/"scripts/import_namedays.py")
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+sys.path.insert(0,str(ROOT/"scripts"))
+from enrich_namedays import enrich,read_birthminder,read_beda
 class ImportTest(unittest.TestCase):
  def test_complete_and_separate(self):
   records={(datetime.date(2024,1,1)+datetime.timedelta(days=i)).strftime("%m-%d"):["Test"] for i in range(366)}
@@ -15,4 +17,12 @@ class ImportTest(unittest.TestCase):
   records={(datetime.date(2024,1,1)+datetime.timedelta(days=i)).strftime("%m-%d"):[] for i in range(366)}
   records["11-02"]="not a list"
   with self.assertRaises(ValueError):module.validate(records)
+ def test_test_calendar_rebuild_keeps_all_names(self):
+  calendar=json.loads((ROOT/"calendar.json").read_text())
+  primary=json.loads((ROOT/"data/namedays-cz.json").read_text())["days"]
+  year,beda=read_beda(ROOT/"data/namedays-cz-beda.json")
+  result,_=enrich(module.apply(copy.deepcopy(calendar),primary,module.BASE),primary,
+                  read_birthminder(ROOT/"data/namedays-cz-verified.tsv"),year,beda)
+  for day in calendar["cz"]:
+   self.assertEqual(result["cz"][day]["nameday"],calendar["cz"][day]["nameday"],day)
 if __name__=="__main__":unittest.main()
