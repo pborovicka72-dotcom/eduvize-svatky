@@ -17,3 +17,15 @@ console.log('Calendar retries failed loads, shares successful loads, reports mis
 const calendar=JSON.parse(fs.readFileSync(new URL('../calendar.json',import.meta.url),'utf8'));
 for(const [date,entry] of Object.entries(calendar.cz).filter(([date])=>date.endsWith('-11-02'))){assert.equal(entry.nameday,'Tobiáš',date);assert.ok(entry.nameday_source);assert.ok(entry.holidays.some(e=>/Dušičky/.test(e.name)&&!e.day_off));}
 console.log('November 2 contains Tobias separately from All Souls Day in every supported year.');
+
+// The Czech and Slovak calendars observe the same Western Easter dates.
+for (const [czech, slovak] of [
+  ['Velký pátek', 'Veľký piatok'],
+  ['Velikonoční pondělí', 'Veľkonočný pondelok'],
+]) {
+  const dates = country => Object.entries(calendar[country])
+    .filter(([, day]) => day.holidays.some(holiday => holiday.name === (country === 'cz' ? czech : slovak)))
+    .map(([date]) => date).sort();
+  assert.deepEqual(dates('sk'), dates('cz'), `${slovak} must match ${czech}`);
+}
+console.log('Slovak and Czech Good Friday and Easter Monday align in every supported year.');
