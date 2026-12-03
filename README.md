@@ -10,6 +10,8 @@ Před přidáním záznamu ověřte každé konkrétní tvrzení v uvedených zd
 
 Soubor `data/name-history-review.json` uchovává rozepsané původní poznámky ke 418 jménům. Jde o redakční podklady, nikoli o schválené medailony: zatím se uživatelům nenačítají. Faktické podklady jsou dohledatelné podle jména v heslech Jména pro děti, před publikováním každé poznámky je ale potřeba ověřit konkrétní tvrzení a zasadit je do úplného textu.
 
+`data/name-source-candidates.json` obsahuje pro všech 961 jednotlivých jmen v české a slovenské části kalendáře datum a možné zdroje etymologie. Jsou to pouze odkazy k redakčnímu ověření; jejich přítomnost nepotvrzuje správnost údajů. Pro 27 českých a 25 slovenských jmen dosud není ani vhodné výchozí heslo, proto se musí dohledat samostatně.
+
 - `segment-profile.js`: geometrie a priority dat.
 - `holidays-layout.js`: převod profilu na prezentační tokeny.
 - `holidays.css`: vzhled podle aktivní šablony.
