@@ -10,7 +10,7 @@ Před přidáním záznamu ověřte každé konkrétní tvrzení v uvedených zd
 
 Soubory `data/name-history-review.json` a `data/name-history-extra-review.json` uchovávají rozepsané původní poznámky ke všem 485 českým jménům v aktuálním kalendáři (483 odlišných klíčů po odstranění diakritiky). Jde o redakční podklady, nikoli o schválené medailony: zatím se uživatelům nenačítají. Před publikováním každé poznámky je potřeba ověřit konkrétní tvrzení a zasadit je do úplného textu.
 
-`data/name-history-sk-extra-review.json` obsahuje první samostatně formulované poznámky pro slovenská jména, která nesdílejí český klíč. Také jsou určené výhradně k ověření; nepřekládají se automaticky do veřejného katalogu.
+`data/name-history-sk-extra-review.json` obsahuje 182 samostatně formulovaných poznámek pro slovenská jména, která nesdílejí český klíč. Spolu s poznámkami k příbuzným českým jménům pokrývají celou slovenskou část kalendáře. Jsou určené výhradně k ověření; nepřekládají se automaticky do veřejného katalogu.
 
 `data/name-profiles-review.json` uchovává sestavený pracovní text pro všech 485 českých jmen. Není zapojený do aplikace: část záznamů je krátká, opakuje příbuzné informace nebo vyžaduje ověření významu. Po redakční úpravě se schválený záznam přesune do `data/editorial-profiles.json`; závěrečná kontrola přitom počítá pouze skutečně zveřejňované položky.
 `data/name-facts-extra-review.json` k 74 jménům bez podrobnějšího výchozího hesla shromažďuje předběžné výklady původu a významu. Také tyto údaje čekají na nezávislou redakční kontrolu a nejsou součástí výstupu.
