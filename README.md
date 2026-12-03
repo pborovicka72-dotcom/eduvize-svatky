@@ -6,11 +6,11 @@ Výstup kalendáře používá geometrii a obsahové profily z centrálního des
 
 Ověřené texty jsou ve verzovaném katalogu `data/editorial-profiles.json`. Každý záznam obsahuje samostatné věty, datum kontroly a odkazy na zdroje faktů. Výstup načte katalog jednou a v malém segmentu zobrazí jen celé věty, které se vejdou. U vlastních textů ukazuje odkazy jako „Zdroje faktů“; starší převzaté texty si ponechávají své licenční označení.
 
-Před přidáním záznamu ověřte každé konkrétní tvrzení v uvedených zdrojích, napište text vlastními slovy a spusťte `node --test tests/editorial-catalog.test.mjs` a `python3 scripts/editorial_coverage.py`. Záznamy pro více jmen nebo svátků ve stejný den mají samostatná ID. Katalog nyní obsahuje texty pro všech 34 českých a 19 slovenských typů svátků a významných dnů. Jmenné medailony zůstávají rozpracované; chybějící položky nadále používají dosavadní zdrojový režim. Před finálním vydáním musí projít `python3 scripts/editorial_coverage.py --strict`.
+Před přidáním záznamu ověřte každé konkrétní tvrzení v uvedených zdrojích, napište text vlastními slovy a spusťte `node --test tests/editorial-catalog.test.mjs` a `python3 scripts/editorial_coverage.py`. Záznamy pro více jmen nebo svátků ve stejný den mají samostatná ID. Katalog nyní obsahuje texty pro všech 35 českých a 19 slovenských typů svátků a významných dnů. Jmenné medailony zůstávají rozpracované; chybějící položky nadále používají dosavadní zdrojový režim. Před finálním vydáním musí projít `python3 scripts/editorial_coverage.py --strict`.
 
 Soubor `data/name-history-review.json` uchovává rozepsané původní poznámky ke 418 jménům. Jde o redakční podklady, nikoli o schválené medailony: zatím se uživatelům nenačítají. Faktické podklady jsou dohledatelné podle jména v heslech Jména pro děti, před publikováním každé poznámky je ale potřeba ověřit konkrétní tvrzení a zasadit je do úplného textu.
 
-`data/name-source-candidates.json` obsahuje pro všech 961 jednotlivých jmen v české a slovenské části kalendáře datum a možné zdroje etymologie. Jsou to pouze odkazy k redakčnímu ověření; jejich přítomnost nepotvrzuje správnost údajů. Pro 14 českých a tři slovenská jména dosud není ani vhodné výchozí heslo, proto se musí dohledat samostatně.
+`data/name-source-candidates.json` obsahuje pro všech 960 jednotlivých jmen v české a slovenské části kalendáře datum a možné podklady. Každá položka má alespoň jeden odkaz, ale jejich přítomnost nepotvrzuje správnost údajů: konkrétní tvrzení je nutné před publikováním ověřit. „Hromnice“ jsou v surovém zdroji vedeny mezi jmény; při importu se správně převádějí na tradiční významný den.
 
 - `segment-profile.js`: geometrie a priority dat.
 - `holidays-layout.js`: převod profilu na prezentační tokeny.
@@ -26,7 +26,7 @@ Dnešní jmeniny a zapnuté dnešní události mají přednost. Přehled další
 
 ## Úplný zdroj českých jmenin
 
-Jmeniny jsou oddělené od kalendářních událostí. Celoroční základ pochází z [České jmeniny API – Tomáš Motl](https://tomasmotl.cz/aplikace/jmeniny). Uložený export `data/namedays-cz.json` obsahuje všech **366 dat**, seznamy jmen, původ zdroje a čas importu. Ověřené doplňky v `data/namedays-cz-verified.tsv` a `data/namedays-cz-beda.json` rozšiřují aktivní kalendář na **486 různých českých jmen**. Postup jejich začlenění je v `scripts/README-namedays.md`. Provoz čte místní `calendar.json`; není závislý na dostupnosti API.
+Jmeniny jsou oddělené od kalendářních událostí. Celoroční základ pochází z [České jmeniny API – Tomáš Motl](https://tomasmotl.cz/aplikace/jmeniny). Uložený export `data/namedays-cz.json` obsahuje všech **366 dat**, seznamy jmen, původ zdroje a čas importu. Ověřené doplňky v `data/namedays-cz-verified.tsv` a `data/namedays-cz-beda.json` rozšiřují aktivní kalendář na **485 různých českých jmen**; položku Hromnice importer přesouvá mezi kalendářní události. Postup začlenění je v `scripts/README-namedays.md`. Provoz čte místní `calendar.json`; není závislý na dostupnosti API.
 
 ```sh
 python3 scripts/import_namedays.py --apply
