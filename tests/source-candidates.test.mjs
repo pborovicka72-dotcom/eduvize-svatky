@@ -10,6 +10,7 @@ for (const entry of index.entries) {
   const key = `${entry.country}:${entry.name}`;
   assert.ok(!actual.has(key), `duplicate source index entry: ${key}`);
   actual.set(key, entry);
+  assert.ok(entry.candidates.length > 0, `${key}: missing research source`);
   for (const candidate of entry.candidates) {
     assert.ok(candidate.url.startsWith('https://'), `${key}: source URL must use HTTPS`);
   }
