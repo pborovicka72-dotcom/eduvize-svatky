@@ -7,6 +7,8 @@ const notes = {
   ...JSON.parse(fs.readFileSync(new URL('../data/name-history-review.json', import.meta.url), 'utf8')),
   ...JSON.parse(fs.readFileSync(new URL('../data/name-history-extra-review.json', import.meta.url), 'utf8')),
 };
+const slovakNotes = JSON.parse(fs.readFileSync(new URL('../data/name-history-sk-extra-review.json', import.meta.url), 'utf8'));
+assert.equal(slovakNotes.status, 'original-drafts-needing-fact-check');
 assert.equal(index.status, 'research-candidates-only');
 
 const actual = new Map();
@@ -36,9 +38,7 @@ assert.equal(actual.size, expected.size);
 for (const [key, dates] of expected) {
   assert.ok(actual.has(key), `missing source index entry: ${key}`);
   assert.deepEqual(actual.get(key).dates, [...dates].sort(), `${key}: dates differ from calendar`);
-  if (key.startsWith('cz:')) {
-    const slug = key.slice(3).toLocaleLowerCase('cs').normalize('NFD').replace(/\p{M}/gu, '').replaceAll(' ', '-');
-    assert.ok(notes[slug], `${key}: missing original research note`);
-  }
+  const slug = key.slice(3).toLocaleLowerCase('cs').normalize('NFD').replace(/\p{M}/gu, '').replaceAll(' ', '-');
+  assert.ok(notes[slug] || (key.startsWith('sk:') && slovakNotes.entries[slug]), `${key}: missing original research note`);
 }
-console.log(`Source candidates cover all ${actual.size} calendar names; research notes cover Czech names. Editorial review is still required.`);
+console.log(`Source candidates and research notes cover all ${actual.size} calendar names. Editorial review is still required.`);
