@@ -37,4 +37,4 @@ assert.equal((await api.events('2026-05-08',[{name:'Jiný svátek'}],'cz')).leng
 assert.equal(reads,1);
 assert.equal(api.asProfile(await api.name('Xenie','cz')).sentences.length,7);
 assert.equal(api.asProfile({kind:'name',country:'sk',sentences:['Text.'],sources:[{url:'https://example.com',title:'Zdroj'}]}).lead,'Pôvod a význam mena');
-console.log(`Editorial catalog: ${catalog.entries.length} verified entries, calendar matches, single fetch`);
+console.log(`Editorial catalog: ${catalog.entries.length} source-linked entries, calendar matches, single fetch`);
