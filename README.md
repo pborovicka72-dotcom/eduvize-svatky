@@ -22,7 +22,7 @@ Dnešní jmeniny a zapnuté dnešní události mají přednost. Přehled další
 
 ## Úplný zdroj českých jmenin
 
-Jmeniny jsou oddělené od kalendářních událostí. Celoroční import pochází z [České jmeniny API – Tomáš Motl](https://tomasmotl.cz/aplikace/jmeniny). Uložený export `data/namedays-cz.json` obsahuje všech **366 dat**, seznamy jmen, původ zdroje a čas importu. Provoz čte místní `calendar.json`; není závislý na dostupnosti API.
+Jmeniny jsou oddělené od kalendářních událostí. Celoroční základ pochází z [České jmeniny API – Tomáš Motl](https://tomasmotl.cz/aplikace/jmeniny). Uložený export `data/namedays-cz.json` obsahuje všech **366 dat**, seznamy jmen, původ zdroje a čas importu. Ověřené doplňky v `data/namedays-cz-verified.tsv` a `data/namedays-cz-beda.json` rozšiřují aktivní kalendář na **486 různých českých jmen**. Postup jejich začlenění je v `scripts/README-namedays.md`. Provoz čte místní `calendar.json`; není závislý na dostupnosti API.
 
 ```sh
 python3 scripts/import_namedays.py --apply
