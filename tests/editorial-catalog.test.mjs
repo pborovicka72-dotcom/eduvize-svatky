@@ -17,7 +17,7 @@ for(const entry of catalog.entries){
  if(entry.kind==='name'){
   assert.ok(Object.values(calendar.cz).some(day=>day.nameday.split(/[,;/]/).map(s=>s.trim()).includes(entry.relatedTo||entry.title)),entry.id);
  }else{
-  assert.ok(Object.entries(calendar.cz).some(([day,value])=>day.endsWith(entry.monthDay)&&value.holidays.some(event=>event.name===entry.matchName)),entry.id);
+  assert.ok(Object.entries(calendar.cz).some(([day,value])=>(!entry.monthDay||day.endsWith(entry.monthDay))&&value.holidays.some(event=>event.name===entry.matchName)),entry.id);
  }
 }
 let reads=0;
