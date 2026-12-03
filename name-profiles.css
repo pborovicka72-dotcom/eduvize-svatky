@@ -107,3 +107,10 @@ body.calendar-reading .name-profile-short .name-profile-copy{gap:2px}
 html.kiosk-output body.calendar-reading .name-profile{height:100%!important;overflow:hidden!important}
 html.kiosk-output body.calendar-reading .name-profile-text{flex:1 1 0!important;min-height:0!important;overflow:hidden!important}
 html.kiosk-output body.calendar-reading.ev-modern .name-profile-text{height:auto!important;min-height:0!important;flex:1 1 0!important;overflow:hidden!important}
+
+/* Preserve a reading row when upcoming days are also visible. The shared
+   kiosk stylesheet is loaded later by the output runtime. */
+html[data-kiosk-app="holidays"].kiosk-output body.calendar-reading.ev-modern .shell>#upcoming:not(.calendar-reading-only){
+ grid-template-rows:minmax(0,1.25fr) auto minmax(0,1fr)!important;
+ align-content:stretch!important;
+}
