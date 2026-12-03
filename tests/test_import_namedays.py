@@ -25,4 +25,6 @@ class ImportTest(unittest.TestCase):
                   read_birthminder(ROOT/"data/namedays-cz-verified.tsv"),year,beda)
   for day in calendar["cz"]:
    self.assertEqual(result["cz"][day]["nameday"],calendar["cz"][day]["nameday"],day)
+  self.assertEqual(result["cz"]["2026-02-02"]["nameday"], "Nela")
+  self.assertEqual([event["name"] for event in result["cz"]["2026-02-02"]["holidays"]], ["Hromnice"])
 if __name__=="__main__":unittest.main()
