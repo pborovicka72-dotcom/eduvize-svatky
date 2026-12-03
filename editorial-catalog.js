@@ -14,7 +14,7 @@
  }
  async function events(day,events,country){
   const entries=await load(),date=String(day).slice(5);
-  return entries.filter(entry=>entry.kind==='event'&&entry.country===country&&entry.monthDay===date&&events.some(item=>normalized(item.name)===normalized(entry.matchName)));
+  return entries.filter(entry=>entry.kind==='event'&&entry.country===country&&(!entry.monthDay||entry.monthDay===date)&&events.some(item=>normalized(item.name)===normalized(entry.matchName)));
  }
  function asProfile(entry){
   if(!entry)return null;
