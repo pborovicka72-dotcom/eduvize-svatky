@@ -2,6 +2,12 @@
 
 Výstup kalendáře používá geometrii a obsahové profily z centrálního design systému. Číslo šablony již neurčuje vlastní výjimky pro velikosti a viditelnost částí.
 
+## Autorské medailony jmen a významných dnů
+
+Ověřené texty jsou ve verzovaném katalogu `data/editorial-profiles.json`. Každý záznam obsahuje samostatné věty, datum kontroly a odkazy na zdroje faktů. Výstup načte katalog jednou a v malém segmentu zobrazí jen celé věty, které se vejdou. U vlastních textů ukazuje odkazy jako „Zdroje faktů“; starší převzaté texty si ponechávají své licenční označení.
+
+Před přidáním záznamu ověřte každé konkrétní tvrzení v uvedených zdrojích, napište text vlastními slovy a spusťte `node --test tests/editorial-catalog.test.mjs` a `python3 scripts/editorial_coverage.py`. Záznamy pro více jmen nebo svátků ve stejný den mají samostatná ID. Katalog je zatím redakčně rozpracovaný; neověřené položky nadále používají dosavadní zdrojový režim.
+
 - `segment-profile.js`: geometrie a priority dat.
 - `holidays-layout.js`: převod profilu na prezentační tokeny.
 - `holidays.css`: vzhled podle aktivní šablony.
