@@ -14,4 +14,10 @@ test('name profile script initializes its public API', () => {
   runInNewContext(source, context, { filename: 'name-profiles.js' });
   assert.equal(typeof window.EduvizeNameProfiles?.present, 'function');
   assert.equal(typeof window.EduvizeNameProfiles?.clear, 'function');
+  const { canBrowseNames } = window.EduvizeNameProfiles;
+  assert.equal(canBrowseNames(2968, 1672, true), true);
+  assert.equal(canBrowseNames(872, 1672, true), true);
+  assert.equal(canBrowseNames(872, 488, true), false);
+  assert.equal(canBrowseNames(2968, 488, true), false);
+  assert.equal(canBrowseNames(2968, 1672, false), false);
 });
