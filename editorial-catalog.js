@@ -2,7 +2,7 @@
 (function(root){
  let request;
  function load(){
-  if(!request)request=fetch('./data/editorial-profiles.json?v=20261203-1')
+  if(!request)request=fetch('./data/editorial-profiles.json?v=20261203-3')
    .then(response=>{if(!response.ok)throw Error('Editorial catalog unavailable');return response.json();})
    .then(data=>data.entries||[]).catch(()=>{request=null;return [];});
   return request;
