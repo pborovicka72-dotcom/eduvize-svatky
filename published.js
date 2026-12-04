@@ -45,6 +45,7 @@ async function update(){
   hasRendered=true;
   await renderUpcoming(now,ticket);
   if(!active||ticket!==generation)return;
+  window.EduvizeNameProfiles.bindInteractiveNames();
   void window.EduvizeNameProfiles.present(hasNameday?data.nameday:'',cfg.nameDetails,day,events,cfg);
  }catch(e){
   if(!active||ticket!==generation)return;
