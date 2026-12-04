@@ -45,9 +45,9 @@
  const isWeb=()=>root.EduvizeOutputModes?.mode?.()==='web';
  function canBrowseNames(width,height,interactive){return interactive===true&&Number.isFinite(width)&&Number.isFinite(height)&&Math.min(width,height)>=720;}
  const isInteractive=()=>canBrowseNames(root.innerWidth,root.innerHeight,root.EduvizeOutputModes?.isInteractive?.());
- let selectedName='',selectedProfile=null,todayProfiles=[],priorView=null;
+ let selectedName='',selectedNames=[],selectedProfiles=null,selectionToken=0,todayProfiles=[],priorView=null;
  function backToToday(){
-  selectedName='';selectedProfile=null;pageIndex=0;
+  ++selectionToken;selectedName='';selectedNames=[];selectedProfiles=null;pageIndex=0;
   if(todayProfiles.length){priorView=null;draw(todayProfiles);return;}
   current=null;if(box)box.hidden=true;if(controls)controls.hidden=true;
   document.body.classList.remove('calendar-reading','calendar-reading-web','calendar-short-reading');
@@ -60,24 +60,24 @@
   }
   priorView=null;root.EduvizeHolidayArt?.fit();
  }
- function showName(name){
+ function showName(name,group){
   if(!isInteractive()||!names(name).includes(name))return;
+  const groupNames=names(Array.isArray(group)?group.join(', '):group||name);
+  if(!groupNames.includes(name))return;
   if(!todayProfiles.length&&!priorView){
    const label=document.querySelector('.holiday-feature-label');
    priorView={namesHidden:document.getElementById('names-card').classList.contains('hidden'),holidayHidden:document.getElementById('holiday-card').classList.contains('hidden'),upcomingHidden:document.getElementById('upcoming').classList.contains('hidden'),title:document.querySelector('.holiday-feature-title')?.textContent||'',label:label?.textContent||'',labelHidden:label?.hidden||false};
   }
-  selectedName=name;pageIndex=0;
-  const fallback=curated[name];
-  selectedProfile={...(fallback||{}),kind:'name',lead:name+' · '+(fallback?.lead||'Původ a význam'),text:fallback?.text||'Načítám informace o jméně…',extra:fallback?.extra||'',url:fallback?.url||'',title:fallback?.title||''};
-  draw(todayProfiles);
-  void lookup(name).then(data=>{
-   if(selectedName!==name)return;
-   selectedProfile={...(data||{}),kind:'name',lead:name+' · '+(data?.lead||'Původ a význam'),text:data?.text||'Informace o tomto jméně zatím nejsou k dispozici.',extra:data?.extra||'',url:data?.url||'',title:data?.title||''};
-   draw(todayProfiles);
-  },()=>{
-   if(selectedName!==name)return;
-   selectedProfile={kind:'name',lead:name+' · Původ a význam',text:'Informace o tomto jméně zatím nejsou k dispozici.',extra:'',url:'',title:''};
-   draw(todayProfiles);
+  const ticket=++selectionToken;
+  selectedName=name;selectedNames=groupNames;selectedProfiles=null;pageIndex=groupNames.indexOf(name);
+  void Promise.all(groupNames.map(async subject=>{
+   let data;
+   try{data=await lookup(subject);}catch{}
+   data=data||curated[subject]||{};
+   return {...data,kind:'name',lead:subject+' · '+(data.lead||'Původ a význam'),text:data.text||'Informace o tomto jméně zatím nejsou k dispozici.',extra:data.extra||'',url:data.url||'',title:data.title||''};
+  })).then(profiles=>{
+   if(ticket!==selectionToken)return;
+   selectedProfiles=profiles;draw(todayProfiles);
   });
  }
  function bindInteractiveNames(){
@@ -100,7 +100,7 @@
      card.addEventListener('click',event=>{
       // Individual buttons keep their own name when several share a card.
       if(event.target?.closest?.('button,a'))return;
-      const first=names(host.textContent)[0];if(first)showName(first);
+      const group=names(host.textContent),first=group[0];if(first)showName(first,group);
      });
     }
    }
@@ -109,7 +109,7 @@
    entries.forEach((name,index)=>{
     if(index)host.append(document.createTextNode(', '));
     const button=node('button','calendar-name-button',name);button.type='button';button.setAttribute('aria-label','Zobrazit původ a význam jména '+name);
-    button.addEventListener('click',()=>showName(name));host.append(button);
+    button.addEventListener('click',()=>showName(name,entries));host.append(button);
    });
   }
   syncPager();
@@ -118,7 +118,7 @@
   const title=document.querySelector('.holiday-feature-title'),label=document.querySelector('.holiday-feature-label');
   const publicHoliday=currentEvents.some(e=>e.type==='public'&&e.day_off);
   const eventTitle=currentEvents.map(event=>event.name).join(' · ');
-  const headline=selectedName||((publicHoliday||!currentNames.length)&&eventTitle?eventTitle:currentNames.join(', ')||eventTitle||current?.[0]?.lead||'');
+  const headline=selectedNames.length?selectedNames.join(', '):((publicHoliday||!currentNames.length)&&eventTitle?eventTitle:currentNames.join(', ')||eventTitle||current?.[0]?.lead||'');
   if(title)title.textContent=displayTitle(headline);
   if(label){label.textContent=publicHoliday&&!selectedName?'':currentNames.length?(currentCountry==='sk'?'Dnes oslavuje':'Dnes slaví'):(currentCountry==='sk'?'Dnešná pripomienka':'Dnešní připomínka');label.hidden=!label.textContent;}
   root.EduvizeHolidayArt?.fit();
@@ -241,7 +241,7 @@
  function draw(profiles){
   const host=document.getElementById('upcoming');
   if(!box){box=node('div','calendar-details');box.setAttribute('aria-label','Původ jména a význam dne');host.prepend(box);new ResizeObserver(schedule).observe(host);}
-  todayProfiles=[...profiles];current=selectedProfile?[selectedProfile]:profiles;box.replaceChildren();pageIndex=Math.min(pageIndex,current.length-1);syncPager();
+  todayProfiles=[...profiles];current=selectedProfiles||profiles;box.replaceChildren();pageIndex=Math.min(pageIndex,current.length-1);syncPager();
   controls=null;
   for(const profile of current){
    const entry=node('section','name-profile'),copy=node('div','name-profile-copy');
@@ -267,7 +267,7 @@
   const host=document.getElementById('upcoming');
   currentCountry=options.country||'cz';currentDay=day;currentEvents=events;currentNames=names(value);
   const key=JSON.stringify([value,enabled,day,events.map(e=>e.name),options.country,options.holidays,options.significant]);
-  if(key===currentKey){schedule();return;}currentKey=key;const ticket=++sequence;current=null;selectedName='';selectedProfile=null;todayProfiles=[];priorView=null;if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}if(box)box.hidden=true;
+  if(key===currentKey){schedule();return;}currentKey=key;const ticket=++sequence;++selectionToken;current=null;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}if(box)box.hidden=true;
   if(!enabled){document.body.classList.remove('calendar-reading','calendar-reading-web');return;}
   const profiles=[],event=eventProfile(day,events,options);
   const editorialEvents=events.length?(await root.EduvizeEditorialCatalog?.events(day,events,currentCountry)||[]):[];
@@ -304,6 +304,6 @@
   else document.body.classList.remove('calendar-reading','calendar-reading-web','calendar-short-reading');
  }
  root.addEventListener('resize',()=>{requestAnimationFrame(bindInteractiveNames);schedule();});document.fonts?.ready.then(schedule);
- function clear(){pending.clear();++sequence;currentKey=null;current=null;pageIndex=0;selectedName='';selectedProfile=null;todayProfiles=[];priorView=null;if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
+ function clear(){pending.clear();++sequence;++selectionToken;currentKey=null;current=null;pageIndex=0;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
  root.EduvizeNameProfiles=Object.freeze({clear,present,names,eventProfile,bindInteractiveNames,canBrowseNames});
 })(window);
