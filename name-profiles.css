@@ -13,7 +13,7 @@
 .name-profile-art svg{display:block;width:100%;height:100%;max-height:100%;object-fit:contain}
 body.calendar-reading .calendar-metrics{display:none!important}
 body.calendar-reading.ev-modern .shell{display:flex!important;flex-direction:column!important}
-body.calendar-reading.ev-modern .shell>#upcoming{display:grid!important;flex:1 1 0!important;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) auto minmax(0,1fr);gap:var(--ev-gap,20px);background:transparent;border:0;padding:0}
+body.calendar-reading.ev-modern .shell>#upcoming{display:grid!important;flex:1 1 0!important;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.8fr) auto minmax(0,1fr);gap:var(--ev-gap,20px);background:transparent;border:0;padding:0}
 body.calendar-reading.ev-modern .shell>#upcoming.calendar-reading-only{grid-template-rows:minmax(0,1fr)}
 body.calendar-reading #upcoming>.calendar-details{grid-row:1;display:block;font-size:clamp(20px,calc(var(--edu-text-body,40px)*.65),84px)}
 body.calendar-reading.ev-modern .name-profile{height:100%;overflow:hidden}
@@ -51,7 +51,7 @@ html body.calendar-reading.holiday-editorial section.hero.edu-output-header{padd
 .calendar-detail-controls{display:flex;align-items:center;justify-content:center;gap:20px;grid-column:1 / -1;grid-row:4}
 .calendar-detail-controls[hidden]{display:none!important}
 .calendar-detail-controls button{font:inherit;min-height:48px;padding:8px 20px;border:1px solid var(--ev-border);border-radius:var(--ev-control-radius,8px);background:var(--ev-surface);color:var(--ev-text);cursor:pointer}
-body.calendar-reading.ev-modern .shell>#upcoming:has(.calendar-detail-controls:not([hidden])){grid-template-rows:minmax(0,1.25fr) auto minmax(0,1fr) auto}
+body.calendar-reading.ev-modern .shell>#upcoming:has(.calendar-detail-controls:not([hidden])){grid-template-rows:minmax(0,1.8fr) auto minmax(0,1fr) auto}
 body.calendar-reading.ev-modern .shell>#upcoming.calendar-reading-only:has(.calendar-detail-controls:not([hidden])){grid-template-rows:minmax(0,1fr) auto}
 .calendar-reading-only .calendar-detail-controls{grid-row:2}
 @media(min-aspect-ratio:3/1){body.calendar-reading.ev-modern .shell>#upcoming:has(.calendar-detail-controls:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto}.calendar-detail-controls{grid-row:3}}
@@ -84,8 +84,8 @@ body.calendar-reading.ev-modern .name-profile-copy{gap:.25em}
 body.calendar-short-reading.calendar-reading.ev-modern .name-profile-heading{font-size:20px}
 body.calendar-reading #upcoming .upcoming-day{opacity:.82}
 body.calendar-reading #upcoming .upcoming-day.is-public-holiday{opacity:1;border-color:var(--ev-accent,var(--ev-primary))}
-body.calendar-reading #upcoming .upcoming-day.is-public-holiday{border:3px solid var(--ev-accent,var(--ev-primary))!important;background:var(--ev-surface)!important;box-shadow:inset 0 0 0 1px var(--ev-accent,var(--ev-primary))}
-body.calendar-reading #upcoming .upcoming-day.is-public-holiday .upcoming-event{font-weight:700!important;background:var(--ev-accent,var(--ev-primary))!important;color:var(--ev-primary-text,#fff)!important}
+body.calendar-reading #upcoming .upcoming-day.is-public-holiday{border-color:color-mix(in srgb,var(--ev-accent,var(--ev-primary)) 55%,var(--ev-border))!important;background:color-mix(in srgb,var(--ev-accent,var(--ev-primary)) 12%,var(--ev-surface))!important;box-shadow:none!important}
+body.calendar-reading #upcoming .upcoming-day.is-public-holiday .upcoming-event{font-weight:700!important;background:color-mix(in srgb,var(--ev-accent,var(--ev-primary)) 22%,var(--ev-surface))!important;color:var(--ev-text)!important}
 
 /* Readability is based on the physical display, including narrow portrait cells. */
 body.calendar-reading #upcoming>.calendar-details{font-size:clamp(36px,calc(var(--edu-text-body,40px)*.65),84px)}
@@ -111,6 +111,38 @@ html.kiosk-output body.calendar-reading.ev-modern .name-profile-text{height:auto
 /* Preserve a reading row when upcoming days are also visible. The shared
    kiosk stylesheet is loaded later by the output runtime. */
 html[data-kiosk-app="holidays"].kiosk-output body.calendar-reading.ev-modern .shell>#upcoming:not(.calendar-reading-only){
- grid-template-rows:minmax(0,1.25fr) auto minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1.8fr) auto minmax(0,1fr)!important;
  align-content:stretch!important;
+}
+
+/* Interactive names reuse the existing reading card. */
+.calendar-name-button{appearance:none;display:inline;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:inherit;line-height:inherit;text-align:inherit;text-decoration:underline;text-decoration-color:var(--ev-primary);text-decoration-thickness:1px;text-underline-offset:.14em;cursor:pointer}
+.calendar-name-clickable{cursor:pointer}
+.calendar-name-button:hover,.calendar-name-button:focus-visible{color:var(--ev-primary);text-decoration-thickness:2px}
+.calendar-name-button:focus-visible{outline:2px solid var(--ev-accent,var(--ev-primary));outline-offset:3px;border-radius:2px}
+.name-profile-return{flex:none;padding:6px 12px;border:1px solid var(--ev-border);border-radius:var(--ev-control-radius,10px);background:var(--ev-secondary);color:var(--ev-secondary-text);font:600 max(15px,.55em) var(--edu-admin-font,system-ui,sans-serif);cursor:pointer}
+.name-profile-return:hover,.name-profile-return:focus-visible{border-color:var(--ev-primary);color:var(--ev-primary)}
+body.calendar-reading .name-profile-short .name-profile-footer:has(.name-profile-return){display:flex!important}
+/* A selected name keeps its return control inside the text card. */
+body.calendar-reading .name-profile-footer:has(.name-profile-return){display:flex!important;min-height:44px}
+
+/* Paging belongs to the supplementary reading window, not the whole day. */
+body.calendar-reading.ev-modern .shell>#upcoming:has(.calendar-detail-controls:not([hidden])):not(.calendar-reading-only){
+ grid-template-rows:minmax(0,1.8fr) auto minmax(0,1fr)!important;
+}
+body.calendar-reading.ev-modern .shell>#upcoming.calendar-reading-only:has(.calendar-detail-controls:not([hidden])){
+ grid-template-rows:minmax(0,1fr)!important;
+}
+body.calendar-reading:not(.calendar-reading-web) #upcoming>.calendar-details:has(.calendar-detail-controls:not([hidden])){
+ grid-template-rows:minmax(0,1fr)!important;
+}
+body.calendar-reading .name-profile:has(>.calendar-detail-controls:not([hidden])){
+ grid-template-rows:minmax(0,1fr) auto!important;
+}
+body.calendar-reading .name-profile>.calendar-detail-controls{
+ grid-column:1 / -1!important;grid-row:2!important;align-self:center;justify-self:center;
+ margin:0;padding:4px 8px;max-width:100%;
+}
+body.calendar-reading .name-profile>.calendar-detail-controls .edu-pagination-status{
+ font-size:var(--edu-footer-control-font,17px)!important;
 }
