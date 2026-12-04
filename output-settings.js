@@ -1,6 +1,6 @@
 /* Adapter for ordinary shared output actions. No UI, storage, network or resolver. */
 (function(root){'use strict';
- const keys=['country','monthFormat','days','tomorrow','holidays','significant','nameDetails'];
+ const keys=['country','monthFormat','days','tomorrow','holidays','significant','nameDetails','pageSeconds'];
  const clone=x=>JSON.parse(JSON.stringify(x));
  function fail(message,code='SETTINGS_REQUIRED'){throw Object.assign(new Error(message),{code});}
  function payload(config){
@@ -9,7 +9,8 @@
   const result=Object.fromEntries(keys.map(k=>[k,v[k]]));
   // Existing form/profile field serializer stores select values as strings.
   result.days=6;
-  if(!['cz','sk'].includes(result.country)||!['text','number'].includes(result.monthFormat)||!Number.isInteger(result.days)||result.days<0||result.days>6||keys.slice(3).some(k=>typeof result[k]!=='boolean'))fail('Uložené nastavení Svátků není platné.');
+  result.pageSeconds=v.pageSeconds===undefined?12:Number(v.pageSeconds);
+  if(!['cz','sk'].includes(result.country)||!['text','number'].includes(result.monthFormat)||!Number.isInteger(result.days)||result.days<0||result.days>6||!Number.isInteger(result.pageSeconds)||result.pageSeconds<3||result.pageSeconds>120||['tomorrow','holidays','significant','nameDetails'].some(k=>typeof result[k]!=='boolean'))fail('Uložené nastavení Svátků není platné.');
   return result;
  }
  function createDraftGetter({loadSaved,context}){
