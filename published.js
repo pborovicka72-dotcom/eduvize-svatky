@@ -45,8 +45,9 @@ async function update(){
   hasRendered=true;
   await renderUpcoming(now,ticket);
   if(!active||ticket!==generation)return;
+  await window.EduvizeNameProfiles.present(hasNameday?data.nameday:'',cfg.nameDetails,day,events,cfg);
+  if(!active||ticket!==generation)return;
   window.EduvizeNameProfiles.bindInteractiveNames();
-  void window.EduvizeNameProfiles.present(hasNameday?data.nameday:'',cfg.nameDetails,day,events,cfg);
  }catch(e){
   if(!active||ticket!==generation)return;
   $('calendar-status').hidden=false;
@@ -95,12 +96,21 @@ function size(){
  layout();
 }
 root.EduvizeHolidaysLayout.observe(document.body,()=>displayPolicy?.minFont||12);
-root.addEventListener('resize',()=>{if(active){size();update();}});
+root.addEventListener('resize',()=>{if(active){size();window.EduvizeHolidayArt.fit();window.EduvizeHolidaysLayout.fit(document.body,displayPolicy?.minFont||12);}});
 try{root.EduvizeOutputRuntime.start({appId:'holidays',
  async render(snapshot,m,{signal}){
   stop();metrics=m;cfg={...snapshot.payload,viewMode:snapshot.presentation.mode};
   active=true;fetchController=new AbortController();signal.addEventListener('abort',stop,{once:true});
   main.hidden=false;status.hidden=true;size();await update();
+  // The header artwork and card text depend on measured font and segment sizes.
+  // Finish their queued layout work while the published page is still hidden.
+  await Promise.race([
+   (async()=>{if(document.fonts?.ready)await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));})(),
+   new Promise(resolve=>setTimeout(resolve,700))
+  ]);
+  if(!active||signal.aborted)return;
+  window.EduvizeHolidayArt.fit();
+  window.EduvizeHolidaysLayout.fit(document.body,displayPolicy?.minFont||12);
   if(active)timer=setInterval(()=>{calendarPromise=null;update();},60000);
  },
  onReady(){document.documentElement.removeAttribute('data-edu-output-loading');},

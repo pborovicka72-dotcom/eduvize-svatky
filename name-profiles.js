@@ -119,8 +119,9 @@
   const publicHoliday=currentEvents.some(e=>e.type==='public'&&e.day_off);
   const eventTitle=currentEvents.map(event=>event.name).join(' · ');
   const headline=selectedNames.length?selectedNames.join(', '):((publicHoliday||!currentNames.length)&&eventTitle?eventTitle:currentNames.join(', ')||eventTitle||current?.[0]?.lead||'');
-  if(title)title.textContent=displayTitle(headline);
-  if(label){label.textContent=publicHoliday&&!selectedName?'':currentNames.length?(currentCountry==='sk'?'Dnes oslavuje':'Dnes slaví'):(currentCountry==='sk'?'Dnešná pripomienka':'Dnešní připomínka');label.hidden=!label.textContent;}
+  const heading=displayTitle(headline);
+  if(title&&title.textContent!==heading)title.textContent=heading;
+  if(label){const caption=publicHoliday&&!selectedName?'':currentNames.length?(currentCountry==='sk'?'Dnes oslavuje':'Dnes slaví'):(currentCountry==='sk'?'Dnešná pripomienka':'Dnešní připomínka');if(label.textContent!==caption)label.textContent=caption;label.hidden=!caption;}
   root.EduvizeHolidayArt?.fit();
  }
 
@@ -141,9 +142,9 @@
   }
  }
  function syncPager(){
-  if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}
+  if(pagerTimer){pagerTimer();pagerTimer=null;}
   if(!isWeb()&&!isInteractive()&&current?.length>1)
-   pagerTimer=setInterval(()=>{if(!document.hidden)showPage(pageIndex+1);},currentPageSeconds*1000);
+   pagerTimer=window.EduvizePageTiming.firstInterval(()=>{if(!document.hidden)showPage(pageIndex+1);},currentPageSeconds*1000,document.body);
  }
  function ensureControls(){
   if(controls)return;
@@ -272,7 +273,7 @@
   currentCountry=options.country||'cz';currentDay=day;currentEvents=events;currentNames=names(value);
    const seconds=Number(options.pageSeconds);currentPageSeconds=Number.isInteger(seconds)&&seconds>=3&&seconds<=120?seconds:12;
   const key=JSON.stringify([value,enabled,day,events.map(e=>e.name),options.country,options.holidays,options.significant,currentPageSeconds]);
-  if(key===currentKey){schedule();return;}currentKey=key;const ticket=++sequence;++selectionToken;current=null;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}if(box)box.hidden=true;
+  if(key===currentKey){schedule();return;}currentKey=key;const ticket=++sequence;++selectionToken;current=null;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){pagerTimer();pagerTimer=null;}if(box)box.hidden=true;
   if(!enabled){document.body.classList.remove('calendar-reading','calendar-reading-web');return;}
   const profiles=[],event=eventProfile(day,events,options);
   const editorialEvents=events.length?(await root.EduvizeEditorialCatalog?.events(day,events,currentCountry)||[]):[];
@@ -309,6 +310,6 @@
   else document.body.classList.remove('calendar-reading','calendar-reading-web','calendar-short-reading');
  }
  root.addEventListener('resize',()=>{requestAnimationFrame(bindInteractiveNames);schedule();});document.fonts?.ready.then(schedule);
- function clear(){pending.clear();++sequence;++selectionToken;currentKey=null;current=null;pageIndex=0;currentPageSeconds=12;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
+ function clear(){pending.clear();++sequence;++selectionToken;currentKey=null;current=null;pageIndex=0;currentPageSeconds=12;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){pagerTimer();pagerTimer=null;}if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
  root.EduvizeNameProfiles=Object.freeze({clear,present,names,eventProfile,bindInteractiveNames,canBrowseNames});
 })(window);
