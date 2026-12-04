@@ -26,7 +26,7 @@
    if(JSON.stringify(before)!==JSON.stringify(context()))fail('Školní profil nebo výstup se změnil.');
    const p=saved.presentation&&clone(saved.presentation);
    if(!p)fail('Nejprve uložte nastavení výstupu do Eduvize.');
-   if(root.EduvizeOutputActions.canonicalSlot(p)!==root.EduvizeOutputActions.canonicalSlot(before.presentation))fail('Nejprve uložte zvolený režim a rozměry do Eduvize.');
+   if(root.EduvizeOutputActions.canonicalSlot(p)!==root.EduvizeOutputActions.canonicalSlot(before.presentation)||p.interaction!==before.presentation?.interaction)fail('Nejprve uložte zvolený režim a ovládání do Eduvize.');
    if(!['web','nsp','kiosk'].includes(p?.mode))fail('Chybí společné nastavení výstupu.');
    return {schemaVersion:1,payloadVersion:1,payload:payload(saved),presentation:p};
   };
@@ -44,14 +44,14 @@
    if(!Number.isInteger(width)||!Number.isInteger(height)||width<240||height<240)fail('Počkejte na načtení náhledu kiosku.');
    geometry={registryId:'kiosk-viewport',registryVersion:1,orientation:height>width?'portrait':'landscape',width,height};
   }
-  const p={mode,geometry,interaction:'display',kioskLayout:mode==='kiosk'?root.EduvizeOutputModes.layoutSelection():null};
+  const p={mode,geometry,interaction:root.EduvizeOutputModes.selection(),kioskLayout:mode==='kiosk'?root.EduvizeOutputModes.layoutSelection():null};
   root.EduvizeOutputActions.canonicalSlot(p);
   return p;
  }
  async function applyPresentation(p){
   root.EduvizeOutputActions.canonicalSlot(p);
   if(p.kioskLayout)root.EduvizeOutputModes.setKioskLayout(p.kioskLayout,{notify:false});
-  root.EduvizeOutputModes.setInteraction('display',{notify:false});
+  root.EduvizeOutputModes.setInteraction(p.interaction,{notify:false});
   const mode=root.document.getElementById('viewMode');mode.value=p.mode;mode.dispatchEvent(new Event('change',{bubbles:true}));
   if(p.mode==='nsp')root.EduvizeSegmentSelection.set({orientation:p.geometry.orientation,style:p.geometry.layoutId,block:p.geometry.segmentId});
   if(p.mode==='kiosk'){
