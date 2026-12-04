@@ -98,7 +98,7 @@ body.calendar-reading:not(.calendar-reading-web) #upcoming>.calendar-details{
 body.calendar-reading .name-profile.name-profile-short{
  grid-template-columns:minmax(0,1fr)!important;gap:4px;padding:6px 10px;
 }
-body.calendar-reading .name-profile-short .name-profile-art,
+body.calendar-reading .name-profile-short .name-profile-art{display:none!important}
 body.calendar-reading .name-profile-short .name-profile-heading{font-size:clamp(18px,2vmin,26px);line-height:1.1}
 body.calendar-reading .name-profile-short .name-profile-copy{gap:2px}
 html.kiosk-output body.calendar-reading .name-profile{height:100%!important;overflow:hidden!important}
