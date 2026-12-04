@@ -27,7 +27,7 @@
   }
   return null;
  }
- const pending=new Map();let sequence=0,currentKey='',current=null,box,controls,queued=false,pageIndex=0,pagerTimer=null;
+ const pending=new Map();let sequence=0,currentKey='',current=null,box,controls,queued=false,pageIndex=0,pagerTimer=null,currentPageSeconds=12;
  function normalize(s){return String(s).normalize('NFC').trim();}
  function displayTitle(s){return String(s||'').replace(/;\s*/g,' | ');}
  function names(value){return [...new Set(String(value||'').split(/[,;/•]|\s+a\s+/u).map(normalize).filter(n=>/^[\p{L} -]{2,40}$/u.test(n)))];}
@@ -143,7 +143,7 @@
  function syncPager(){
   if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}
   if(!isWeb()&&!isInteractive()&&current?.length>1)
-   pagerTimer=setInterval(()=>{if(!document.hidden)showPage(pageIndex+1);},12000);
+   pagerTimer=setInterval(()=>{if(!document.hidden)showPage(pageIndex+1);},currentPageSeconds*1000);
  }
  function ensureControls(){
   if(controls)return;
@@ -270,7 +270,8 @@
  async function present(value,enabled,day='',events=[],options={}){
   const host=document.getElementById('upcoming');
   currentCountry=options.country||'cz';currentDay=day;currentEvents=events;currentNames=names(value);
-  const key=JSON.stringify([value,enabled,day,events.map(e=>e.name),options.country,options.holidays,options.significant]);
+   const seconds=Number(options.pageSeconds);currentPageSeconds=Number.isInteger(seconds)&&seconds>=3&&seconds<=120?seconds:12;
+  const key=JSON.stringify([value,enabled,day,events.map(e=>e.name),options.country,options.holidays,options.significant,currentPageSeconds]);
   if(key===currentKey){schedule();return;}currentKey=key;const ticket=++sequence;++selectionToken;current=null;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}if(box)box.hidden=true;
   if(!enabled){document.body.classList.remove('calendar-reading','calendar-reading-web');return;}
   const profiles=[],event=eventProfile(day,events,options);
@@ -308,6 +309,6 @@
   else document.body.classList.remove('calendar-reading','calendar-reading-web','calendar-short-reading');
  }
  root.addEventListener('resize',()=>{requestAnimationFrame(bindInteractiveNames);schedule();});document.fonts?.ready.then(schedule);
- function clear(){pending.clear();++sequence;++selectionToken;currentKey=null;current=null;pageIndex=0;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
+ function clear(){pending.clear();++sequence;++selectionToken;currentKey=null;current=null;pageIndex=0;currentPageSeconds=12;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){clearInterval(pagerTimer);pagerTimer=null;}if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
  root.EduvizeNameProfiles=Object.freeze({clear,present,names,eventProfile,bindInteractiveNames,canBrowseNames});
 })(window);
