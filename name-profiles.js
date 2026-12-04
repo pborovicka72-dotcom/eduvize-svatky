@@ -131,8 +131,8 @@
   entries.forEach((entry,i)=>{entry.hidden=i!==pageIndex;});
   const active=entries[pageIndex];
   if(controls&&active){
-   controls.hidden=isWeb()||current.length<2;
    controls.querySelector('span').textContent=(pageIndex+1)+' / '+current.length;
+   updateControls();
    active.append(controls);
   }
   if(active&&!isWeb()){
@@ -148,10 +148,20 @@
  function ensureControls(){
   if(controls)return;
   controls=node('nav','calendar-detail-controls edu-pagination');controls.setAttribute('aria-label','Další jména a svátky');
+  const back=node('button','edu-pagination-button name-profile-return',currentCountry==='sk'?'← Späť na dnešok':'← Zpět na dnešek');
   const previous=node('button','edu-pagination-button','← Předchozí'),count=node('span','edu-pagination-status','1 / 1'),next=node('button','edu-pagination-button','Další →');
-  previous.type=next.type='button';
+  back.type=previous.type=next.type='button';
+  back.addEventListener('click',backToToday);
   previous.addEventListener('click',()=>showPage(pageIndex-1));next.addEventListener('click',()=>showPage(pageIndex+1));
-  controls.append(previous,count,next);controls.hidden=true;box.append(controls);
+  controls.append(back,previous,count,next);controls.hidden=true;box.append(controls);
+ }
+ function updateControls(){
+  if(!controls)return;
+  const paged=!isWeb()&&current?.length>1,interactive=isInteractive();
+  controls.hidden=!paged&&!selectedName;
+  controls.querySelector('.name-profile-return').hidden=!selectedName||!interactive;
+  controls.querySelectorAll('.edu-pagination-button:not(.name-profile-return)').forEach(button=>{button.hidden=!paged||!interactive;});
+  controls.querySelector('.edu-pagination-status').hidden=!paged;
  }
 
  // Keep each description on one screen. Shrink only 15%, then shorten the copy.
@@ -216,8 +226,7 @@
   document.getElementById('holiday-card').classList.add('hidden');
   updateHeader();
   ensureControls();
-  controls.hidden=web||current.length<2;
-  controls.querySelectorAll('button').forEach(button=>{button.hidden=!isInteractive();});
+  updateControls();
   const featureTitle=document.querySelector('.holiday-feature-title')?.textContent.trim();
   const entries=[...box.querySelectorAll(':scope > .name-profile')];
   if(!web)entries.forEach(entry=>{entry.hidden=true;});
@@ -250,11 +259,6 @@
    heading.dataset.subject=profile.kind==='name'?name:profile.lead;
    heading.dataset.heading=heading.textContent.trim();
    copy.append(heading,text);
-   if(selectedName){
-    const footer=node('div','name-profile-footer');
-    const back=node('button','name-profile-return',currentCountry==='sk'?'← Späť na dnešok':'← Zpět na dnešek');
-    back.type='button';back.addEventListener('click',backToToday);footer.append(back);copy.append(footer);
-   }
    const art=node('div','name-profile-art');art.setAttribute('aria-hidden','true');
    if(profile.kind==='event'&&root.EduvizeHolidayArt)art.innerHTML=root.EduvizeHolidayArt.svg(root.EduvizeHolidayArt.motif(currentDay,profile.lead,currentEvents)||18);
    else art.innerHTML='<svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><circle cx="120" cy="120" r="96" opacity=".12"/><rect x="53" y="102" width="134" height="88" rx="10"/><path d="M43 80h154v35H43zM120 80v110M120 80C62 80 69 25 99 42c14 8 21 38 21 38Zm0 0c58 0 51-55 21-38-14 8-21 38-21 38Z"/></svg>';
