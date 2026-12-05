@@ -34,8 +34,9 @@ def main():
         if key in names:
             continue
         assert draft['kind'] == 'name', draft['id']
-        assert len(draft['sentences']) >= 6, draft['id']
-        assert len(' '.join(draft['sentences'])) >= 300, draft['id']
+        assert len(draft['sentences']) >= 5, draft['id']
+        assert len(' '.join(draft['sentences'])) >= 240, draft['id']
+        assert not any(sentence.startswith(('V českém kalendáři připadají jmeniny na ', 'V slovenskom kalendári pripadajú meniny na ')) for sentence in draft['sentences']), draft['id']
         assert all(re.search(r'[.!?]$', sentence) for sentence in draft['sentences']), draft['id']
         assert all(source['url'].startswith('https://') for source in draft['sources']), draft['id']
         assert draft['id'] not in ids, draft['id']

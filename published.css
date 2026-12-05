@@ -6,6 +6,6 @@ body.ev-modern>.shell{height:var(--published-height,100%);overflow:auto}
 .edu-output-header{height:var(--edu-header-height);padding:var(--edu-header-padding) var(--edu-header-inset);gap:var(--edu-header-gap)}
 body.holiday-editorial .holiday-feature-title{font-size:var(--edu-header-title)}
 html[data-secondary-sources=hidden] [data-edu-source-details]{display:none!important}
-/* Only an empty upcoming area is sparse. With days present the reading grid
-   reserves room for the name or holiday description above the day cards. */
-html.kiosk-output body.calendar-reading.ev-modern .shell>#upcoming.calendar-reading-only{display:flex!important;flex-direction:column!important;flex:none!important;gap:20px!important}
+/* A kiosk keeps sparse content at natural height, without expanding empty grid rows. */
+html.kiosk-output body.calendar-reading.ev-modern .shell>#upcoming{display:flex!important;flex-direction:column!important;flex:none!important;gap:20px!important}
+html.kiosk-output body.calendar-reading #upcoming>#upcoming-grid{flex:none!important;height:auto!important;grid-template-rows:none!important;grid-auto-rows:1fr!important}
