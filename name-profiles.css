@@ -5,6 +5,7 @@
 .name-profile-copy{display:flex;flex-direction:column;min-width:0;min-height:0;gap:.6em}
 .name-profile-heading{margin:0;font-size:1.12em;font-weight:700;line-height:1.25}
 .name-profile-text{margin:0;line-height:1.5;word-break:normal;overflow-wrap:normal;hyphens:none}
+.name-profile-footer{display:flex;align-items:end;justify-content:space-between;gap:1em;margin-top:auto}
 .name-profile-source{font-size:max(12px,.45em);line-height:1.35;color:var(--ev-muted)}
 .name-profile-source a{color:inherit;text-decoration:underline}
 .name-profile-count{font-size:.55em;white-space:nowrap;color:var(--ev-muted)}
@@ -73,6 +74,7 @@ body.calendar-short-reading .name-profile{grid-template-columns:minmax(0,1fr) 56
 body.calendar-short-reading .name-profile-copy{display:flex;align-items:stretch;justify-content:center}
 body.calendar-short-reading .name-profile-heading{font-size:20px;line-height:1.1;max-height:2.2em;overflow:hidden}
 body.calendar-short-reading .name-profile-text{font-size:18px!important;line-height:1.2;min-height:0;flex:1 1 auto;overflow:hidden}
+body.calendar-short-reading .name-profile-footer{display:none}
 
 /* The date header already names today's celebrant. Give the reading copy its space. */
 body.calendar-reading.ev-modern .name-profile{grid-template-columns:minmax(0,3fr) minmax(0,.7fr);border-left:max(6px,.12em) solid var(--ev-accent,var(--ev-primary))}
@@ -98,7 +100,8 @@ body.calendar-reading:not(.calendar-reading-web) #upcoming>.calendar-details{
 body.calendar-reading .name-profile.name-profile-short{
  grid-template-columns:minmax(0,1fr)!important;gap:4px;padding:6px 10px;
 }
-body.calendar-reading .name-profile-short .name-profile-art{display:none!important}
+body.calendar-reading .name-profile-short .name-profile-art,
+body.calendar-reading .name-profile-short .name-profile-footer{display:none!important}
 body.calendar-reading .name-profile-short .name-profile-heading{font-size:clamp(18px,2vmin,26px);line-height:1.1}
 body.calendar-reading .name-profile-short .name-profile-copy{gap:2px}
 html.kiosk-output body.calendar-reading .name-profile{height:100%!important;overflow:hidden!important}
@@ -117,6 +120,11 @@ html[data-kiosk-app="holidays"][data-output-mode="kiosk"].kiosk-output body.cale
 .calendar-name-clickable{cursor:pointer}
 .calendar-name-button:hover,.calendar-name-button:focus-visible{color:var(--ev-primary);text-decoration-thickness:2px}
 .calendar-name-button:focus-visible{outline:2px solid var(--ev-accent,var(--ev-primary));outline-offset:3px;border-radius:2px}
+.name-profile-return{flex:none;padding:6px 12px;border:1px solid var(--ev-border);border-radius:var(--ev-control-radius,10px);background:var(--ev-secondary);color:var(--ev-secondary-text);font:600 max(15px,.55em) var(--edu-admin-font,system-ui,sans-serif);cursor:pointer}
+.name-profile-return:hover,.name-profile-return:focus-visible{border-color:var(--ev-primary);color:var(--ev-primary)}
+body.calendar-reading .name-profile-short .name-profile-footer:has(.name-profile-return){display:flex!important}
+/* A selected name keeps its return control inside the text card. */
+body.calendar-reading .name-profile-footer:has(.name-profile-return){display:flex!important;min-height:44px}
 
 /* Paging belongs to the supplementary reading window, not the whole day. */
 body.calendar-reading.ev-modern .shell>#upcoming:has(> .calendar-detail-controls:not([hidden])):not(.calendar-reading-only){
