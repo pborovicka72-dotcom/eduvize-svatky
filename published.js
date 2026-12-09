@@ -11,27 +11,15 @@ async function calendarDay(country,date){
 }
 let displayPolicy=null;
 function layout(){
- const web=cfg.viewMode==='web';
- if(web){document.body.classList.remove('ev-modern');document.body.dataset.segmentLayout='web';displayPolicy={upcomingDays:6,columns:3,minFont:12};}
- else {displayPolicy=window.EduvizeHolidaysLayout.apply(document.body,cfg,metrics.geometry.width,metrics.geometry.height);}
+ displayPolicy=window.EduvizeHolidaysLayout.present(document.body,cfg,metrics.geometry.width,metrics.geometry.height);
 }
 
 function localDate(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'}));}
 async function update(){
- const ticket=generation,now=localDate(),day=root.EduvizeHolidaysRender.iso(now),next=new Date(now);
- next.setDate(next.getDate()+1);
+ const ticket=generation;
  try{
-  const data=await calendarDay(cfg.country,day);if(!active||ticket!==generation)return;
-  let tomorrow='';
-  if(cfg.tomorrow&&displayPolicy.upcomingDays===0){try{const nextDay=await calendarDay(cfg.country,root.EduvizeHolidaysRender.iso(next));tomorrow=nextDay.nameday_status==='unavailable'?'':(cfg.country==='sk'?'Zajtra: ':'Zítra: ')+(nextDay.nameday||'—');}catch{}}
-  if(!active||ticket!==generation)return;
-  const rendered=root.EduvizeHolidaysRender.renderDay(now,data,tomorrow,cfg,displayPolicy);
-  hasRendered=true;
-  await root.EduvizeHolidaysRender.renderUpcoming(now,cfg,displayPolicy,calendarDay,()=>active&&ticket===generation);
-  if(!active||ticket!==generation)return;
-  await root.EduvizeNameProfiles.present(rendered.hasNameday?data.nameday:'',cfg.nameDetails,rendered.day,rendered.events,cfg);
-  if(!active||ticket!==generation)return;
-  root.EduvizeNameProfiles.bindInteractiveNames();
+  const rendered=await root.EduvizeHolidaysRender.renderOutput(localDate(),cfg,displayPolicy,calendarDay,()=>active&&ticket===generation);
+  if(rendered)hasRendered=true;
  }catch{
   if(!active||ticket!==generation)return;
   $('calendar-status').hidden=false;
@@ -39,7 +27,6 @@ async function update(){
   if(!hasRendered){$('names-card').classList.add('hidden');$('holiday-card').classList.add('hidden');$('upcoming').classList.add('hidden');}
  }
 }
-
 function fitUpcomingText(){window.EduvizeHolidaysLayout.fit(document.body,displayPolicy?.minFont||12);}
 
 

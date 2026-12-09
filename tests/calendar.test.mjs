@@ -10,7 +10,7 @@ vm.runInNewContext(loader,scope);
 await assert.rejects(scope.calendarDay('cz','2026-10-30'));
 const [one,two]=await Promise.all([scope.calendarDay('cz','2026-10-30'),scope.calendarDay('cz','2026-10-30')]);assert.equal(one,two);assert.equal(one.nameday,'Tadeáš');assert.equal(requests,2);
 await assert.rejects(scope.calendarDay('cz','2099-01-01'));
-assert.ok(!html.includes('window.fetch='));assert.ok(!html.includes('<style'));assert.ok(html.includes('design-system/holidays.css?v='));assert.ok(admin.includes('id="saveSettings"'));
+assert.ok(!html.includes('window.fetch='));assert.ok(!html.includes('<style'));assert.ok(html.includes('design-system/holidays-visual.css?v='));assert.ok(admin.includes('id="saveSettings"'));
 console.log('Calendar retries failed loads, shares successful loads, reports missing dates, and uses external shared styling.');
 
 // Namedays and calendar observances must not replace each other.
