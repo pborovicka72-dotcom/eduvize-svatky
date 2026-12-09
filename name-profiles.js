@@ -31,6 +31,18 @@
  function normalize(s){return String(s).normalize('NFC').trim();}
  function displayTitle(s){return String(s||'').replace(/;\s*/g,' | ');}
  function names(value){return [...new Set(String(value||'').split(/[,;/•]|\s+a\s+/u).map(normalize).filter(n=>/^[\p{L} -]{2,40}$/u.test(n)))];}
+ function renderNameList(host,entries,interactive=false){
+  host.replaceChildren();
+  entries.forEach((name,index)=>{
+   if(index)host.append(node('span','calendar-name-separator',', '));
+   const item=node('span','calendar-name-item');
+   if(interactive){
+    const button=node('button','calendar-name-button',name);button.type='button';button.setAttribute('aria-label','Zobrazit původ a význam jména '+name);
+    button.addEventListener('click',()=>showName(name,entries));item.append(button);
+   }else item.textContent=name;
+   host.append(item);
+  });
+ }
  async function lookup(name,kind='name'){
   const lookupKey=currentCountry+':'+kind+':'+name;
   if(pending.has(lookupKey))return pending.get(lookupKey);
@@ -44,7 +56,7 @@
 
  const isWeb=()=>root.EduvizeOutputModes?.mode?.()==='web';
  function canBrowseNames(width,height,interactive){return interactive===true&&Number.isFinite(width)&&Number.isFinite(height)&&Math.min(width,height)>=720;}
- const isInteractive=()=>canBrowseNames(root.innerWidth,root.innerHeight,root.EduvizeOutputModes?.isInteractive?.());
+ const isInteractive=()=>{const {width,height}=root.EduvizeHolidaysLayout.geometry();return canBrowseNames(width,height,root.EduvizeOutputModes?.isInteractive?.());};
  let selectedName='',selectedNames=[],selectedProfiles=null,selectionToken=0,todayProfiles=[],priorView=null;
  function backToToday(){
   ++selectionToken;selectedName='';selectedNames=[];selectedProfiles=null;pageIndex=0;
@@ -85,8 +97,10 @@
   for(const host of [document.getElementById('names'),...document.querySelectorAll('#upcoming-grid .upcoming-name')]){
    if(!host)continue;
    if(!isInteractive()){
-    const text=host.textContent;
-    if(host.querySelector('.calendar-name-button'))host.replaceChildren(document.createTextNode(text));
+    const stacked=document.body.classList.contains('calendar-reading')&&(document.body.dataset.holidaysNarrow==='true'||document.body.dataset.holidaysWide==='true');
+    if(stacked&&(!host.querySelector('.calendar-name-item')||host.querySelector('.calendar-name-button'))){
+     const entries=names(host.textContent);if(entries.length)renderNameList(host,entries);
+    }else if(!stacked&&host.querySelector('.calendar-name-item'))host.replaceChildren(document.createTextNode(host.textContent));
     const card=host.id==='names'?document.getElementById('names-card'):host.closest('.upcoming-day');
     card?.classList.remove('calendar-name-clickable');
     continue;
@@ -105,12 +119,7 @@
     }
    }
    if(host.querySelector('.calendar-name-button'))continue;
-   host.dataset.nameButtons='1';host.replaceChildren();
-   entries.forEach((name,index)=>{
-    if(index)host.append(document.createTextNode(', '));
-    const button=node('button','calendar-name-button',name);button.type='button';button.setAttribute('aria-label','Zobrazit původ a význam jména '+name);
-    button.addEventListener('click',()=>showName(name,entries));host.append(button);
-   });
+   host.dataset.nameButtons='1';renderNameList(host,entries,true);
   }
   syncPager();
  }
@@ -120,7 +129,11 @@
   const eventTitle=currentEvents.map(event=>event.name).join(' · ');
   const headline=selectedNames.length?selectedNames.join(', '):((publicHoliday||!currentNames.length)&&eventTitle?eventTitle:currentNames.join(', ')||eventTitle||current?.[0]?.lead||'');
   const heading=displayTitle(headline);
-  if(title&&title.textContent!==heading)title.textContent=heading;
+  const headlineNames=selectedNames.length?selectedNames:!publicHoliday&&currentNames.length&&headline===currentNames.join(', ')?currentNames:null;
+  if(title&&(title.textContent!==heading||Boolean(title.dataset.nameList)!==Boolean(headlineNames)||Boolean(headlineNames)&&!title.querySelector('.calendar-name-item'))){
+   if(headlineNames){renderNameList(title,headlineNames);title.dataset.nameList='true';}
+   else{title.textContent=heading;delete title.dataset.nameList;}
+  }
   if(label){const caption=publicHoliday&&!selectedName?'':currentNames.length?(currentCountry==='sk'?'Dnes oslavuje':'Dnes slaví'):(currentCountry==='sk'?'Dnešná pripomienka':'Dnešní připomínka');if(label.textContent!==caption)label.textContent=caption;label.hidden=!caption;}
   root.EduvizeHolidayArt?.fit();
  }
@@ -134,21 +147,33 @@
   if(controls&&active){
    controls.querySelector('span').textContent=(pageIndex+1)+' / '+current.length;
    updateControls();
-   active.append(controls);
   }
-  if(active&&!isWeb()){
-   const copy=active.querySelector('.name-profile-text'),profile=current[pageIndex];
-   fitDescription(copy,[profile.text,profile.extra].filter(Boolean).join(' '),profile.sentences);
-  }
+ }
+ function pageAt(time,seconds,count){
+  return count>0?Math.floor(time/(seconds*1000))%count:0;
+ }
+ function syncPage(){
+  if(document.hidden||isWeb()||isInteractive()||!current?.length)return;
+  const index=pageAt(Date.now(),currentPageSeconds,current.length);
+  if(index!==pageIndex)showPage(index);
  }
  function syncPager(){
   if(pagerTimer){pagerTimer();pagerTimer=null;}
-  if(!isWeb()&&!isInteractive()&&current?.length>1)
-   pagerTimer=window.EduvizePageTiming.firstInterval(()=>{if(!document.hidden)showPage(pageIndex+1);},currentPageSeconds*1000,document.body);
+  if(isWeb()||isInteractive()||!current||current.length<2)return;
+  syncPage();
+  let timeout;
+  const tick=()=>{
+   syncPage();
+   const period=currentPageSeconds*1000;
+   timeout=setTimeout(tick,period-Date.now()%period+20);
+  };
+  const period=currentPageSeconds*1000;
+  timeout=setTimeout(tick,period-Date.now()%period+20);
+  pagerTimer=()=>clearTimeout(timeout);
  }
  function ensureControls(){
   if(controls)return;
-  controls=node('nav','calendar-detail-controls edu-pagination');controls.setAttribute('aria-label','Další jména a svátky');
+  controls=node('nav','calendar-detail-controls edu-pagination edu-segment-footer');controls.setAttribute('aria-label','Další jména a svátky');
   const back=node('button','edu-pagination-button name-profile-return',currentCountry==='sk'?'← Späť na dnešok':'← Zpět na dnešek');
   const previous=node('button','edu-pagination-button','← Předchozí'),count=node('span','edu-pagination-status','1 / 1'),next=node('button','edu-pagination-button','Další →');
   back.type=previous.type=next.type='button';
@@ -214,7 +239,7 @@
   document.body.classList.toggle('calendar-reading-web',web);
   host.classList.remove('hidden');box.hidden=false;
   box.style.setProperty('--name-profile-count',String(web?current.length:1));
-  document.body.classList.toggle('calendar-short-reading',box.getBoundingClientRect().height<120);
+  document.body.classList.toggle('calendar-short-reading',box.clientHeight<120);
   const dayCards=[...document.querySelectorAll('#upcoming-grid>.upcoming-day')];
   dayCards.forEach(e=>e.hidden=false);
   const heading=host.querySelector('.section-heading'),grid=document.getElementById('upcoming-grid');
@@ -309,7 +334,9 @@
   if(profiles.length)draw(profiles);
   else document.body.classList.remove('calendar-reading','calendar-reading-web','calendar-short-reading');
  }
- root.addEventListener('resize',()=>{requestAnimationFrame(bindInteractiveNames);schedule();});document.fonts?.ready.then(schedule);
+ root.addEventListener('resize',()=>{requestAnimationFrame(bindInteractiveNames);schedule();});
+ document.addEventListener('visibilitychange',syncPage);
+ document.fonts?.ready.then(schedule);
  function clear(){pending.clear();++sequence;++selectionToken;currentKey=null;current=null;pageIndex=0;currentPageSeconds=12;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){pagerTimer();pagerTimer=null;}if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
- root.EduvizeNameProfiles=Object.freeze({clear,present,names,eventProfile,bindInteractiveNames,canBrowseNames});
+ root.EduvizeNameProfiles=Object.freeze({clear,present,names,eventProfile,bindInteractiveNames,canBrowseNames,pageAt});
 })(window);
