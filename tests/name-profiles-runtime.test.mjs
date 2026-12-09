@@ -7,7 +7,7 @@ test('name profile script initializes its public API', () => {
   const window = { addEventListener() {} };
   const context = {
     window,
-    document: { fonts: { ready: new Promise(() => {}) } },
+    document: { addEventListener() {}, fonts: { ready: new Promise(() => {}) } },
     requestAnimationFrame() {},
   };
   const source = readFileSync(new URL('../name-profiles.js', import.meta.url), 'utf8');
