@@ -7,7 +7,7 @@ test('name profile script initializes its public API', () => {
   const window = { addEventListener() {} };
   const context = {
     window,
-    document: { fonts: { ready: new Promise(() => {}) } },
+    document: { addEventListener() {}, fonts: { ready: new Promise(() => {}) } },
     requestAnimationFrame() {},
   };
   const source = readFileSync(new URL('../name-profiles.js', import.meta.url), 'utf8');
@@ -20,4 +20,8 @@ test('name profile script initializes its public API', () => {
   assert.equal(canBrowseNames(872, 488, true), false);
   assert.equal(canBrowseNames(2968, 488, true), false);
   assert.equal(canBrowseNames(2968, 1672, false), false);
+  const { pageAt } = window.EduvizeNameProfiles;
+  assert.equal(pageAt(12_000, 12, 2), 1);
+  assert.equal(pageAt(24_000, 12, 2), 0);
+  assert.equal(pageAt(24_000, 12, 0), 0);
 });
