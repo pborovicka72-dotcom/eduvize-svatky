@@ -148,7 +148,7 @@
  }
  function ensureControls(){
   if(controls)return;
-  controls=node('nav','calendar-detail-controls edu-pagination');controls.setAttribute('aria-label','Další jména a svátky');
+  controls=node('nav','calendar-detail-controls edu-pagination edu-segment-footer');controls.setAttribute('aria-label','Další jména a svátky');
   const back=node('button','edu-pagination-button name-profile-return',currentCountry==='sk'?'← Späť na dnešok':'← Zpět na dnešek');
   const previous=node('button','edu-pagination-button','← Předchozí'),count=node('span','edu-pagination-status','1 / 1'),next=node('button','edu-pagination-button','Další →');
   back.type=previous.type=next.type='button';
