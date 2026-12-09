@@ -31,6 +31,18 @@
  function normalize(s){return String(s).normalize('NFC').trim();}
  function displayTitle(s){return String(s||'').replace(/;\s*/g,' | ');}
  function names(value){return [...new Set(String(value||'').split(/[,;/•]|\s+a\s+/u).map(normalize).filter(n=>/^[\p{L} -]{2,40}$/u.test(n)))];}
+ function renderNameList(host,entries,interactive=false){
+  host.replaceChildren();
+  entries.forEach((name,index)=>{
+   if(index)host.append(node('span','calendar-name-separator',', '));
+   const item=node('span','calendar-name-item');
+   if(interactive){
+    const button=node('button','calendar-name-button',name);button.type='button';button.setAttribute('aria-label','Zobrazit původ a význam jména '+name);
+    button.addEventListener('click',()=>showName(name,entries));item.append(button);
+   }else item.textContent=name;
+   host.append(item);
+  });
+ }
  async function lookup(name,kind='name'){
   const lookupKey=currentCountry+':'+kind+':'+name;
   if(pending.has(lookupKey))return pending.get(lookupKey);
@@ -85,8 +97,10 @@
   for(const host of [document.getElementById('names'),...document.querySelectorAll('#upcoming-grid .upcoming-name')]){
    if(!host)continue;
    if(!isInteractive()){
-    const text=host.textContent;
-    if(host.querySelector('.calendar-name-button'))host.replaceChildren(document.createTextNode(text));
+    const stacked=document.body.classList.contains('calendar-reading')&&(document.body.dataset.holidaysNarrow==='true'||document.body.dataset.holidaysWide==='true');
+    if(stacked&&(!host.querySelector('.calendar-name-item')||host.querySelector('.calendar-name-button'))){
+     const entries=names(host.textContent);if(entries.length)renderNameList(host,entries);
+    }else if(!stacked&&host.querySelector('.calendar-name-item'))host.replaceChildren(document.createTextNode(host.textContent));
     const card=host.id==='names'?document.getElementById('names-card'):host.closest('.upcoming-day');
     card?.classList.remove('calendar-name-clickable');
     continue;
@@ -105,12 +119,7 @@
     }
    }
    if(host.querySelector('.calendar-name-button'))continue;
-   host.dataset.nameButtons='1';host.replaceChildren();
-   entries.forEach((name,index)=>{
-    if(index)host.append(document.createTextNode(', '));
-    const button=node('button','calendar-name-button',name);button.type='button';button.setAttribute('aria-label','Zobrazit původ a význam jména '+name);
-    button.addEventListener('click',()=>showName(name,entries));host.append(button);
-   });
+   host.dataset.nameButtons='1';renderNameList(host,entries,true);
   }
   syncPager();
  }
@@ -120,7 +129,11 @@
   const eventTitle=currentEvents.map(event=>event.name).join(' · ');
   const headline=selectedNames.length?selectedNames.join(', '):((publicHoliday||!currentNames.length)&&eventTitle?eventTitle:currentNames.join(', ')||eventTitle||current?.[0]?.lead||'');
   const heading=displayTitle(headline);
-  if(title&&title.textContent!==heading)title.textContent=heading;
+  const headlineNames=selectedNames.length?selectedNames:!publicHoliday&&currentNames.length&&headline===currentNames.join(', ')?currentNames:null;
+  if(title&&(title.textContent!==heading||Boolean(title.dataset.nameList)!==Boolean(headlineNames)||Boolean(headlineNames)&&!title.querySelector('.calendar-name-item'))){
+   if(headlineNames){renderNameList(title,headlineNames);title.dataset.nameList='true';}
+   else{title.textContent=heading;delete title.dataset.nameList;}
+  }
   if(label){const caption=publicHoliday&&!selectedName?'':currentNames.length?(currentCountry==='sk'?'Dnes oslavuje':'Dnes slaví'):(currentCountry==='sk'?'Dnešná pripomienka':'Dnešní připomínka');if(label.textContent!==caption)label.textContent=caption;label.hidden=!caption;}
   root.EduvizeHolidayArt?.fit();
  }
