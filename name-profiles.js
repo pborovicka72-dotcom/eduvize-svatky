@@ -44,7 +44,7 @@
 
  const isWeb=()=>root.EduvizeOutputModes?.mode?.()==='web';
  function canBrowseNames(width,height,interactive){return interactive===true&&Number.isFinite(width)&&Number.isFinite(height)&&Math.min(width,height)>=720;}
- const isInteractive=()=>canBrowseNames(root.innerWidth,root.innerHeight,root.EduvizeOutputModes?.isInteractive?.());
+ const isInteractive=()=>{const {width,height}=root.EduvizeHolidaysLayout.geometry();return canBrowseNames(width,height,root.EduvizeOutputModes?.isInteractive?.());};
  let selectedName='',selectedNames=[],selectedProfiles=null,selectionToken=0,todayProfiles=[],priorView=null;
  function backToToday(){
   ++selectionToken;selectedName='';selectedNames=[];selectedProfiles=null;pageIndex=0;
@@ -226,7 +226,7 @@
   document.body.classList.toggle('calendar-reading-web',web);
   host.classList.remove('hidden');box.hidden=false;
   box.style.setProperty('--name-profile-count',String(web?current.length:1));
-  document.body.classList.toggle('calendar-short-reading',box.getBoundingClientRect().height<120);
+  document.body.classList.toggle('calendar-short-reading',box.clientHeight<120);
   const dayCards=[...document.querySelectorAll('#upcoming-grid>.upcoming-day')];
   dayCards.forEach(e=>e.hidden=false);
   const heading=host.querySelector('.section-heading'),grid=document.getElementById('upcoming-grid');
