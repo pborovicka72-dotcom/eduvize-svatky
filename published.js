@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),main=document.querySelector('main'),status=$('publication-status');
 let generation=0;
 let cfg=null,metrics=null,active=false,timer=null,fetchController=null,calendarPromise=null,hasRendered=false;
-function stop(){++generation;active=false;clearInterval(timer);timer=null;fetchController?.abort();calendarPromise=null;root.EduvizeNameProfiles.clear();}
+function stop(){++generation;active=false;if(typeof timer==='function')timer();else clearInterval(timer);timer=null;fetchController?.abort();calendarPromise=null;root.EduvizeNameProfiles.clear();}
 async function calendarDay(country,date){
  if(!active)throw Error('Stopped');
  if(!calendarPromise)calendarPromise=fetch('./calendar.json',{cache:'no-cache',signal:fetchController.signal}).then(r=>{if(!r.ok)throw Error('Calendar unavailable');return r.json()}).catch(e=>{calendarPromise=null;throw e;});
@@ -54,7 +54,7 @@ try{root.EduvizeOutputRuntime.start({appId:'holidays',
   if(!active||signal.aborted)return;
   window.EduvizeHolidayArt.fit();
   window.EduvizeHolidaysLayout.fit(document.body,displayPolicy?.minFont||12);
-  if(active)timer=setInterval(()=>{calendarPromise=null;update();},60000);
+  if(active)timer=root.EduvizeRefreshPolicy?.every('holidays',()=>{calendarPromise=null;update();},60000)??setInterval(()=>{calendarPromise=null;update();},60000);
  },
  onReady(){document.documentElement.removeAttribute('data-edu-output-loading');},
  clear(){stop();main.hidden=true;status.hidden=false;status.textContent='Výstup není dostupný.';document.documentElement.removeAttribute('data-edu-output-loading');},
