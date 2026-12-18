@@ -27,7 +27,7 @@
   }
   return null;
  }
- const pending=new Map();let sequence=0,currentKey='',current=null,box,controls,queued=false,pageIndex=0,pagerTimer=null,currentPageSeconds=12;
+ const pending=new Map();let sequence=0,currentKey='',current=null,box,controls,queued=false,pageIndex=0,pagerTimer=null,currentPageSeconds=12,currentAlmanac=[];
  function normalize(s){return String(s).normalize('NFC').trim();}
  function displayTitle(s){return String(s||'').replace(/;\s*/g,' | ');}
  function names(value){return [...new Set(String(value||'').split(/[,;/•]|\s+a\s+/u).map(normalize).filter(n=>/^[\p{L} -]{2,40}$/u.test(n)))];}
@@ -267,6 +267,15 @@
    const full=[profile.text,profile.extra].filter(Boolean).join(' ');
    copy.textContent=full;
    entry.classList.toggle('name-profile-short',!web&&entry.clientHeight<150);
+   const almanac=entry.querySelector('.calendar-almanac');
+   if(almanac){
+    const show=!selectedName&&(web||(entry.clientWidth>=800&&entry.clientHeight>=400));
+    almanac.hidden=!show;
+    if(show){
+     const limit=web?currentAlmanac.length:entry.clientHeight>=700?3:entry.clientHeight>=480?2:1;
+     almanac.querySelectorAll('.calendar-almanac-item').forEach((item,index)=>item.hidden=index>=limit);
+    }
+   }
    if(!web)fitDescription(copy,full,profile.sentences);else root.EduvizeTypography?.apply(copy);
    if(!web)entry.hidden=true;
   });
@@ -285,6 +294,16 @@
    heading.dataset.subject=profile.kind==='name'?name:profile.lead;
    heading.dataset.heading=heading.textContent.trim();
    copy.append(heading,text);
+   if(currentAlmanac.length&&!selectedName){
+    const almanac=node('aside','calendar-almanac');almanac.setAttribute('aria-label','Kalendárium dne');
+    almanac.append(node('h4','calendar-almanac-heading','Stalo se dnes'));
+    for(const fact of currentAlmanac){
+     const item=node('div','calendar-almanac-item');
+     item.append(node('strong','calendar-almanac-year',String(fact.year)),node('span','calendar-almanac-title',fact.title),node('p','calendar-almanac-text',fact.text));
+     almanac.append(item);
+    }
+    entry.append(almanac);
+   }
    const art=node('div','name-profile-art');art.setAttribute('aria-hidden','true');
    if(profile.kind==='event'&&root.EduvizeHolidayArt)art.innerHTML=root.EduvizeHolidayArt.svg(root.EduvizeHolidayArt.motif(currentDay,profile.lead,currentEvents)||0);
    else art.innerHTML='<svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><circle cx="120" cy="120" r="96" opacity=".12"/><rect x="53" y="102" width="134" height="88" rx="10"/><path d="M43 80h154v35H43zM120 80v110M120 80C62 80 69 25 99 42c14 8 21 38 21 38Zm0 0c58 0 51-55 21-38-14 8-21 38-21 38Z"/></svg>';
@@ -298,7 +317,7 @@
   currentCountry=options.country||'cz';currentDay=day;currentEvents=events;currentNames=names(value);
    const seconds=Number(options.pageSeconds);currentPageSeconds=Number.isInteger(seconds)&&seconds>=3&&seconds<=120?seconds:12;
   const key=JSON.stringify([value,enabled,day,events.map(e=>e.name),options.country,options.holidays,options.significant,currentPageSeconds]);
-  if(key===currentKey){schedule();return;}currentKey=key;const ticket=++sequence;++selectionToken;current=null;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){pagerTimer();pagerTimer=null;}if(box)box.hidden=true;
+  if(key===currentKey){schedule();return;}currentKey=key;const ticket=++sequence;++selectionToken;current=null;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];currentAlmanac=[];priorView=null;if(pagerTimer){pagerTimer();pagerTimer=null;}if(box)box.hidden=true;
   if(!enabled){document.body.classList.remove('calendar-reading','calendar-reading-web');return;}
   const profiles=[],event=eventProfile(day,events,options);
   const editorialEvents=events.length?(await root.EduvizeEditorialCatalog?.events(day,events,currentCountry)||[]):[];
@@ -318,6 +337,7 @@
   // visible header or description halfway through the first screen.
   const profileNames=currentNames.filter(name=>!curated[name]?.sharedWith||!currentNames.includes(curated[name].sharedWith));
   for(const name of profileNames)if(curated[name])profiles.push({...curated[name],lead:name+' · '+curated[name].lead,kind:'name'});
+  const almanacTask=root.EduvizeEditorialCatalog?.almanac(day,currentCountry)||Promise.resolve([]);
   await Promise.all([
    ...profileNames.map(async name=>{
     const data=await lookup(name);if(ticket!==sequence||!data)return;
@@ -331,12 +351,13 @@
    })()]:[])
   ]);
   if(ticket!==sequence)return;
+  currentAlmanac=await almanacTask;if(ticket!==sequence)return;
   if(profiles.length)draw(profiles);
   else document.body.classList.remove('calendar-reading','calendar-reading-web','calendar-short-reading');
  }
  root.addEventListener('resize',()=>{requestAnimationFrame(bindInteractiveNames);schedule();});
  document.addEventListener('visibilitychange',syncPage);
  document.fonts?.ready.then(schedule);
- function clear(){pending.clear();++sequence;++selectionToken;currentKey=null;current=null;pageIndex=0;currentPageSeconds=12;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];priorView=null;if(pagerTimer){pagerTimer();pagerTimer=null;}if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
+ function clear(){pending.clear();++sequence;++selectionToken;currentKey=null;current=null;pageIndex=0;currentPageSeconds=12;selectedName='';selectedNames=[];selectedProfiles=null;todayProfiles=[];currentAlmanac=[];priorView=null;if(pagerTimer){pagerTimer();pagerTimer=null;}if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
  root.EduvizeNameProfiles=Object.freeze({clear,present,names,eventProfile,bindInteractiveNames,canBrowseNames,pageAt});
 })(window);

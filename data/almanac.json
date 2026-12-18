@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "locale": "cs-CZ",
+  "entries": [
+    {
+      "id": "cz-12-04-1989-exit-permits",
+      "monthDay": "12-04",
+      "country": "cz",
+      "kind": "event",
+      "scope": "cz",
+      "year": 1989,
+      "title": "Konec výjezdních doložek",
+      "text": "V Československu byla zrušena výjezdní doložka, doklad nutný k cestě do zahraničí.",
+      "source": {"title": "ÚSTR – Kalendář výročí", "url": "https://www.ustrcr.cz/kalendar-vyroci/prosinec/4-prosince/"}
+    },
+    {
+      "id": "cz-12-04-1996-mars-pathfinder",
+      "monthDay": "12-04",
+      "country": "cz",
+      "kind": "event",
+      "scope": "world",
+      "year": 1996,
+      "title": "Start sondy Mars Pathfinder",
+      "text": "Odstartovala mise Mars Pathfinder. Na Mars později dopravila vozítko Sojourner.",
+      "source": {"title": "NASA – Mars Pathfinder", "url": "https://science.nasa.gov/mission/mars-pathfinder/"}
+    },
+    {
+      "id": "cz-12-04-1908-alfred-hershey",
+      "monthDay": "12-04",
+      "country": "cz",
+      "kind": "birth",
+      "scope": "world",
+      "year": 1908,
+      "title": "Alfred D. Hershey",
+      "text": "Narodil se biolog Alfred D. Hershey, pozdější nositel Nobelovy ceny. Jeho výzkum pomohl potvrdit úlohu DNA v dědičnosti.",
+      "source": {"title": "National Academy of Sciences – Alfred D. Hershey", "url": "https://www.nasonline.org/wp-content/uploads/2024/06/hershey-alfred-d.pdf"}
+    },
+    {
+      "id": "cz-11-17-1869-suez-canal",
+      "monthDay": "11-17",
+      "country": "cz",
+      "kind": "event",
+      "scope": "world",
+      "year": 1869,
+      "title": "Otevření Suezského průplavu",
+      "text": "Byl slavnostně otevřen Suezský průplav, který propojil Středozemní a Rudé moře.",
+      "source": {"title": "Suez Canal Authority – Canal History", "url": "https://www.suezcanal.gov.eg/English/About/SuezCanal/Pages/CanalHistory.aspx"}
+    },
+    {
+      "id": "cz-10-28-1886-statue-of-liberty",
+      "monthDay": "10-28",
+      "country": "cz",
+      "kind": "event",
+      "scope": "world",
+      "year": 1886,
+      "title": "Odhalení Sochy Svobody",
+      "text": "V New Yorku byla slavnostně odhalena Socha Svobody, dar Francie Spojeným státům.",
+      "source": {"title": "Library of Congress – Statue of Liberty", "url": "https://guides.loc.gov/chronicling-america-statue-of-liberty"}
+    }
+  ]
+}

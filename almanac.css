@@ -1,0 +1,10 @@
+.calendar-almanac[hidden],.calendar-almanac-item[hidden]{display:none!important}
+.name-profile:has(.calendar-almanac:not([hidden])){grid-template-columns:minmax(0,2fr) minmax(0,1.1fr)!important}
+.name-profile:has(.calendar-almanac:not([hidden])) .name-profile-art{display:none!important}
+.calendar-almanac{min-width:0;min-height:0;overflow:hidden;padding-left:.6em;border-left:1px solid var(--ev-border);font-size:.54em;line-height:1.28}
+.calendar-almanac-heading{margin:0 0 .45em;font-size:1.12em;line-height:1.2}
+.calendar-almanac-item{margin:0 0 .55em}
+.calendar-almanac-year{display:inline;margin-right:.35em;color:var(--ev-primary)}
+.calendar-almanac-title{font-weight:700}
+.calendar-almanac-text{margin:.12em 0 0}
+body.calendar-reading-web .calendar-almanac{font-size:.8em}

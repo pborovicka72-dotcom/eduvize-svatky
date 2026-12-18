@@ -21,6 +21,13 @@ Dnešní jmeniny a zapnuté dnešní události mají přednost. Přehled další
 
 `?debug=1` ukáže profil a skutečné rozměry. Test profilu pokrývá všech 36 segmentů; viz centrální `design-system/tests/segment-profile.test.mjs`. Test kalendáře zůstává v `tests/calendar.test.mjs`.
 
+## Kalendárium dne
+
+`data/almanac.json` je společný redakční zdroj krátkých historických událostí a výročí osobností podle dne a měsíce. Svátky a jmeniny jej zobrazují vedle stávajícího medailonku jen ve velkém čtecím panelu; malé segmenty a jejich stránkování zůstávají beze změny. Školní kalendář může stejný soubor číst v detailu vybraného dne. Údaje jsou formulované vlastními slovy a každá položka má odkaz na podklad k ověření.
+
+První ověřená sada pokrývá 4. prosince, 28. října a 17. listopadu. Jde o redakční začátek, nikoli automaticky převzaté kalendárium pro všech 366 dat. Na státní svátky má přednost stávající výklad svátku; položky kalendária jej doplňují jiným faktem. Další záznamy se doplňují pouze s ověřeným datem a zdrojem.
+
+
 
 ## Úplný zdroj českých jmenin
 
