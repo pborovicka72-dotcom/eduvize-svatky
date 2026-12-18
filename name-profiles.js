@@ -303,7 +303,19 @@
     almanac.append(node('h4','calendar-almanac-heading','Stalo se dnes'));
     for(const fact of currentAlmanac){
      const item=node('div','calendar-almanac-item');
-     item.append(node('strong','calendar-almanac-year',String(fact.year)),node('span','calendar-almanac-title',fact.title),node('p','calendar-almanac-text',fact.text));
+     item.append(node('strong','calendar-almanac-year',String(fact.year)));
+     if(!fact.source.license)item.append(node('span','calendar-almanac-title',fact.title));
+     item.append(node('p','calendar-almanac-text',fact.text));
+     {
+      const credit=node('small','calendar-almanac-credit');
+      const source=node('a','',fact.source.title+(fact.source.license?' (upraveno)':''));source.href=fact.source.url;source.rel='noopener noreferrer';
+      credit.append(source);
+      if(fact.source.license){
+      const license=node('a','',fact.source.license);license.href=fact.source.licenseUrl;license.rel='noopener noreferrer';
+      credit.append(document.createTextNode(' · '),license);
+      }
+      item.append(credit);
+     }
      almanac.append(item);
     }
     entry.append(almanac);
