@@ -7,4 +7,6 @@
 .calendar-almanac-year{display:inline;margin-right:.35em;color:var(--ev-primary)}
 .calendar-almanac-title{font-weight:700}
 .calendar-almanac-text{margin:.12em 0 0}
+.calendar-almanac-credit{display:block;margin:.18em 0 0;opacity:.8}
+.calendar-almanac-credit a{color:inherit;text-decoration:underline;text-underline-offset:.1em}
 body.calendar-reading-web .calendar-almanac{font-size:.8em}
