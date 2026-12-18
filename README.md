@@ -23,7 +23,7 @@ Dnešní jmeniny a zapnuté dnešní události mají přednost. Přehled další
 
 ## Kalendárium dne
 
-`data/almanac.json` je společný redakční zdroj krátkých historických událostí a výročí osobností podle dne a měsíce. Svátky a jmeniny jej zobrazují vedle stávajícího medailonku jen ve velkém čtecím panelu; malé segmenty a jejich stránkování zůstávají beze změny. Školní kalendář může stejný soubor číst v detailu vybraného dne. Údaje jsou formulované vlastními slovy a každá položka má odkaz na podklad k ověření.
+`data/almanac.json` je společný redakční zdroj krátkých historických událostí a výročí osobností pro všech 366 dat včetně 29. února. Svátky a jmeniny jej zobrazují vedle stávajícího medailonku jen ve velkém čtecím panelu; malé segmenty a jejich stránkování zůstávají beze změny. Školní kalendář čte stejný soubor v detailu vybraného dne. Tři původně připravené dny obsahují vlastní text a odkaz na konkrétní podklad. Další výročí vycházejí z českého výběru [Wikipedie: On this day](https://cs.wikipedia.org/api/rest_v1/feed/onthisday/selected/12/04); text je pouze typograficky upraven a veřejně se u něj zobrazuje odkaz na zdroj, označení úpravy a licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Každý záznam má vlastní zdrojový odkaz. Před publikací je vhodná obsahová redakční revize výběru i formulací.
 
 První ověřená sada pokrývá 4. prosince, 28. října a 17. listopadu. Jde o redakční začátek, nikoli automaticky převzaté kalendárium pro všech 366 dat. Na státní svátky má přednost stávající výklad svátku; položky kalendária jej doplňují jiným faktem. Další záznamy se doplňují pouze s ověřeným datem a zdrojem.
 
