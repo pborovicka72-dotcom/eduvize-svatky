@@ -276,7 +276,11 @@
      almanac.querySelectorAll('.calendar-almanac-item').forEach((item,index)=>item.hidden=index>=limit);
     }
    }
-   if(!web)fitDescription(copy,full,profile.sentences);else root.EduvizeTypography?.apply(copy);
+   if(!web){
+    const fitted=fitDescription(copy,full,profile.sentences);
+    // The historical fact supplements the medallion; it must never shorten it.
+    if(almanac&&!almanac.hidden&&fitted!==full){almanac.hidden=true;fitDescription(copy,full,profile.sentences);}
+   }else root.EduvizeTypography?.apply(copy);
    if(!web)entry.hidden=true;
   });
   if(!web)showPage(Math.min(pageIndex,current.length-1));
