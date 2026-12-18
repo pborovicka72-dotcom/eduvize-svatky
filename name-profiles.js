@@ -295,7 +295,7 @@
    heading.dataset.heading=heading.textContent.trim();
    copy.append(heading,text);
    if(currentAlmanac.length&&!selectedName){
-    const almanac=node('aside','calendar-almanac');almanac.setAttribute('aria-label','Kalendárium dne');
+    const almanac=node('aside','calendar-almanac');almanac.hidden=true;almanac.setAttribute('aria-label','Kalendárium dne');
     almanac.append(node('h4','calendar-almanac-heading','Stalo se dnes'));
     for(const fact of currentAlmanac){
      const item=node('div','calendar-almanac-item');
