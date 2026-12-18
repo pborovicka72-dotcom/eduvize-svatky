@@ -4,6 +4,29 @@ import assert from 'node:assert/strict';
 
 const catalog=JSON.parse(fs.readFileSync(new URL('../data/editorial-profiles.json',import.meta.url),'utf8'));
 const calendar=JSON.parse(fs.readFileSync(new URL('../calendar.json',import.meta.url),'utf8'));
+const almanac=JSON.parse(fs.readFileSync(new URL('../data/almanac.json',import.meta.url),'utf8'));
+assert.equal(almanac.schemaVersion,1);
+const almanacIds=new Set();
+const almanacDates=new Set();
+for(const entry of almanac.entries){
+ assert.ok(!almanacIds.has(entry.id),entry.id);almanacIds.add(entry.id);
+ assert.match(entry.monthDay,/^\d{2}-\d{2}$/);
+ almanacDates.add(entry.monthDay);
+ assert.ok(Object.keys(calendar[entry.country]||{}).some(day=>day.endsWith(entry.monthDay)),entry.id);
+ assert.ok(['event','birth','death'].includes(entry.kind),entry.id);
+ assert.ok(['cz','world'].includes(entry.scope),entry.id);
+ assert.ok(Number.isInteger(entry.year)&&entry.year>0,entry.id);
+ assert.ok(entry.title&&/[.!?]$/.test(entry.text),entry.id);
+ assert.ok(entry.source.title&&entry.source.url.startsWith('https://'),entry.id);
+ if(entry.source.license){
+  assert.equal(entry.source.license,'CC BY-SA 4.0',entry.id);
+  assert.equal(entry.source.licenseUrl,'https://creativecommons.org/licenses/by-sa/4.0/',entry.id);
+ }
+}
+const leapYearDates=Array.from({length:366},(_,index)=>new Date(Date.UTC(2024,0,index+1)).toISOString().slice(5,10));
+assert.deepEqual([...almanacDates].sort(),leapYearDates.sort(),'every date including 29 February needs a historical fact');
+assert.ok(almanac.entries.some(entry=>entry.monthDay==='12-04'&&entry.scope==='cz'));
+assert.ok(almanac.entries.some(entry=>entry.monthDay==='12-04'&&entry.kind==='birth'));
 assert.equal(catalog.schemaVersion,1);
 const ids=new Set();
 for(const entry of catalog.entries){
@@ -30,7 +53,7 @@ for (const country of ['cz', 'sk']) {
  assert.deepEqual(authoredNames, eventNames, `${country}: every calendar event needs its own text`);
 }
 let reads=0;
-const scope={fetch:async()=>{reads++;return {ok:true,json:async()=>catalog};}};
+const scope={fetch:async url=>{reads++;return {ok:true,json:async()=>url.includes('almanac.json')?almanac:catalog};}};
 scope.window=scope;
 vm.runInNewContext(fs.readFileSync(new URL('../editorial-catalog.js',import.meta.url),'utf8'),scope);
 const api=scope.EduvizeEditorialCatalog;
@@ -39,6 +62,11 @@ assert.equal((await api.name('Xenie','sk')),null);
 assert.equal((await api.events('2026-05-08',[{name:'Den vítězství'}],'cz'))[0].title,'Den vítězství');
 assert.equal((await api.events('2026-05-08',[{name:'Jiný svátek'}],'cz')).length,0);
 assert.equal(reads,1);
+assert.equal((await api.almanac('2026-12-04','cz')).length,3);
+assert.equal((await api.almanac('2027-12-04','cz')).length,3);
+assert.ok((await api.almanac('2026-12-05','cz')).length>=1);
+assert.equal((await api.almanac('2026-12-04','sk')).length,0);
+assert.equal(reads,2);
 assert.equal(api.asProfile(await api.name('Xenie','cz')).sentences.length,7);
 assert.equal(api.asProfile({kind:'name',country:'sk',sentences:['Text.'],sources:[{url:'https://example.com',title:'Zdroj'}]}).lead,'Pôvod a význam mena');
 console.log(`Editorial catalog: ${catalog.entries.length} source-linked entries, calendar matches, single fetch`);
