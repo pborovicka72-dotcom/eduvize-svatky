@@ -18,7 +18,7 @@
  }
  async function almanac(day,country){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(day)))return [];
-  if(!almanacRequest)almanacRequest=fetch('./data/almanac.json?v=20261218-1')
+  if(!almanacRequest)almanacRequest=fetch('./data/almanac.json?v=20261218-2')
    .then(response=>{if(!response.ok)throw Error('Almanac unavailable');return response.json();})
    .then(data=>data.entries||[]).catch(()=>{almanacRequest=null;return [];});
   const entries=await almanacRequest,date=day.slice(5);
