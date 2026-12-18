@@ -7,16 +7,24 @@ const calendar=JSON.parse(fs.readFileSync(new URL('../calendar.json',import.meta
 const almanac=JSON.parse(fs.readFileSync(new URL('../data/almanac.json',import.meta.url),'utf8'));
 assert.equal(almanac.schemaVersion,1);
 const almanacIds=new Set();
+const almanacDates=new Set();
 for(const entry of almanac.entries){
  assert.ok(!almanacIds.has(entry.id),entry.id);almanacIds.add(entry.id);
  assert.match(entry.monthDay,/^\d{2}-\d{2}$/);
+ almanacDates.add(entry.monthDay);
  assert.ok(Object.keys(calendar[entry.country]||{}).some(day=>day.endsWith(entry.monthDay)),entry.id);
  assert.ok(['event','birth','death'].includes(entry.kind),entry.id);
  assert.ok(['cz','world'].includes(entry.scope),entry.id);
  assert.ok(Number.isInteger(entry.year)&&entry.year>0,entry.id);
- assert.ok(entry.title&&entry.text.endsWith('.'),entry.id);
+ assert.ok(entry.title&&/[.!?]$/.test(entry.text),entry.id);
  assert.ok(entry.source.title&&entry.source.url.startsWith('https://'),entry.id);
+ if(entry.source.license){
+  assert.equal(entry.source.license,'CC BY-SA 4.0',entry.id);
+  assert.equal(entry.source.licenseUrl,'https://creativecommons.org/licenses/by-sa/4.0/',entry.id);
+ }
 }
+const leapYearDates=Array.from({length:366},(_,index)=>new Date(Date.UTC(2024,0,index+1)).toISOString().slice(5,10));
+assert.deepEqual([...almanacDates].sort(),leapYearDates.sort(),'every date including 29 February needs a historical fact');
 assert.ok(almanac.entries.some(entry=>entry.monthDay==='12-04'&&entry.scope==='cz'));
 assert.ok(almanac.entries.some(entry=>entry.monthDay==='12-04'&&entry.kind==='birth'));
 assert.equal(catalog.schemaVersion,1);
@@ -56,7 +64,7 @@ assert.equal((await api.events('2026-05-08',[{name:'Jiný svátek'}],'cz')).leng
 assert.equal(reads,1);
 assert.equal((await api.almanac('2026-12-04','cz')).length,3);
 assert.equal((await api.almanac('2027-12-04','cz')).length,3);
-assert.equal((await api.almanac('2026-12-05','cz')).length,0);
+assert.ok((await api.almanac('2026-12-05','cz')).length>=1);
 assert.equal((await api.almanac('2026-12-04','sk')).length,0);
 assert.equal(reads,2);
 assert.equal(api.asProfile(await api.name('Xenie','cz')).sentences.length,7);
