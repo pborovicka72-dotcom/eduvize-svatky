@@ -1,12 +1,10 @@
 .calendar-almanac[hidden],.calendar-almanac-item[hidden]{display:none!important}
-.name-profile:has(.calendar-almanac:not([hidden])){grid-template-columns:minmax(0,2fr) minmax(0,1.1fr)!important}
-.name-profile:has(.calendar-almanac:not([hidden])) .name-profile-art{display:none!important}
-.calendar-almanac{min-width:0;min-height:0;overflow:hidden;padding-left:.6em;border-left:1px solid var(--ev-border);font-size:.54em;line-height:1.28}
-.calendar-almanac-heading{margin:0 0 .45em;font-size:1.12em;line-height:1.2}
-.calendar-almanac-item{margin:0 0 .55em}
-.calendar-almanac-year{display:inline;margin-right:.35em;color:var(--ev-primary)}
+.calendar-almanac{min-width:0;min-height:0;font:inherit;line-height:1.5}
+.calendar-almanac-heading{margin:0 0 .25em;font-size:var(--edu-text-description-heading,36px);font-weight:700;line-height:1.2}
+.calendar-almanac-item{margin:0 0 .5em;line-height:1.5}
+.calendar-almanac-year{display:inline;margin-right:.35em;font-weight:700;color:inherit}
 .calendar-almanac-title{font-weight:700}
-.calendar-almanac-text{margin:.12em 0 0}
-.calendar-almanac-credit{display:block;margin:.18em 0 0;opacity:.8}
+.calendar-almanac-text{display:inline;margin:0}
+.calendar-almanac-credit{display:block;margin:.15em 0 0;font-size:max(12px,.55em);line-height:1.35;color:var(--ev-muted)}
 .calendar-almanac-credit a{color:inherit;text-decoration:underline;text-underline-offset:.1em}
-body.calendar-reading-web .calendar-almanac{font-size:.8em}
+body.calendar-reading.ev-modern .name-profile:has(.calendar-almanac:not([hidden])) .name-profile-text{flex:none;overflow:visible}

@@ -268,19 +268,24 @@
    copy.textContent=full;
    entry.classList.toggle('name-profile-short',!web&&entry.clientHeight<150);
    const almanac=entry.querySelector('.calendar-almanac');
-   if(almanac){
-    const show=!selectedName&&(web||(entry.clientWidth>=800&&entry.clientHeight>=400));
-    almanac.hidden=!show;
-    if(show){
-     const limit=web?currentAlmanac.length:entry.clientHeight>=700?3:entry.clientHeight>=480?2:1;
-     almanac.querySelectorAll('.calendar-almanac-item').forEach((item,index)=>item.hidden=index>=limit);
-    }
-   }
+   const showAlmanac=!!almanac&&!selectedName&&(web||(entry.clientWidth>=800&&entry.clientHeight>=400));
+   if(almanac)almanac.hidden=true;
    if(!web){
     const fitted=fitDescription(copy,full,profile.sentences);
-    // The historical fact supplements the medallion; it must never shorten it.
-    if(almanac&&!almanac.hidden&&fitted!==full){almanac.hidden=true;fitDescription(copy,full,profile.sentences);}
-   }else root.EduvizeTypography?.apply(copy);
+    // Keep the approved name medallion intact; use only the room left below it.
+    if(showAlmanac&&fitted===full){
+     almanac.hidden=false;
+     const limit=entry.clientHeight>=700?3:entry.clientHeight>=480?2:1;
+     const items=[...almanac.querySelectorAll('.calendar-almanac-item')];
+     items.forEach((item,index)=>item.hidden=index>=limit);
+     const overflows=()=>copy.scrollHeight>copy.clientHeight+1||entry.scrollHeight>entry.clientHeight+1;
+     while(items.some(item=>!item.hidden)&&overflows())items.filter(item=>!item.hidden).at(-1).hidden=true;
+     if(overflows()||!items.some(item=>!item.hidden))almanac.hidden=true;
+    }
+   }else{
+    root.EduvizeTypography?.apply(copy);
+    if(showAlmanac)almanac.hidden=false;
+   }
    if(!web)entry.hidden=true;
   });
   if(!web)showPage(Math.min(pageIndex,current.length-1));
@@ -318,7 +323,7 @@
      }
      almanac.append(item);
     }
-    entry.append(almanac);
+    copy.append(almanac);
    }
    const art=node('div','name-profile-art');art.setAttribute('aria-hidden','true');
    if(profile.kind==='event'&&root.EduvizeHolidayArt)art.innerHTML=root.EduvizeHolidayArt.svg(root.EduvizeHolidayArt.motif(currentDay,profile.lead,currentEvents)||0);
