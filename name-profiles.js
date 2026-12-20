@@ -318,7 +318,7 @@
    copy.append(heading,text);
    if(currentAlmanac.length&&!selectedName){
     const almanac=node('aside','calendar-almanac');almanac.hidden=true;almanac.setAttribute('aria-label','Kalendárium dne');
-    almanac.append(node('h4','calendar-almanac-heading','Stalo se dnes'));
+    almanac.append(node('h4','calendar-almanac-heading','Kalendárium dne'));
     const licenses=new Map();
     for(const fact of currentAlmanac){
      const item=node('div','calendar-almanac-item');
@@ -326,22 +326,16 @@
       item.dataset.licenseUrl=fact.source.licenseUrl;
       licenses.set(fact.source.licenseUrl,fact.source.license);
      }
-     item.append(node('strong','calendar-almanac-year',String(fact.year)));
+     if(fact.year)item.append(node('strong','calendar-almanac-year',String(fact.year)));
      if(!fact.source.license)item.append(node('span','calendar-almanac-title',fact.title));
      item.append(node('p','calendar-almanac-text',fact.text));
-     {
-      const credit=node('small','calendar-almanac-credit');
-      const source=node('a','',fact.source.title+(fact.source.license?' (upraveno)':''));source.href=fact.source.url;source.rel='noopener noreferrer';
-      credit.append(source);
-      item.append(credit);
-     }
      almanac.append(item);
     }
     copy.append(almanac);
     if(licenses.size){
      const footer=node('footer','calendar-almanac-footer');footer.hidden=true;
      for(const [url,label] of licenses){
-      const license=node('span','',label);license.dataset.licenseUrl=url;footer.append(license);
+      const license=node('span','',`Zdroj: Wikipedie (upraveno) · ${label}`);license.dataset.licenseUrl=url;footer.append(license);
      }
      copy.append(footer);
     }
