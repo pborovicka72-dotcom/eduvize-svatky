@@ -268,8 +268,16 @@
    copy.textContent=full;
    entry.classList.toggle('name-profile-short',!web&&entry.clientHeight<150);
    const almanac=entry.querySelector('.calendar-almanac');
+   const licenseFooter=entry.querySelector('.calendar-almanac-footer');
    const showAlmanac=!!almanac&&!selectedName&&(web||(entry.clientWidth>=800&&entry.clientHeight>=400));
    if(almanac)almanac.hidden=true;
+   if(licenseFooter)licenseFooter.hidden=true;
+   const syncLicenses=()=>{
+    if(!licenseFooter)return;
+    const visible=new Set([...almanac.querySelectorAll('.calendar-almanac-item:not([hidden])')].map(item=>item.dataset.licenseUrl).filter(Boolean));
+    licenseFooter.hidden=almanac.hidden||visible.size===0;
+    for(const link of licenseFooter.querySelectorAll('a'))link.hidden=!visible.has(link.href);
+   };
    if(!web){
     const fitted=fitDescription(copy,full,profile.sentences);
     // Keep the approved name medallion intact; use only the room left below it.
@@ -278,13 +286,18 @@
      const limit=entry.clientHeight>=700?3:entry.clientHeight>=480?2:1;
      const items=[...almanac.querySelectorAll('.calendar-almanac-item')];
      items.forEach((item,index)=>item.hidden=index>=limit);
+     syncLicenses();
      const overflows=()=>copy.scrollHeight>copy.clientHeight+1||entry.scrollHeight>entry.clientHeight+1;
-     while(items.some(item=>!item.hidden)&&overflows())items.filter(item=>!item.hidden).at(-1).hidden=true;
+     while(items.some(item=>!item.hidden)&&overflows()){
+      items.filter(item=>!item.hidden).at(-1).hidden=true;
+      syncLicenses();
+     }
      if(overflows()||!items.some(item=>!item.hidden))almanac.hidden=true;
+     syncLicenses();
     }
    }else{
     root.EduvizeTypography?.apply(copy);
-    if(showAlmanac)almanac.hidden=false;
+    if(showAlmanac){almanac.hidden=false;syncLicenses();}
    }
    if(!web)entry.hidden=true;
   });
@@ -306,8 +319,13 @@
    if(currentAlmanac.length&&!selectedName){
     const almanac=node('aside','calendar-almanac');almanac.hidden=true;almanac.setAttribute('aria-label','Kalendárium dne');
     almanac.append(node('h4','calendar-almanac-heading','Stalo se dnes'));
+    const licenses=new Map();
     for(const fact of currentAlmanac){
      const item=node('div','calendar-almanac-item');
+     if(fact.source.license&&fact.source.licenseUrl){
+      item.dataset.licenseUrl=fact.source.licenseUrl;
+      licenses.set(fact.source.licenseUrl,fact.source.license);
+     }
      item.append(node('strong','calendar-almanac-year',String(fact.year)));
      if(!fact.source.license)item.append(node('span','calendar-almanac-title',fact.title));
      item.append(node('p','calendar-almanac-text',fact.text));
@@ -315,15 +333,18 @@
       const credit=node('small','calendar-almanac-credit');
       const source=node('a','',fact.source.title+(fact.source.license?' (upraveno)':''));source.href=fact.source.url;source.rel='noopener noreferrer';
       credit.append(source);
-      if(fact.source.license){
-      const license=node('a','',fact.source.license);license.href=fact.source.licenseUrl;license.rel='noopener noreferrer';
-      credit.append(document.createTextNode(' · '),license);
-      }
       item.append(credit);
      }
      almanac.append(item);
     }
     copy.append(almanac);
+    if(licenses.size){
+     const footer=node('footer','calendar-almanac-footer');footer.hidden=true;
+     for(const [url,label] of licenses){
+      const link=node('a','',label);link.href=url;link.rel='noopener noreferrer';footer.append(link);
+     }
+     copy.append(footer);
+    }
    }
    const art=node('div','name-profile-art');art.setAttribute('aria-hidden','true');
    if(profile.kind==='event'&&root.EduvizeHolidayArt)art.innerHTML=root.EduvizeHolidayArt.svg(root.EduvizeHolidayArt.motif(currentDay,profile.lead,currentEvents)||0);
