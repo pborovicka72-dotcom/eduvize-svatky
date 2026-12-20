@@ -326,8 +326,10 @@
       item.dataset.licenseUrl=fact.source.licenseUrl;
       licenses.set(fact.source.licenseUrl,fact.source.license);
      }
-     if(fact.year)item.append(node('strong','calendar-almanac-year',String(fact.year)));
-     if(!fact.source.license)item.append(node('span','calendar-almanac-title',fact.title));
+     const label=node('div','calendar-almanac-label');
+     label.append(node('strong','calendar-almanac-year',String(fact.year??Number(currentDay.slice(0,4)))));
+     label.append(node('strong','calendar-almanac-title',fact.title));
+     item.append(label);
      item.append(node('p','calendar-almanac-text',fact.text));
      almanac.append(item);
     }
