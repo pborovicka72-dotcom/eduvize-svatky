@@ -16,7 +16,7 @@ for(const entry of almanac.entries){
  assert.ok(['event','birth','death'].includes(entry.kind),entry.id);
  assert.ok(['cz','world'].includes(entry.scope),entry.id);
  assert.ok(Number.isInteger(entry.year)&&entry.year>0,entry.id);
- assert.ok(entry.title&&/[.!?]$/.test(entry.text),entry.id);
+ assert.ok(entry.title&&/[.!?][”"']?$/.test(entry.text),entry.id);
  assert.ok(entry.source.title&&entry.source.url.startsWith('https://'),entry.id);
  if(entry.source.license){
   assert.equal(entry.source.license,'CC BY-SA 4.0',entry.id);
