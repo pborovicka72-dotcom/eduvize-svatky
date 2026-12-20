@@ -13,9 +13,9 @@ for(const entry of almanac.entries){
  assert.match(entry.monthDay,/^\d{2}-\d{2}$/);
  almanacDates.add(entry.monthDay);
  assert.ok(Object.keys(calendar[entry.country]||{}).some(day=>day.endsWith(entry.monthDay)),entry.id);
- assert.ok(['event','birth','death'].includes(entry.kind),entry.id);
+ assert.ok(['event','birth','death','observance'].includes(entry.kind),entry.id);
  assert.ok(['cz','world'].includes(entry.scope),entry.id);
- assert.ok(Number.isInteger(entry.year)&&entry.year>0,entry.id);
+ assert.ok(entry.kind==='observance'?entry.year===null:Number.isInteger(entry.year)&&entry.year>0,entry.id);
  assert.ok(entry.title&&/[.!?][”"']?$/.test(entry.text),entry.id);
  assert.ok(entry.source.title&&entry.source.url.startsWith('https://'),entry.id);
  if(entry.source.license){
@@ -27,6 +27,10 @@ const leapYearDates=Array.from({length:366},(_,index)=>new Date(Date.UTC(2024,0,
 assert.deepEqual([...almanacDates].sort(),leapYearDates.sort(),'every date including 29 February needs a historical fact');
 assert.ok(almanac.entries.some(entry=>entry.monthDay==='12-04'&&entry.scope==='cz'));
 assert.ok(almanac.entries.some(entry=>entry.monthDay==='12-04'&&entry.kind==='birth'));
+assert.ok(almanac.entries.some(entry=>entry.monthDay==='03-08'&&entry.title.includes('Petrohradě')));
+assert.ok(almanac.entries.some(entry=>entry.monthDay==='11-17'&&entry.year===1939));
+assert.ok(almanac.entries.some(entry=>entry.monthDay==='11-17'&&entry.year===1989));
+assert.ok(almanac.entries.filter(entry=>entry.kind==='observance').length>=25);
 assert.equal(catalog.schemaVersion,1);
 const ids=new Set();
 for(const entry of catalog.entries){
