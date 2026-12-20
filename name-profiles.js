@@ -276,7 +276,7 @@
     if(!licenseFooter)return;
     const visible=new Set([...almanac.querySelectorAll('.calendar-almanac-item:not([hidden])')].map(item=>item.dataset.licenseUrl).filter(Boolean));
     licenseFooter.hidden=almanac.hidden||visible.size===0;
-    for(const link of licenseFooter.querySelectorAll('a'))link.hidden=!visible.has(link.getAttribute('href'));
+    for(const label of licenseFooter.querySelectorAll('[data-license-url]'))label.hidden=!visible.has(label.dataset.licenseUrl);
    };
    if(!web){
     const fitted=fitDescription(copy,full,profile.sentences);
@@ -341,7 +341,7 @@
     if(licenses.size){
      const footer=node('footer','calendar-almanac-footer');footer.hidden=true;
      for(const [url,label] of licenses){
-      const link=node('a','',label);link.href=url;link.rel='noopener noreferrer';footer.append(link);
+      const license=node('span','',label);license.dataset.licenseUrl=url;footer.append(license);
      }
      copy.append(footer);
     }
