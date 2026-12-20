@@ -276,7 +276,7 @@
     if(!licenseFooter)return;
     const visible=new Set([...almanac.querySelectorAll('.calendar-almanac-item:not([hidden])')].map(item=>item.dataset.licenseUrl).filter(Boolean));
     licenseFooter.hidden=almanac.hidden||visible.size===0;
-    for(const link of licenseFooter.querySelectorAll('a'))link.hidden=!visible.has(link.href);
+    for(const link of licenseFooter.querySelectorAll('a'))link.hidden=!visible.has(link.getAttribute('href'));
    };
    if(!web){
     const fitted=fitDescription(copy,full,profile.sentences);
