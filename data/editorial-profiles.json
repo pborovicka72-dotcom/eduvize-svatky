@@ -480,20 +480,24 @@
       "title": "Druhý sviatok vianočný",
       "matchName": "Druhý sviatok vianočný",
       "sentences": [
-        "Dvadsiaty šiesty december je v kresťanskom kalendári spojený so svätým Štefanom.",
-        "Podľa biblickej tradície patril k prvým diakonom a stal sa prvým kresťanským mučeníkom.",
-        "Na Slovensku je deň súčasťou vianočných sviatkov a býva časom návštev či stretnutí rodiny.",
-        "V niektorých regiónoch sa s ním spájali koledy a ďalšie miestne obyčaje.",
-        "Vianočné obdobie sa tak po Štedrom dni a prvom sviatku rozvíja aj vo verejnom a susedskom priestore.",
-        "Oslava spája náboženskú pamiatku s tradíciou vzájomnej blízkosti."
+        "Druhý sviatok vianočný 26. decembra je v kresťanskom kalendári sviatkom svätého Štefana.",
+        "Podľa Skutkov apoštolov patril medzi siedmich mužov vybraných na službu prvej kresťanskej obci a pomoc ľuďom v núdzi.",
+        "Štefan je pokladaný za prvého kresťanského mučeníka a jeho príbeh pripomína vernosť presvedčeniu aj v prenasledovaní.",
+        "Pri umučení sa podľa biblického podania modlil za tých, ktorí ho zabíjali.",
+        "V ľudových zvykoch bol sviatok príležitosťou na koledovanie, návštevy a spoločné stretnutia.",
+        "Popri pokračujúcej vianočnej radosti tak má 26. december vlastný príbeh služby druhým."
       ],
       "sources": [
         {
           "title": "Slov-Lex – zákon 241/1993 Z. z.",
           "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        },
+        {
+          "title": "Církev.cz – svatý Štěpán",
+          "url": "https://www.cirkev.cz/svaty-stepan-svedek-viry-a-sluzby_47764"
         }
       ],
-      "reviewedAt": "2026-12-03",
+      "reviewedAt": "2026-12-21",
       "monthDay": "12-26"
     },
     {
@@ -526,20 +530,24 @@
       "title": "Prvý sviatok vianočný",
       "matchName": "Prvý sviatok vianočný",
       "sentences": [
-        "Dvadsiaty piaty december je pre kresťanov sviatkom narodenia Ježiša Krista.",
-        "Biblický príbeh situuje jeho narodenie do Betlehema a hovorí o skromných podmienkach.",
-        "Vianoce sa postupne stali aj širším rodinným a kultúrnym obdobím.",
-        "Na Slovensku k nim patria koledy, betlehemy a zvyky, ktoré sa líšia podľa regiónu.",
-        "Po štedrovečernom stretnutí prináša prvý sviatok čas na odpočinok a návštevy blízkych.",
-        "Jeho význam sa preto prelína medzi náboženskou tradíciou a spoločným rodinným časom."
+        "Prvý sviatok vianočný 25. decembra je kresťanskou slávnosťou narodenia Ježiša Krista, nazývanou aj Božie narodenie.",
+        "Biblické rozprávanie spája jeho narodenie s Betlehemom a s pastiermi, ktorí prišli pozrieť dieťa v jasliach.",
+        "Betlehemy preto zobrazujú ústrednú udalosť sviatku a stali sa súčasťou vianočných tradícií.",
+        "Po prípravách a rodinnej večeri na Štedrý deň má 25. december vlastný náboženský význam.",
+        "Na Slovensku sa s ním spájajú bohoslužby, koledy a návštevy príbuzných.",
+        "Vianočné obdobie pokračuje aj nasledujúci deň sviatkom svätého Štefana."
       ],
       "sources": [
         {
           "title": "Slov-Lex – zákon 241/1993 Z. z.",
           "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        },
+        {
+          "title": "Církev.cz – Vánoce",
+          "url": "https://www.cirkev.cz/vanoce_18807"
         }
       ],
-      "reviewedAt": "2026-12-03",
+      "reviewedAt": "2026-12-21",
       "monthDay": "12-25"
     },
     {
@@ -642,19 +650,27 @@
       "matchName": "Veľkonočný pondelok",
       "sentences": [
         "Veľkonočný pondelok nasleduje po nedeli, keď kresťania slávia zmŕtvychvstanie Ježiša Krista.",
-        "Jeho dátum sa každý rok mení spolu s dátumom Veľkej noci.",
-        "Na Slovensku ho sprevádzajú zvyky šibačky a oblievačky, ktoré sa líšia podľa regiónu.",
-        "K tradičným symbolom patria aj zdobené vajíčka a jarná výzdoba.",
-        "Ľudové obyčaje majú vlastnú históriu a nie sú totožné s cirkevným obsahom sviatku.",
-        "Deň tak v sebe spája veľkonočné slávenie, návštevy a miestne tradície."
+        "Veľkonočné obdobie v cirkevnom kalendári pokračuje aj po pondelku.",
+        "Na Slovensku sa s dňom spájajú regionálne zvyky, najmä šibačka, oblievačka, koledovanie a zdobené vajíčka.",
+        "Podoba týchto zvykov sa mení podľa rodiny a kraja; nejde o súčasť samotného biblického príbehu.",
+        "Kraslice a návštevy pripomínajú jarné stretávanie a obnovu života.",
+        "Keďže dátum Veľkej noci je pohyblivý, každý rok pripadá aj tento sviatok na iný deň."
       ],
       "sources": [
         {
           "title": "Slov-Lex – zákon 241/1993 Z. z.",
           "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        },
+        {
+          "title": "Církev.cz – Velikonoční triduum",
+          "url": "https://www.cirkev.cz/velikonocni-triduum-a-jeho-symboly_35267"
+        },
+        {
+          "title": "Slovakia.travel – Veľkonočná šibačka alebo polievačka",
+          "url": "https://slovakia.travel/velkonocna-sibacka-alebo-polievacka-marec-alebo-april"
         }
       ],
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-21"
     },
     {
       "id": "event:sk:velky-piatok",
@@ -663,20 +679,24 @@
       "title": "Veľký piatok",
       "matchName": "Veľký piatok",
       "sentences": [
-        "Veľký piatok patrí do posledných dní pred Veľkonočnou nedeľou.",
-        "Kresťania si v tento deň pripomínajú ukrižovanie a smrť Ježiša Krista.",
-        "Súčasťou liturgie býva čítanie pašií a tichá spomienka na udalosti v Jeruzaleme.",
-        "Sviatok má pohyblivý dátum, pretože závisí od dátumu Veľkej noci.",
-        "Na Slovensku patrí do veľkonočného obdobia, ktoré vrcholí oslavou zmŕtvychvstania.",
-        "Jeho vážny tón tvorí kontrast k radosti nasledujúcej nedele."
+        "Veľký piatok je súčasťou veľkonočného trojdnia a pripomína ukrižovanie a smrť Ježiša Krista.",
+        "Evanjeliá rozprávajú o jeho odsúdení, ceste na Golgotu a smrti na kríži.",
+        "Kresťanské obrady sú v tento deň striedme; čítajú sa pašie a uctieva sa kríž.",
+        "V katolíckej tradícii sa deň spája aj s prísnym pôstom a modlitbou za celý svet.",
+        "Smutná pripomienka Ježišovej smrti predchádza sláveniu jeho zmŕtvychvstania počas veľkonočnej noci.",
+        "Dátum sviatku sa každoročne mení spolu s dátumom Veľkej noci."
       ],
       "sources": [
         {
           "title": "Slov-Lex – zákon 241/1993 Z. z.",
           "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        },
+        {
+          "title": "Církev.cz – Velikonoční triduum",
+          "url": "https://www.cirkev.cz/velikonocni-triduum-a-jeho-symboly_35267"
         }
       ],
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-21"
     },
     {
       "id": "event:sk:vyrocie-slovenskeho-narodneho-povstania",
@@ -735,20 +755,32 @@
       "title": "Štedrý deň",
       "matchName": "Štedrý deň",
       "sentences": [
-        "Dvadsiaty štvrtý december je v slovenskom prostredí večerom rodinného stretnutia pred vianočnými sviatkami.",
-        "Štedrovečerná večera má rôzne podoby podľa kraja a rodinných zvykov.",
-        "Na stole sa môžu objaviť oplátky, kapustnica, ryba alebo jedlá pripomínajúce miestnu tradíciu.",
-        "K večeru patrí stromček, koledy a obdarúvanie.",
-        "V kresťanskom kalendári ide o predvečer slávnosti narodenia Ježiša Krista.",
-        "Štedrý deň tak spája domácu pohodu, zvykové jedlá a náboženský príbeh Vianoc."
+        "Štedrý deň 24. decembra uzatvára advent a v mnohých slovenských rodinách je hlavným dňom vianočných stretnutí.",
+        "Večerná večera býva slávnostná a jej podoba sa podľa regiónu líši; objavujú sa oblátky s medom, kapustnica, ryba i ďalšie miestne jedlá.",
+        "Rodiny si zdobia stromček, spievajú koledy a po večeri si odovzdávajú darčeky.",
+        "Betlehem pripomína narodenie Ježiša Krista, ktoré kresťania slávia od večera a počas nasledujúceho Prvého sviatku vianočného.",
+        "Mnohé zvyky pri štedrovečernom stole vyjadrovali želanie zdravia, súdržnosti a hojnosti.",
+        "Štedrý deň tak spája kresťanský príbeh, regionálne obyčaje a čas strávený s blízkymi."
       ],
       "sources": [
         {
           "title": "Slov-Lex – zákon 241/1993 Z. z.",
           "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/20261029"
+        },
+        {
+          "title": "Církev.cz – Vánoce",
+          "url": "https://www.cirkev.cz/vanoce_18807"
+        },
+        {
+          "title": "Katolický týdeník – lidové zvyky Štědrého dne",
+          "url": "https://katyd.cirkev.cz/clanky/vanoce-na-sumave-aneb-lidove-zvyky-stedreho-dne.html"
+        },
+        {
+          "title": "Slovakia.travel – Vianoce",
+          "url": "https://slovakia.travel/vianoce-24-26-december"
         }
       ],
-      "reviewedAt": "2026-12-03",
+      "reviewedAt": "2026-12-21",
       "monthDay": "12-24"
     },
     {
@@ -758,20 +790,25 @@
       "title": "1. svátek vánoční",
       "matchName": "1. svátek vánoční",
       "sentences": [
-        "První svátek vánoční připadá na 25. prosince a v křesťanské tradici připomíná narození Ježíše Krista.",
-        "Biblické vyprávění umisťuje jeho narození do Betléma a spojuje je s příběhem pastýřů.",
-        "Vánoce se postupně staly také časem rodinných setkání a společných zvyků.",
-        "V českém prostředí k nim patří koledy, betlémy a slavnostně vyzdobené domovy.",
-        "Po štědrovečerních přípravách bývá tento den klidnější příležitostí k návštěvám blízkých.",
-        "Náboženský příběh a rodinná tradice se tak setkávají v jednom z nejvýraznějších dní roku."
+        "První svátek vánoční, 25. prosinec, je v křesťanském kalendáři slavností Narození Páně neboli Božím hodem vánočním.",
+        "Biblické vyprávění umisťuje Ježíšovo narození do Betléma a vypráví o pastýřích, kteří jej přišli navštívit.",
+        "Betlém s jesličkami proto zůstává jedním z nejznámějších obrazů Vánoc a připomíná ústřední příběh svátku.",
+        "V českých zemích doprovázejí tento den koledy, bohoslužby a návštěvy příbuzných a přátel.",
+        "Zatímco 24. prosinec bývá spojen s přípravami, večeří a obdarováním, 25. prosinec zdůrazňuje vlastní oslavu narození Krista.",
+        "Vánoční období v církevním kalendáři nekončí tímto dnem; pokračuje i po následujícím svátku svatého Štěpána.",
+        "Pro mnoho rodin je Boží hod také časem společného odpočinku a setkání napříč generacemi."
       ],
       "sources": [
         {
           "title": "e-Sbírka – zákon 245/2000 Sb.",
           "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Církev.cz – Vánoce",
+          "url": "https://www.cirkev.cz/vanoce_18807"
         }
       ],
-      "reviewedAt": "2026-12-03",
+      "reviewedAt": "2026-12-21",
       "monthDay": "12-25"
     },
     {
@@ -781,20 +818,25 @@
       "title": "2. svátek vánoční",
       "matchName": "2. svátek vánoční",
       "sentences": [
-        "Druhý svátek vánoční 26. prosince je v křesťanském kalendáři spojený se svatým Štěpánem.",
-        "Podle tradice patřil k prvním jáhnům a bývá označován za prvního křesťanského mučedníka.",
-        "V českých zemích se tento den pojí také s koledováním a návštěvami.",
-        "K vánočním písním a místním obyčejům se přidává pokračování rodinných setkání.",
-        "Po dvou předchozích dnech má svátek vlastní příběh, nejde jen o prodloužení Štědrého dne.",
-        "Připomíná, že vánoční období má v církevní i lidové tradici několik různých významů."
+        "Druhý svátek vánoční připadá na 26. prosince a v křesťanském kalendáři je svátkem svatého Štěpána.",
+        "Podle biblického vyprávění patřil Štěpán mezi sedm mužů vybraných ke službě první křesťanské obci, zvláště potřebným a vdovám.",
+        "Je označován za prvního křesťanského mučedníka; jeho příběh připomíná odvahu svědčit o víře i tváří v tvář násilí.",
+        "Podle Skutků apoštolů se při ukamenování modlil také za své pronásledovatele.",
+        "V českých zemích se na Štěpána chodilo koledovat a svátek byl příležitostí k návštěvám a společnému zpěvu.",
+        "Den tak vedle pokračující vánoční radosti nese samostatné téma služby druhým a pomoci lidem v nouzi.",
+        "Není pouhým prodloužením Štědrého dne: jeho datum, příběh a lidové obyčeje mají vlastní význam."
       ],
       "sources": [
         {
           "title": "e-Sbírka – zákon 245/2000 Sb.",
           "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Církev.cz – svatý Štěpán",
+          "url": "https://www.cirkev.cz/svaty-stepan-svedek-viry-a-sluzby_47764"
         }
       ],
-      "reviewedAt": "2026-12-03",
+      "reviewedAt": "2026-12-21",
       "monthDay": "12-26"
     },
     {
@@ -1419,20 +1461,29 @@
       "title": "Velikonoční pondělí",
       "matchName": "Velikonoční pondělí",
       "sentences": [
-        "Velikonoční pondělí následuje po neděli, kdy křesťané slaví zmrtvýchvstání Ježíše Krista.",
-        "Jeho datum se každý rok mění spolu s datem Velikonoc.",
-        "V českých zemích se s pondělím pojí pomlázka, koledování a zdobená vejce.",
-        "Podoba těchto zvyků se liší podle kraje i rodiny.",
-        "Lidové obyčeje mají vlastní dějiny a nejsou totožné s církevním významem svátku.",
-        "Den tak spojuje jarní tradice, setkávání lidí a pokračování velikonočního období."
+        "Velikonoční pondělí následuje po neděli Zmrtvýchvstání Páně a uzavírá čtyřdenní volno kolem Velikonoc.",
+        "Křesťanské velikonoční období ovšem pokračuje dál; pondělí není dnem ukřižování ani samotnou velikonoční nocí.",
+        "V českých zemích se s ním pojí pomlázka, koledování a předávání zdobených vajec jako výrazů jarní obnovy.",
+        "Podoba koledy se liší podle kraje: někde se užívaly pletené pomlázky, jinde byly důležitější písně nebo návštěvy.",
+        "Zdobená vejce neboli kraslice se připravují různými technikami, například barvením, voskem či vyškrabováním vzorů.",
+        "Lidové zvyky mají vlastní dějiny a jejich dnešní podoba se může od křesťanského významu Velikonoc lišit.",
+        "Pohyblivé datum pondělí je odvozeno od velikonoční neděle, proto každý rok připadá na jiný den."
       ],
       "sources": [
         {
           "title": "e-Sbírka – zákon 245/2000 Sb.",
           "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Církev.cz – Velikonoční triduum",
+          "url": "https://www.cirkev.cz/velikonocni-triduum-a-jeho-symboly_35267"
+        },
+        {
+          "title": "Katolický týdeník – pomlázka a kraslice",
+          "url": "https://katyd.cirkev.cz/clanky/velikonocni-prichod-jezise-je-radostnou-oslavou-zivota.html"
         }
       ],
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-21"
     },
     {
       "id": "event:cz:velky-patek",
@@ -1441,20 +1492,25 @@
       "title": "Velký pátek",
       "matchName": "Velký pátek",
       "sentences": [
-        "Velký pátek patří k nejdůležitějším dnům před Velikonoční nedělí.",
-        "Křesťané si při něm připomínají ukřižování a smrt Ježíše Krista.",
-        "Bohoslužby bývají střídmé a součástí tradice je četba pašijového příběhu.",
-        "Datum svátku je pohyblivé, protože závisí na výpočtu Velikonoc.",
-        "V českém prostředí se ke dni pojily také lidové představy a zvyky spojené s přírodou.",
-        "Jeho vážný charakter vytváří přechod k velikonoční oslavě zmrtvýchvstání."
+        "Ve Velký pátek si křesťané připomínají ukřižování a smrt Ježíše Krista; den je součástí velikonočního tridua.",
+        "Evangelijní vyprávění sleduje Ježíšovo zatčení, odsouzení, cestu na Golgotu a smrt na kříži.",
+        "Při bohoslužbách se čtou pašije, uctívá se kříž a věřící se modlí za církev i celý svět.",
+        "Na rozdíl od mnoha jiných svátků má obřad střídmou podobu a v katolické tradici je den spojen s přísným postem.",
+        "Připomínka smrti předchází velikonoční noci a neděli, kdy křesťané slaví zmrtvýchvstání.",
+        "Datum Velkého pátku se každoročně mění podle data Velikonoc; v České republice je svátkem.",
+        "Lidové zvyky a vyprávění o otevírání pokladů patří k místní tradici, nejsou však samotným obsahem křesťanské slavnosti."
       ],
       "sources": [
         {
           "title": "e-Sbírka – zákon 245/2000 Sb.",
           "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Církev.cz – Velikonoční triduum",
+          "url": "https://www.cirkev.cz/velikonocni-triduum-a-jeho-symboly_35267"
         }
       ],
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-21"
     },
     {
       "id": "event:cz:stedry-den",
@@ -1463,20 +1519,29 @@
       "title": "Štědrý den",
       "matchName": "Štědrý den",
       "sentences": [
-        "Štědrý den 24. prosince předchází prvním dvěma vánočním svátkům.",
-        "V českém prostředí je spojený se slavnostní večeří, vánočním stromkem a obdarováním.",
-        "Podoba štědrovečerního stolu se liší podle rodinných a krajových tradic.",
-        "Ke dni patří také koledy, betlémy a různé obyčeje spojené s očekáváním.",
-        "V křesťanském kalendáři jde o předvečer oslavy narození Ježíše Krista.",
-        "Pro mnoho lidí je důležitý i bez náboženského významu jako chvíle společného setkání."
+        "Štědrý den 24. prosince uzavírá adventní očekávání a v českém prostředí je hlavním dnem rodinných Vánoc.",
+        "Ke štědrovečerní večeři se rodina schází před rozdáváním dárků; dnešní podoba stolu se však liší podle krajů a rodinných tradic.",
+        "Vedle kapra a bramborového salátu se v různých dobách podávaly také pokrmy z hub, luštěnin a obilí, které připomínaly hojnost a úrodu.",
+        "K lidovým zvykům patří rozkrajování jablka, pouštění lodiček ze skořápek nebo koledování; každý z nich má vlastní místní podobu.",
+        "Betlémy vyprávějí příběh narození Ježíše a jejich stavění se stalo výraznou součástí českých Vánoc.",
+        "Křesťanská oslava narození Páně začíná večer a pokračuje 25. prosince, zatímco Štědrý den je jejím předvečerem.",
+        "Právě souběh náboženského příběhu, lidových obyčejů a rodinného setkání dává dni jeho dnešní význam."
       ],
       "sources": [
         {
           "title": "e-Sbírka – zákon 245/2000 Sb.",
           "url": "https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13"
+        },
+        {
+          "title": "Církev.cz – Vánoce",
+          "url": "https://www.cirkev.cz/vanoce_18807"
+        },
+        {
+          "title": "Katolický týdeník – lidové zvyky Štědrého dne",
+          "url": "https://katyd.cirkev.cz/clanky/vanoce-na-sumave-aneb-lidove-zvyky-stedreho-dne.html"
         }
       ],
-      "reviewedAt": "2026-12-03",
+      "reviewedAt": "2026-12-21",
       "monthDay": "12-24"
     },
     {
