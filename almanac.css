@@ -3,8 +3,8 @@
 .calendar-almanac-heading{margin:0 0 .25em;font-size:var(--edu-text-description-heading,36px);font-weight:700;line-height:1.2}
 .calendar-almanac-item{margin:0 0 .5em;line-height:1.5}
 .calendar-almanac-label{display:block;line-height:1.35}
-.calendar-almanac-year{display:inline;margin-right:.35em;font-weight:700;color:inherit}
-.calendar-almanac-title{font-weight:700}
-.calendar-almanac-text{display:block;margin:.15em 0 0}
+.calendar-almanac-year{display:inline;margin-right:.35em;font-size:1em;font-weight:700;color:inherit}
+.calendar-almanac-title{font-size:1em;font-weight:700}
+.calendar-almanac-text{display:block;margin:.25em 0 0}
 .calendar-almanac-footer{display:flex;align-items:end;gap:.5em;margin-top:auto;padding-top:.35em;font-size:max(12px,.55em);line-height:1.35;color:var(--ev-muted)}
 body.calendar-reading.ev-modern .name-profile:has(.calendar-almanac:not([hidden])) .name-profile-text{flex:none;overflow:visible}
