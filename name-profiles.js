@@ -350,9 +350,9 @@
    if(licenseFooter)licenseFooter.hidden=true;
    const syncLicenses=()=>{
     if(!licenseFooter)return;
-    const visible=new Set([...almanac.querySelectorAll('.calendar-almanac-item:not([hidden])')].map(item=>item.dataset.licenseUrl).filter(Boolean));
+    const visible=new Set([...almanac.querySelectorAll('.calendar-almanac-item:not([hidden])')].map(item=>item.dataset.license).filter(Boolean));
     licenseFooter.hidden=almanac.hidden||visible.size===0;
-    for(const label of licenseFooter.querySelectorAll('[data-license-url]'))label.hidden=!visible.has(label.dataset.licenseUrl);
+    for(const label of licenseFooter.querySelectorAll('[data-license]'))label.hidden=!visible.has(label.dataset.license);
    };
    if(!web){
     const fitted=fitDescription(copy,full,profile.sentences);
@@ -384,10 +384,11 @@
   if(!facts.length)return;
   const almanac=node('aside','calendar-almanac');almanac.hidden=true;almanac.setAttribute('aria-label','Kalendárium dne');
   almanac.append(node('h4','calendar-almanac-heading','Kalendárium dne'));
-  const licenses=new Map();
+  const licenses=new Set();
+  const sources=new Map();
   for(const fact of facts){
    const item=node('div','calendar-almanac-item');
-   if(fact.source.license&&fact.source.licenseUrl){item.dataset.licenseUrl=fact.source.licenseUrl;licenses.set(fact.source.licenseUrl,fact.source.license);}
+   if(fact.source.license){item.dataset.license=fact.source.license;licenses.add(fact.source.license);if(fact.source.url)sources.set(fact.source.url,fact.source.title||fact.source.url);}
    const label=node('div','calendar-almanac-label');
    label.append(node('strong','calendar-almanac-year',String(fact.year??Number((selectedDay||currentDay).slice(0,4)))));
    label.append(node('strong','calendar-almanac-title',fact.title));
@@ -397,7 +398,12 @@
   copy.append(almanac);
   if(licenses.size){
    const footer=node('footer','calendar-almanac-footer');footer.hidden=true;
-   for(const [url,label] of licenses){const license=node('span','',`Zdroj: Wikipedie (upraveno) · ${label}`);license.dataset.licenseUrl=url;footer.append(license);}
+   for(const label of licenses){const license=node('span','',`Wikipedie (upraveno) · ${label}`);license.dataset.license=label;footer.append(license);}
+   const credits=node('details','calendar-almanac-sources');credits.append(node('summary','','Zdroje'));
+   const list=node('ul','');
+   for(const [url,title] of sources){const item=node('li',''),link=node('a','',title);link.href=url;link.rel='noopener noreferrer';item.append(link);list.append(item);}
+   const licenseLink=node('a','','Licence CC BY-SA 4.0');licenseLink.href='https://creativecommons.org/licenses/by-sa/4.0/';licenseLink.rel='noopener noreferrer';const licenseItem=node('li','');licenseItem.append(licenseLink);list.append(licenseItem);
+   credits.append(list);footer.append(credits);
    copy.append(footer);
   }
  }
