@@ -20,4 +20,9 @@ test('name profile script initializes its public API', () => {
   assert.equal(canBrowseNames(872, 488, true), false);
   assert.equal(canBrowseNames(2968, 488, true), false);
   assert.equal(canBrowseNames(2968, 1672, false), false);
+  const events=[{lead:'Štědrý den',text:'O svátku'}],almanac=[{title:'Tichá noc'}];
+  const pages=window.EduvizeNameProfiles.dayPages([{lead:'Adam'},{lead:'Eva'}],events,almanac);
+  assert.deepEqual(Array.from(pages,page=>page.name.lead),['Adam','Eva']);
+  assert.ok(pages.every(page=>page.events===events&&page.almanac===almanac),'holiday and almanac must remain on every name page');
+  assert.equal(window.EduvizeNameProfiles.dayPages([],events,almanac).length,1);
 });

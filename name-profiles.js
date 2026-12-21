@@ -72,27 +72,48 @@
   }
   priorView=null;root.EduvizeHolidayArt?.fit();
  }
+ function cardEvents(card){
+  const title=card?.querySelector('.upcoming-event')?.textContent.trim();
+  if(!title)return [];
+  const isPublic=card.classList.contains('is-public-holiday');
+  return title.split(/\s*•\s*/u).map(name=>({name,type:isPublic?'public':card.classList.contains('is-state-holiday')?'state':'significant',day_off:isPublic}));
+ }
+ function dayPages(nameProfiles,eventProfiles,almanac){
+  return (nameProfiles.length?nameProfiles:[null]).map(name=>({kind:'day',events:eventProfiles,name,almanac}));
+ }
  function showName(name,group,day=currentDay){
-  if(!isInteractive()||!names(name).includes(name))return;
-  const groupNames=names(Array.isArray(group)?group.join(', '):group||name);
-  if(!groupNames.includes(name))return;
+  const card=[...document.querySelectorAll('#upcoming-grid > .upcoming-day')].find((item,index)=>upcomingDay(index)===day);
+  void showDay(day,group,day===currentDay?currentEvents:cardEvents(card),name);
+ }
+ async function showDay(day,group,events=[],initialName=''){
+  if(!isInteractive())return;
+  const groupNames=names(Array.isArray(group)?group.join(', '):group||'');
+  const eventTitle=events.map(event=>event.name).join(' · ');
+  if(!groupNames.length&&!events.length)return;
   if(!todayProfiles.length&&!priorView){
    const label=document.querySelector('.holiday-feature-label');
    priorView={namesHidden:document.getElementById('names-card').classList.contains('hidden'),holidayHidden:document.getElementById('holiday-card').classList.contains('hidden'),upcomingHidden:document.getElementById('upcoming').classList.contains('hidden'),title:document.querySelector('.holiday-feature-title')?.textContent||'',label:label?.textContent||'',labelHidden:label?.hidden||false};
   }
   const ticket=++selectionToken;
-  selectedName=name;selectedNames=groupNames;selectedHeadline='';selectedDay=day;selectedAlmanac=[];selectedEvents=[];selectedEventPublic=false;selectedProfiles=null;pageIndex=groupNames.indexOf(name);
-  const profilesTask=Promise.all(groupNames.map(async subject=>{
+  selectedName=initialName||groupNames[0]||eventTitle;selectedNames=groupNames;selectedHeadline=eventTitle||groupNames.join(', ');selectedDay=day;selectedAlmanac=[];selectedEvents=events;selectedEventPublic=events.some(event=>event.type==='public'&&event.day_off);selectedProfiles=null;pageIndex=Math.max(0,groupNames.indexOf(initialName));
+  const namesTask=Promise.all(groupNames.map(async subject=>{
    let data;
    try{data=await lookup(subject);}catch{}
    data=data||curated[subject]||{};
    return {...data,kind:'name',lead:subject+' · '+(data.lead||'Původ a význam'),text:data.text||'Informace o tomto jméně zatím nejsou k dispozici.',extra:data.extra||'',url:data.url||'',title:data.title||''};
   }));
-  const almanacTask=day===currentDay?Promise.resolve(currentAlmanac):root.EduvizeEditorialCatalog?.almanac(day,currentCountry)||Promise.resolve([]);
-  void Promise.all([profilesTask,almanacTask]).then(([profiles,almanac])=>{
-   if(ticket!==selectionToken)return;
-   selectedProfiles=profiles;selectedAlmanac=almanac;draw(todayProfiles);
+  const almanacTask=day===currentDay?Promise.resolve(currentAlmanac):(root.EduvizeEditorialCatalog?.almanac(day,currentCountry)||Promise.resolve([])).catch(()=>[]);
+  const eventsTask=events.length?(root.EduvizeEditorialCatalog?.events(day,events,currentCountry)||Promise.resolve([])).catch(()=>[]):Promise.resolve([]);
+  const [nameProfiles,almanac,articles]=await Promise.all([namesTask,almanacTask,eventsTask]);
+  if(ticket!==selectionToken)return;
+  const eventProfiles=events.map(event=>{
+   const article=(articles||[]).find(item=>item.matchName===event.name);
+   const data=article?root.EduvizeEditorialCatalog.asProfile(article):eventProfile(day,[event],{holidays:true})||{};
+   return {...data,kind:'event',lead:event.name,text:data.text||'Podrobnější informace o tomto dni zatím nejsou k dispozici.'};
   });
+  selectedAlmanac=almanac||[];
+  selectedProfiles=dayPages(nameProfiles,eventProfiles,selectedAlmanac);
+  draw(todayProfiles);
  }
  function upcomingDay(index){
   const [year,month,day]=currentDay.split('-').map(Number);
@@ -102,26 +123,9 @@
  async function showUpcomingEvent(card){
   if(!isInteractive())return;
   const index=[...document.querySelectorAll('#upcoming-grid > .upcoming-day')].indexOf(card);
-  const title=card.querySelector('.upcoming-event')?.textContent.trim();
-  if(index<0||!title)return;
+  if(index<0)return;
   const day=upcomingDay(index);
-  const isPublic=card.classList.contains('is-public-holiday');
-  const events=title.split(/\s*•\s*/u).map(name=>({name,type:isPublic?'public':card.classList.contains('is-state-holiday')?'state':'significant',day_off:isPublic}));
-  const ticket=++selectionToken;
-  selectedName=title;selectedNames=[];selectedHeadline=title;selectedDay=day;selectedAlmanac=[];selectedEvents=events;selectedEventPublic=isPublic;selectedProfiles=null;pageIndex=0;
-  let profiles=[];
-  try{
-   const [articles,almanac]=await Promise.all([
-    root.EduvizeEditorialCatalog?.events(day,events,currentCountry),
-    root.EduvizeEditorialCatalog?.almanac(day,currentCountry)
-   ]);
-   if(articles?.length)profiles=articles.map(article=>({...root.EduvizeEditorialCatalog.asProfile(article),lead:article.matchName,kind:'event'}));
-   if(ticket===selectionToken)selectedAlmanac=almanac||[];
-  }catch{}
-  if(ticket!==selectionToken)return;
-  if(!profiles.length){const fallback=eventProfile(day,events,{holidays:true});profiles=[{...(fallback||{}),kind:'event',lead:title,text:fallback?.text||'Podrobnější informace o tomto dni zatím nejsou k dispozici.'}];}
-  selectedProfiles=profiles;
-  draw(todayProfiles);
+  await showDay(day,names(card.querySelector('.upcoming-name')?.textContent),cardEvents(card));
  }
  function bindInteractiveNames(){
   if(!isInteractive()&&selectedName)backToToday();
@@ -176,6 +180,11 @@
     card.addEventListener('click',click=>{if(!click.target.closest('button,a'))showUpcomingEvent(card);});
    }
   }
+  const holidayCard=document.getElementById('holiday-card');
+  if(holidayCard&&!holidayCard.dataset.dayClickBound){
+   holidayCard.dataset.dayClickBound='1';
+   holidayCard.addEventListener('click',()=>{if(isInteractive())void showDay(currentDay,currentNames,currentEvents);});
+  }
   syncPager();
  }
  function updateHeader(){
@@ -189,7 +198,7 @@
    if(headlineNames){renderNameList(title,headlineNames);title.dataset.nameList='true';}
    else{title.textContent=heading;delete title.dataset.nameList;}
   }
-  if(label){const caption=publicHoliday&&!selectedName?'':currentNames.length?(currentCountry==='sk'?'Dnes oslavuje':'Dnes slaví'):(currentCountry==='sk'?'Dnešná pripomienka':'Dnešní připomínka');if(label.textContent!==caption)label.textContent=caption;label.hidden=!caption;}
+  if(label){const caption=selectedName?'':publicHoliday?'':currentNames.length?(currentCountry==='sk'?'Dnes oslavuje':'Dnes slaví'):(currentCountry==='sk'?'Dnešná pripomienka':'Dnešní připomínka');if(label.textContent!==caption)label.textContent=caption;label.hidden=!caption;}
   root.EduvizeHolidayArt?.fit();
  }
 
@@ -317,6 +326,15 @@
   entries.forEach((entry,i)=>{
    entry.hidden=false;
    const copy=entry.querySelector('.name-profile-text'),profile=current[i];
+   if(profile.kind==='day'){
+    const almanac=entry.querySelector('.calendar-almanac');
+    const licenseFooter=entry.querySelector('.calendar-almanac-footer');
+    if(almanac)almanac.hidden=false;
+    if(licenseFooter)licenseFooter.hidden=false;
+    for(const text of entry.querySelectorAll('.name-profile-text'))root.EduvizeTypography?.apply(text);
+    if(!web)entry.hidden=true;
+    return;
+   }
    const cardTitle=entry.querySelector('.name-profile-heading');
    const subject=cardTitle.dataset.subject;
    const repeated=profile.kind==='event'&&!!featureTitle&&!(selectedName&&selectedEvents.length>1)&&(displayTitle(subject)===featureTitle||selectedEvents.some(event=>event.name===subject)||currentEvents.some(event=>event.name.split(';').some(part=>part.trim()===subject)));
@@ -362,45 +380,51 @@
   if(!web||selectedName)showPage(Math.min(pageIndex,current.length-1));
  }
  function schedule(){if(!queued){queued=true;requestAnimationFrame(fit);}}
+ function appendAlmanac(copy,facts){
+  if(!facts.length)return;
+  const almanac=node('aside','calendar-almanac');almanac.hidden=true;almanac.setAttribute('aria-label','Kalendárium dne');
+  almanac.append(node('h4','calendar-almanac-heading','Kalendárium dne'));
+  const licenses=new Map();
+  for(const fact of facts){
+   const item=node('div','calendar-almanac-item');
+   if(fact.source.license&&fact.source.licenseUrl){item.dataset.licenseUrl=fact.source.licenseUrl;licenses.set(fact.source.licenseUrl,fact.source.license);}
+   const label=node('div','calendar-almanac-label');
+   label.append(node('strong','calendar-almanac-year',String(fact.year??Number((selectedDay||currentDay).slice(0,4)))));
+   label.append(node('strong','calendar-almanac-title',fact.title));
+   item.append(label,node('p','calendar-almanac-text',fact.text));
+   almanac.append(item);
+  }
+  copy.append(almanac);
+  if(licenses.size){
+   const footer=node('footer','calendar-almanac-footer');footer.hidden=true;
+   for(const [url,label] of licenses){const license=node('span','',`Zdroj: Wikipedie (upraveno) · ${label}`);license.dataset.licenseUrl=url;footer.append(license);}
+   copy.append(footer);
+  }
+ }
  function draw(profiles){
   const host=document.getElementById('upcoming');
   if(!box){box=node('div','calendar-details');box.setAttribute('aria-label','Původ jména a význam dne');host.prepend(box);new ResizeObserver(schedule).observe(host);}
   if(!selectedName)todayProfiles=[...profiles];current=selectedProfiles||profiles;box.replaceChildren();pageIndex=Math.min(pageIndex,current.length-1);syncPager();
   controls=null;
   for(const profile of current){
+   if(profile.kind==='day'){
+    const entry=node('section','name-profile name-profile-day'),copy=node('div','name-profile-copy');
+    for(const event of profile.events){
+     const title=profile.events.length>1?event.lead:selectedEventPublic?(currentCountry==='sk'?'O sviatku':'O svátku'):(currentCountry==='sk'?'Význam dňa':'Význam dne');
+     copy.append(node('h3','name-profile-heading',title),node('p','name-profile-text',[event.text,event.extra].filter(Boolean).join(' ')));
+    }
+    if(profile.name){const name=profile.name.lead.split(' · ')[0];copy.append(node('h3','name-profile-heading',(currentCountry==='sk'?'Pôvod a význam mena ':'Původ a význam jména ')+name),node('p','name-profile-text',[profile.name.text,profile.name.extra].filter(Boolean).join(' ')));}
+    appendAlmanac(copy,profile.almanac);
+    entry.append(copy);box.append(entry);
+    continue;
+   }
    const entry=node('section','name-profile'),copy=node('div','name-profile-copy');
    const [name,...description]=profile.lead.split(' · ');
    const heading=node('h3','name-profile-heading',profile.kind==='name'?(currentCountry==='sk'?'Pôvod a význam':'Původ a význam'):profile.lead),text=node('p','name-profile-text',profile.text);
    heading.dataset.subject=profile.kind==='name'?name:profile.lead;
    heading.dataset.heading=heading.textContent.trim();
    copy.append(heading,text);
-   const facts=selectedName?selectedAlmanac:currentAlmanac;
-   if(facts.length){
-    const almanac=node('aside','calendar-almanac');almanac.hidden=true;almanac.setAttribute('aria-label','Kalendárium dne');
-    almanac.append(node('h4','calendar-almanac-heading','Kalendárium dne'));
-    const licenses=new Map();
-    for(const fact of facts){
-     const item=node('div','calendar-almanac-item');
-     if(fact.source.license&&fact.source.licenseUrl){
-      item.dataset.licenseUrl=fact.source.licenseUrl;
-      licenses.set(fact.source.licenseUrl,fact.source.license);
-     }
-     const label=node('div','calendar-almanac-label');
-     label.append(node('strong','calendar-almanac-year',String(fact.year??Number((selectedDay||currentDay).slice(0,4)))));
-     label.append(node('strong','calendar-almanac-title',fact.title));
-     item.append(label);
-     item.append(node('p','calendar-almanac-text',fact.text));
-     almanac.append(item);
-    }
-    copy.append(almanac);
-    if(licenses.size){
-     const footer=node('footer','calendar-almanac-footer');footer.hidden=true;
-     for(const [url,label] of licenses){
-      const license=node('span','',`Zdroj: Wikipedie (upraveno) · ${label}`);license.dataset.licenseUrl=url;footer.append(license);
-     }
-     copy.append(footer);
-    }
-   }
+   appendAlmanac(copy,selectedName?selectedAlmanac:currentAlmanac);
    const art=node('div','name-profile-art');art.setAttribute('aria-hidden','true');
    if(profile.kind==='event'&&root.EduvizeHolidayArt)art.innerHTML=root.EduvizeHolidayArt.svg(root.EduvizeHolidayArt.motif(selectedDay||currentDay,profile.lead,selectedEvents.length?selectedEvents:currentEvents)||0);
    else art.innerHTML='<svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><circle cx="120" cy="120" r="96" opacity=".12"/><rect x="53" y="102" width="134" height="88" rx="10"/><path d="M43 80h154v35H43zM120 80v110M120 80C62 80 69 25 99 42c14 8 21 38 21 38Zm0 0c58 0 51-55 21-38-14 8-21 38-21 38Z"/></svg>';
@@ -456,5 +480,5 @@
  document.addEventListener('visibilitychange',syncPage);
  document.fonts?.ready.then(schedule);
  function clear(){pending.clear();++sequence;++selectionToken;currentKey=null;current=null;pageIndex=0;currentPageSeconds=12;selectedName='';selectedNames=[];selectedHeadline='';selectedDay='';selectedAlmanac=[];selectedEvents=[];selectedEventPublic=false;selectedProfiles=null;todayProfiles=[];currentAlmanac=[];priorView=null;if(pagerTimer){pagerTimer();pagerTimer=null;}if(box)box.hidden=true;if(controls)controls.hidden=true;document.body.classList.remove("calendar-reading","calendar-reading-web","calendar-short-reading");}
- root.EduvizeNameProfiles=Object.freeze({clear,present,names,eventProfile,bindInteractiveNames,canBrowseNames,pageAt});
+ root.EduvizeNameProfiles=Object.freeze({clear,present,names,eventProfile,bindInteractiveNames,canBrowseNames,pageAt,dayPages});
 })(window);
