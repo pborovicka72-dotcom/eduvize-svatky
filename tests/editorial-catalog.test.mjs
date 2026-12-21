@@ -45,6 +45,7 @@ for(const entry of catalog.entries){
   assert.ok(!entry.sentences.some(sentence=>/\b(jmeniny|meniny)\b/i.test(sentence)),`${entry.id}: calendar date is already visible`);
   assert.ok(Object.values(calendar[entry.country]).some(day=>day.nameday.split(/[,;/]/).map(s=>s.trim()).includes(entry.relatedTo||entry.title)),entry.id);
  }else{
+  assert.ok(entry.sentences.join(' ').length>=400,`${entry.id}: holiday text is too short`);
   assert.ok(Object.entries(calendar[entry.country]).some(([day,value])=>(!entry.monthDay||day.endsWith(entry.monthDay))&&value.holidays.some(event=>event.name===entry.matchName)),entry.id);
  }
 }
