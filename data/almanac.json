@@ -8014,51 +8014,59 @@
       }
     },
     {
-      "id": "cz-12-24-1796-wiki",
+      "id": "cz-12-24-1818-silent-night",
       "monthDay": "12-24",
       "country": "cz",
       "kind": "event",
-      "scope": "cz",
-      "year": 1796,
-      "title": "Ve starorožmitálském kostele Povýšení svatého Kříže se…",
-      "text": "Ve starorožmitálském kostele Povýšení svatého Kříže se konala premiéra Rybovy České mše vánoční. Na tomto nástroji poprvé zazněla na podzim roku 1796 Česká mše vánoční.",
+      "scope": "world",
+      "year": 1818,
+      "title": "Poprvé zazněla Tichá noc",
+      "text": "O Štědrém večeru zazněla v rakouském Oberndorfu poprvé píseň Tichá noc. Text napsal Joseph Mohr a melodii na jeho žádost složil učitel a varhaník Franz Xaver Gruber; píseň se později rozšířila po celém světě.",
       "source": {
-        "title": "Wikipedie – Kostel Povýšení svatého Kříže (Starý Rožmitál)",
-        "url": "https://cs.wikipedia.org/wiki/Kostel_Pov%C3%BD%C5%A1en%C3%AD_svat%C3%A9ho_K%C5%99%C3%AD%C5%BEe_(Star%C3%BD_Ro%C5%BEmit%C3%A1l)",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        "title": "Stille Nacht Museum – první provedení Tiché noci",
+        "url": "https://www.stille-nacht-museum.at/en/museum/"
       }
     },
     {
-      "id": "cz-12-25-1946-wiki",
+      "id": "cz-12-25-0800-charlemagne",
       "monthDay": "12-25",
       "country": "cz",
       "kind": "event",
       "scope": "world",
-      "year": 1946,
-      "title": "Igor Kurčatov",
-      "text": "Fyzik Igor Kurčatov v Moskvě spustil první evropský jaderný reaktor.",
+      "year": 800,
+      "title": "Korunovace Karla Velikého",
+      "text": "Papež Lev III. korunoval franského krále Karla Velikého v Římě císařem. Korunovace o vánočním dni roku 800 se stala významným symbolem spojení západoevropské panovnické moci s církví.",
       "source": {
-        "title": "Wikipedie – Igor Kurčatov",
-        "url": "https://cs.wikipedia.org/wiki/Igor_Kur%C4%8Datov",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        "title": "Deutschlandmuseum – korunovace Karla Velikého",
+        "url": "https://www.deutschlandmuseum.de/en/history/calendar/800-12-25-coronation-of-charlemagne/"
       }
     },
     {
-      "id": "cz-12-26-1906-wiki",
+      "id": "cz-12-25-1991-gorbachev",
+      "monthDay": "12-25",
+      "country": "cz",
+      "kind": "event",
+      "scope": "world",
+      "year": 1991,
+      "title": "Rezignace Michaila Gorbačova",
+      "text": "Michail Gorbačov odstoupil z funkce prezidenta Sovětského svazu. Večer byla nad Kremlem naposledy stažena sovětská vlajka a nahradila ji ruská trikolóra; rozpad svazu završil konec jedné éry evropských dějin.",
+      "source": {
+        "title": "U.S. Department of State – rozpad Sovětského svazu",
+        "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      }
+    },
+    {
+      "id": "cz-12-26-2004-tsunami",
       "monthDay": "12-26",
       "country": "cz",
       "kind": "event",
       "scope": "world",
-      "year": 1906,
-      "title": "The Story of the Kelly Gang",
-      "text": "Premiéru měl australský němý film The Story of the Kelly Gang, první celovečerní film v dějinách.",
+      "year": 2004,
+      "title": "Tsunami v Indickém oceánu",
+      "text": "Silné zemětřesení u Sumatry vyvolalo vlny tsunami, které zasáhly pobřeží mnoha zemí Indického oceánu. Zahynulo více než 230 tisíc lidí. Katastrofa vedla k vybudování společného systému včasného varování pro tento region.",
       "source": {
-        "title": "Wikipedie – The Story of the Kelly Gang",
-        "url": "https://cs.wikipedia.org/wiki/The_Story_of_the_Kelly_Gang",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        "title": "UNESCO – tsunami v Indickém oceánu a systém varování",
+        "url": "https://www.unesco.org/en/articles/indian-ocean-tsunami-achievements-and-challenges-ten-years"
       }
     },
     {

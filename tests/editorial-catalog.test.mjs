@@ -31,6 +31,10 @@ assert.ok(almanac.entries.some(entry=>entry.monthDay==='03-08'&&entry.title.incl
 assert.ok(almanac.entries.some(entry=>entry.monthDay==='11-17'&&entry.year===1939));
 assert.ok(almanac.entries.some(entry=>entry.monthDay==='11-17'&&entry.year===1989));
 assert.ok(almanac.entries.filter(entry=>entry.kind==='observance').length>=25);
+assert.ok(almanac.entries.some(entry=>entry.monthDay==='12-24'&&entry.year===1818&&entry.title.includes('Tichá noc')));
+assert.ok(almanac.entries.some(entry=>entry.monthDay==='12-25'&&entry.year===800));
+assert.ok(almanac.entries.some(entry=>entry.monthDay==='12-25'&&entry.year===1991));
+assert.ok(almanac.entries.some(entry=>entry.monthDay==='12-26'&&entry.year===2004));
 assert.equal(catalog.schemaVersion,1);
 const ids=new Set();
 for(const entry of catalog.entries){
