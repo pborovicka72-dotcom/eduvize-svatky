@@ -228,6 +228,9 @@
  function updateControls(){
   if(!controls)return;
   const paged=(!isWeb()||Boolean(selectedName))&&current?.length>1,interactive=isInteractive();
+  // The shared web output hides automatic .edu-pagination. A selected name
+  // uses manual navigation and must remain visible in interactive web mode.
+  controls.classList.toggle('edu-pagination',!isWeb()||!selectedName);
   controls.hidden=!paged&&!selectedName;
   controls.querySelector('.name-profile-return').hidden=!selectedName||!interactive;
   controls.querySelectorAll('.edu-pagination-button:not(.name-profile-return)').forEach(button=>{button.hidden=!paged||!interactive;});

@@ -11,4 +11,3 @@ body.calendar-reading.ev-modern .name-profile:has(.calendar-almanac:not([hidden]
 .upcoming-event-button{display:block;width:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:inherit;cursor:pointer}
 .upcoming-event-button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .calendar-event-clickable{cursor:pointer}
-html[data-kiosk-app="holidays"][data-output-mode="web"] body.calendar-reading-web .calendar-detail-controls:not([hidden]){display:flex!important;position:static;grid-column:1/-1;grid-row:auto;align-items:center;justify-content:center;flex-wrap:wrap;margin:0}
