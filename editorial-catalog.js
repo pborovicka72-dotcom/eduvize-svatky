@@ -14,7 +14,7 @@
  }
  async function events(day,events,country){
   const entries=await load(),date=String(day).slice(5);
-  return entries.filter(entry=>entry.kind==='event'&&entry.country===country&&(!entry.monthDay||entry.monthDay===date)&&events.some(item=>normalized(item.name)===normalized(entry.matchName)));
+  return events.map(item=>entries.find(entry=>entry.kind==='event'&&entry.country===country&&(!entry.monthDay||entry.monthDay===date)&&normalized(item.name)===normalized(entry.matchName))).filter(Boolean);
  }
  async function almanac(day,country){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(day)))return [];

@@ -70,6 +70,11 @@ assert.equal((await api.name(' xenie ','cz')).title,'Xenie');
 assert.equal((await api.name('Xenie','sk')),null);
 assert.equal((await api.events('2026-05-08',[{name:'Den vítězství'}],'cz'))[0].title,'Den vítězství');
 assert.equal((await api.events('2026-05-08',[{name:'Jiný svátek'}],'cz')).length,0);
+for(const country of ['cz','sk'])for(const [day,value] of Object.entries(calendar[country])){
+ if(!value.holidays.length)continue;
+ const articles=await api.events(day,value.holidays,country);
+ assert.deepEqual(articles.map(article=>article.matchName),value.holidays.map(event=>event.name),`${country} ${day}: each event must show its own description`);
+}
 assert.equal(reads,1);
 assert.equal((await api.almanac('2026-12-04','cz')).length,3);
 assert.equal((await api.almanac('2027-12-04','cz')).length,3);

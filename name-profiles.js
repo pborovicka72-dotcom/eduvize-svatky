@@ -109,17 +109,18 @@
   const events=title.split(/\s*•\s*/u).map(name=>({name,type:isPublic?'public':card.classList.contains('is-state-holiday')?'state':'significant',day_off:isPublic}));
   const ticket=++selectionToken;
   selectedName=title;selectedNames=[];selectedHeadline=title;selectedDay=day;selectedAlmanac=[];selectedEvents=events;selectedEventPublic=isPublic;selectedProfiles=null;pageIndex=0;
-  let profile=eventProfile(day,events,{holidays:true});
+  let profiles=[];
   try{
    const [articles,almanac]=await Promise.all([
     root.EduvizeEditorialCatalog?.events(day,events,currentCountry),
     root.EduvizeEditorialCatalog?.almanac(day,currentCountry)
    ]);
-   if(articles?.length)profile={...root.EduvizeEditorialCatalog.asProfile(articles[0]),lead:title};
+   if(articles?.length)profiles=articles.map(article=>({...root.EduvizeEditorialCatalog.asProfile(article),lead:article.matchName,kind:'event'}));
    if(ticket===selectionToken)selectedAlmanac=almanac||[];
   }catch{}
   if(ticket!==selectionToken)return;
-  selectedProfiles=[{...(profile||{}),kind:'event',lead:title,text:profile?.text||'Podrobnější informace o tomto dni zatím nejsou k dispozici.'}];
+  if(!profiles.length){const fallback=eventProfile(day,events,{holidays:true});profiles=[{...(fallback||{}),kind:'event',lead:title,text:fallback?.text||'Podrobnější informace o tomto dni zatím nejsou k dispozici.'}];}
+  selectedProfiles=profiles;
   draw(todayProfiles);
  }
  function bindInteractiveNames(){
@@ -147,7 +148,8 @@
       if(event.target?.closest?.('button,a'))return;
       const group=names(host.textContent),first=group[0];
       const liveDay=host.id==='names'?currentDay:upcomingDay([...document.querySelectorAll('#upcoming-grid > .upcoming-day')].indexOf(card));
-      if(first)showName(first,group,liveDay);
+      if(card.querySelector('.upcoming-event'))void showUpcomingEvent(card);
+      else if(first)showName(first,group,liveDay);
      });
     }
    }
@@ -317,7 +319,7 @@
    const copy=entry.querySelector('.name-profile-text'),profile=current[i];
    const cardTitle=entry.querySelector('.name-profile-heading');
    const subject=cardTitle.dataset.subject;
-   const repeated=profile.kind==='event'&&!!featureTitle&&(displayTitle(subject)===featureTitle||currentEvents.some(event=>event.name.split(';').some(part=>part.trim()===subject)));
+   const repeated=profile.kind==='event'&&!!featureTitle&&!(selectedName&&selectedEvents.length>1)&&(displayTitle(subject)===featureTitle||selectedEvents.some(event=>event.name===subject)||currentEvents.some(event=>event.name.split(';').some(part=>part.trim()===subject)));
    cardTitle.textContent=repeated?(selectedEventPublic||currentEvents.some(e=>e.type==='public'&&e.day_off)?(currentCountry==='sk'?'O sviatku':'O svátku'):(currentCountry==='sk'?'Význam dňa':'Význam dne')):cardTitle.dataset.heading;
    entry.setAttribute('aria-label',subject);
    const full=[profile.text,profile.extra].filter(Boolean).join(' ');
