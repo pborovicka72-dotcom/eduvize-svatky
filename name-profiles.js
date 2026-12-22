@@ -397,7 +397,7 @@
   copy.append(almanac);
   if(licenses.size){
    const footer=node('footer','calendar-almanac-footer');footer.hidden=true;
-   for(const label of licenses){const license=node('span','',`Wikipedie (upraveno) · ${label}`);license.dataset.license=label;footer.append(license);}
+   for(const label of licenses){const license=node('span','',`Wikipedie · ${label}`);license.dataset.license=label;footer.append(license);}
    copy.append(footer);
   }
  }
