@@ -385,10 +385,9 @@
   const almanac=node('aside','calendar-almanac');almanac.hidden=true;almanac.setAttribute('aria-label','Kalendárium dne');
   almanac.append(node('h4','calendar-almanac-heading','Kalendárium dne'));
   const licenses=new Set();
-  const sources=new Map();
   for(const fact of facts){
    const item=node('div','calendar-almanac-item');
-   if(fact.source.license){item.dataset.license=fact.source.license;licenses.add(fact.source.license);if(fact.source.url)sources.set(fact.source.url,fact.source.title||fact.source.url);}
+   if(fact.source.license){item.dataset.license=fact.source.license;licenses.add(fact.source.license);}
    const label=node('div','calendar-almanac-label');
    label.append(node('strong','calendar-almanac-year',String(fact.year??Number((selectedDay||currentDay).slice(0,4)))));
    label.append(node('strong','calendar-almanac-title',fact.title));
@@ -399,11 +398,6 @@
   if(licenses.size){
    const footer=node('footer','calendar-almanac-footer');footer.hidden=true;
    for(const label of licenses){const license=node('span','',`Wikipedie (upraveno) · ${label}`);license.dataset.license=label;footer.append(license);}
-   const credits=node('details','calendar-almanac-sources');credits.append(node('summary','','Zdroje'));
-   const list=node('ul','');
-   for(const [url,title] of sources){const item=node('li',''),link=node('a','',title);link.href=url;link.rel='noopener noreferrer';item.append(link);list.append(item);}
-   const licenseLink=node('a','','Licence CC BY-SA 4.0');licenseLink.href='https://creativecommons.org/licenses/by-sa/4.0/';licenseLink.rel='noopener noreferrer';const licenseItem=node('li','');licenseItem.append(licenseLink);list.append(licenseItem);
-   credits.append(list);footer.append(credits);
    copy.append(footer);
   }
  }
