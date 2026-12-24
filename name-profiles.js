@@ -298,6 +298,49 @@
   return result;
  }
 
+ // The holiday copy has priority. Fit the almanac into the space left above
+ // the card footer (which also reserves room for the page counter).
+ function fitAlmanac(entry,almanac,licenseFooter,limit,syncLicenses){
+  const items=[...almanac.querySelectorAll('.calendar-almanac-item')];
+  const style=getComputedStyle(entry);
+  const bottom=entry.getBoundingClientRect().bottom-parseFloat(style.paddingBottom)-parseFloat(style.borderBottomWidth)-2;
+  almanac.hidden=false;
+  items.forEach(item=>{
+   item.hidden=true;
+   const text=item.querySelector('.calendar-almanac-text');
+   if(text){text.dataset.fullText??=text.textContent;text.textContent=text.dataset.fullText;text.style.removeProperty('display');}
+  });
+  const overflows=item=>{
+   const last=licenseFooter&&!licenseFooter.hidden?licenseFooter:item;
+   const margin=last===item?parseFloat(getComputedStyle(item).marginBottom)||0:0;
+   return last.getBoundingClientRect().bottom+margin>bottom;
+  };
+  let visible=0;
+  for(const item of items.slice(0,limit)){
+   item.hidden=false;syncLicenses();
+   if(overflows(item)){
+    const text=item.querySelector('.calendar-almanac-text');
+    if(text){
+     const words=text.dataset.fullText.trim().split(/\s+/u).filter(Boolean);
+     const excerpt=count=>count?words.slice(0,count).join(' ')+(count<words.length?'…':''):'';
+     let low=0,high=words.length;
+     while(low<high){
+      const mid=Math.ceil((low+high)/2);
+      text.textContent=excerpt(mid);text.style.display=mid?'':'none';
+      if(overflows(item))high=mid-1;else low=mid;
+     }
+     text.textContent=excerpt(low);text.style.display=low?'':'none';
+    }
+    if(overflows(item)){item.hidden=true;syncLicenses();}
+    else visible++;
+    break;
+   }
+   visible++;
+  }
+  if(!visible)almanac.hidden=true;
+  syncLicenses();
+ }
+
  function fit(){
   queued=false;if(!box||!current)return;
   const web=isWeb(),host=document.getElementById('upcoming');
@@ -358,18 +401,8 @@
     const fitted=fitDescription(copy,full,profile.sentences);
     // Keep the approved name medallion intact; use only the room left below it.
     if(showAlmanac&&fitted===full){
-     almanac.hidden=false;
      const limit=entry.clientHeight>=700?3:entry.clientHeight>=480?2:1;
-     const items=[...almanac.querySelectorAll('.calendar-almanac-item')];
-     items.forEach((item,index)=>item.hidden=index>=limit);
-     syncLicenses();
-     const overflows=()=>copy.scrollHeight>copy.clientHeight+1||entry.scrollHeight>entry.clientHeight+1;
-     while(items.some(item=>!item.hidden)&&overflows()){
-      items.filter(item=>!item.hidden).at(-1).hidden=true;
-      syncLicenses();
-     }
-     if(overflows()||!items.some(item=>!item.hidden))almanac.hidden=true;
-     syncLicenses();
+     fitAlmanac(entry,almanac,licenseFooter,limit,syncLicenses);
     }
    }else{
     root.EduvizeTypography?.apply(copy);
